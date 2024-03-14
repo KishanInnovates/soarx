@@ -9,7 +9,7 @@ const FormInputSearch = () => {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    router.push(`/admin/events/${search}`);
+    router.push(`/admin/events/${search}?page=1`);
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
     setSearch(e.target.value);
@@ -17,7 +17,7 @@ const FormInputSearch = () => {
   return (
     <form action="" className="relative" onSubmit={onSubmit}>
       <input
-        placeholder="Search..."
+        placeholder="Search Events..."
         className=" p-2 pl-4"
         onChange={handleChange}
         value={search}
