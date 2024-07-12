@@ -23,7 +23,7 @@ const JobCard = ({
     <div className="events-box aim-box break-words w-full" key={id}>
       <div className="events-img">
         <Image
-          src={imageUrl}
+          src={imageUrl ? imageUrl : "/images/placeholder.png"}
           alt="Banner"
           className="img-responsive"
           width={300}
@@ -32,7 +32,7 @@ const JobCard = ({
       </div>
       <div className="event-content ">
         <h2 className="text-2xl font-medium">{truncateWord(title, 49)}</h2>
-        <p className="pt-2 max-w-[336px] ">{truncateWord(description, 70)}</p>
+        <p className="pt-2 max-w-[336px] ">{truncateWord(description as string, 70)}</p>
         <p className="pt-2 flex items-center gap-2 font-medium">
         {truncateWord(skills, 30)}
         </p>
