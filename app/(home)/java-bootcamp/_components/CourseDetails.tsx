@@ -266,7 +266,7 @@ export const JavaDailyClassRoutines = [
     name: "Day 3",
     topics: [
       {
-        name: "POverview of data structures, Array indexing, Memory assignment and cleanup, Time complexity for arrays, Debugging.",
+        name: "Overview of data structures, Array indexing, Memory assignment and cleanup, Time complexity for arrays, Debugging.",
         duration: "1.5 hrs",
       },
     ],
