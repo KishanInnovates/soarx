@@ -10,16 +10,16 @@ import '../../globals.css';
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "5-Day Python Bootcamp by SoarX",
-  description: "Our 5-Day Python Bootcamp is designed to provide an immersive learning experience in Python programming. Led by industry experts Mohit Manuja, Software Engineer at Google, and Rajat Kumar, Software Engineer at Intuit, this bootcamp will help you learn Python from scratch and build a strong foundation in programming.",
+  title: "5 Days Bootcamp by SoarX",
+  description: "Our Python Bootcamp is designed to provide an immersive learning experience in Java programming. This bootcamp will help you learn Java from scratch and build a strong foundation in programming.",
   // icons: '/images/icon.png',
   keywords: ["Python", "Course", "DSA", "Bootcamp", "Maang", "programming"],
   openGraph: {
-    images: "/images/python_bootcamp.png"
+    images: "/images/5_Day_Python_Bootcamp.png"
   }
 }
 
-const PythonBootcamp = () => {
+const JavaBootcamp = () => {
   return (
     <>
       <div className="sm:pl-[4%] pt-32 min-h-[50vh] myfonts fl-ic bg-gradient-to-b from-purple-500 to-white  dark:bg-gradient-to-b  dark:from-[#9241d4] dark:to-black">
@@ -36,7 +36,7 @@ const PythonBootcamp = () => {
         </div> */}
       </section>
       <section className="py-4 sm:container">
-        <InstructorsDlc />
+      <InstructorsDlc />
         <PrevLectures/>
         <CertificateOfCompletion />
         <FaqDlc />
@@ -45,4 +45,4 @@ const PythonBootcamp = () => {
   );
 };
 
-export default PythonBootcamp;
+export default JavaBootcamp;

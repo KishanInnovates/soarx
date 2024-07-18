@@ -48,7 +48,7 @@ const LeftHeroDlc = () => {
           </div>
           <div className="space-y-4">
             <h3 className="text-[25px] lg:text-4xl leading-normal lg:leading-relaxed sm:leading-normal sm:text-3xl font-semibold 2xl:text-5xl">
-              {"5-Day Python Bootcamp".split("").map((child, idx) => (
+              {"5-Days Python Bootcamp".split("").map((child, idx) => (
                 <span className={"hoverText"} key={idx}>
                   {child}
                 </span>
@@ -72,7 +72,7 @@ const LeftHeroDlc = () => {
               {...floatingHeroMotionProps}
             >
               <Image
-                src="/images/python_bootcamp.png"
+                src="/images/5_Day_Python_Bootcamp.png"
                 alt="Python BootCamp"
                 width={600}
                 height={600}
@@ -106,7 +106,7 @@ const LeftHeroDlc = () => {
                 onClick={handleNotify}
                 className="mt-4 signInbut hover:bg-purple-800 ease-in-out transition-all duration-300 w-full text-white  py-4 px-2 font-medium rounded-xl"
               >
-                Enrollment Closed
+              Enrollment Closed
               </button>
             </motion.div>
           )}
