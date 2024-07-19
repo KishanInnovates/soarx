@@ -61,14 +61,14 @@ const FloatingHero = () => {
               theme="light"
               transition={Flip}
             />
-            <div>
-              <button
-                onClick={handleNotify}
-                className=" signInbut hover:bg-purple-800 ease-in-out transition-all duration-300 w-full text-white px-2 font-medium rounded-xl"
-              >
-                Enrollment Closed
-              </button>
-            </div>
+              <div>
+                <button
+                  onClick={handleNotify}
+                  className=" signInbut hover:bg-purple-800 ease-in-out transition-all duration-300 w-full text-white px-2 font-medium rounded-xl"
+                >
+                  Enrollment Closed
+                </button>
+              </div>
           </motion.div>
         )}
       </AnimatePresence>
