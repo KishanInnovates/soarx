@@ -6,7 +6,7 @@ import { Fade as Hamburger } from "hamburger-react";
 import { usePathname, useRouter } from "next/navigation";
 // import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 import { Admin, User } from "@prisma/client";
-import HeaderLogo from "@/public/campusCodeImages/LogoOnNavbar.png";
+import HeaderLogo from "@/public/campusCodeImages/lastfinalcampuscodeNavbar.png";
 import HeaderDropdown from "./HeaderDropdown";
 import ButtonAuth from "./ButtonAuth";
 import ThemeSwitcher from "./DarkThemes";
