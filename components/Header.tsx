@@ -4,21 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fade as Hamburger } from "hamburger-react";
 import { usePathname, useRouter } from "next/navigation";
-// import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 import { Admin, User } from "@prisma/client";
 import HeaderLogo from "@/public/campusCodeImages/lastfinalcampuscodeNavbar.png";
 import HeaderDropdown from "./HeaderDropdown";
 import ButtonAuth from "./ButtonAuth";
 import ThemeSwitcher from "./DarkThemes";
 import InitiativesDropdown from "./InititiativesDropDown";
-
+import { motion } from "framer-motion";
 
 const Header = ({ admin }: User) => {
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
   const [UpperInitiative, setUpperInitiative] = useState(false);
-
 
   useEffect(() => {
     setIsClient(true);
@@ -30,13 +28,25 @@ const Header = ({ admin }: User) => {
         <nav className="navbar lg:ml-16 lg:mr-20 rounded-lg dark:border-0 dark:bg-gray-800  flex justify-between items-center">
           <Link href="/">
             <div className="flex items-center">
-              <Image
-                src={HeaderLogo}
-                width={0}
-                height={0}
-                className="w-auto h-[52px]"
-                alt="Header Logo"
-              />
+              
+              <motion.div
+                whileHover={{
+                  y: [-5, 5, -5, 0], // Creates a bounce effect on hover
+                  transition: {
+                    duration: 0.5,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                  },
+                }}
+              >
+                <Image
+                  src={HeaderLogo}
+                  width={0}
+                  height={0}
+                  className="w-auto h-[55px]"
+                  alt="Header Logo"
+                />
+              </motion.div>
             </div>
           </Link>
 
@@ -62,7 +72,11 @@ const Header = ({ admin }: User) => {
                     : "rounded-lg"
                 }
               >
-                <Link className="hover:text-[#4BA492] p-2" href="/events" prefetch={true}>
+                <Link
+                  className="hover:text-[#4BA492] p-2"
+                  href="/events"
+                  prefetch={true}
+                >
                   Events
                 </Link>
               </li>
@@ -115,7 +129,7 @@ const Header = ({ admin }: User) => {
         </nav>
 
         {showNavbar && (
-          <div  className="md:hidden ease-in-out delay-200 shadow-2xl bg-white dark:bg-gray-800 rounded-lg p-4 mt-2">
+          <div className="md:hidden ease-in-out delay-200 shadow-2xl bg-white dark:bg-gray-800 rounded-lg p-4 mt-2">
             <ul className="flex flex-col space-y-4 text-2xl text-black dark:text-white  font-medium">
               <li
                 className={
@@ -175,10 +189,7 @@ const Header = ({ admin }: User) => {
                       : "rounded-lg"
                   }
                 >
-                  <Link
-                    className="md:hover:text-[#4BA492] p-2"
-                    href="/admin"
-                  >
+                  <Link className="md:hover:text-[#4BA492] p-2" href="/admin">
                     Admin
                   </Link>
                 </li>
