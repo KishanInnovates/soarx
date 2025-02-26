@@ -1,6 +1,15 @@
-import { authOptions } from "@/lib/next-auth";
-import nextAuth from "next-auth";
+import NextAuth from "next-auth";
+import GoogleProvider from "next-auth/providers/google";
 
-const handler = nextAuth(authOptions);
+export const authOptions = {
+  providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID_PROD!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET_PROD!,
+    }),
+  ],
+  secret: process.env.NEXTAUTH_SECRET, // Required for JWT encryption
+};
 
+const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST };
