@@ -26,7 +26,7 @@ const Discord = () => {
             </p>
             <div className="pt-10 m-auto flex justify-center items-center">
               <Link
-                href="https://discord.com/invite/B9kD9cbJSe"
+                href="https://discord.com/invite/B9kD9cbJSe" target="blank"
                 className=" signInbut mt-200 flex items-center w-fit gap-2"
               >
                 <FaDiscord />
