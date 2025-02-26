@@ -59,6 +59,7 @@ const AdminPermission = ({ users, id: currentUserId, admin }: Props) => {
                 <h2> {username}</h2>
                 <select
                   name={id}
+                  aria-label={`Permission for ${username}`}
                   onChange={handleChange}
                   value={permission[id] || admin}
                 >
