@@ -56,12 +56,12 @@ const Footer = () => {
               </div>
               <div className="social-icons-footer pt-2 flex items-center gap-2">
                 <div className="">
-                  <Link href="https://www.youtube.com/@campuscodein">
+                  <Link href="https://www.youtube.com/@campuscodein" target="_blank">
                     <FaYoutube className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300 " />
                   </Link>
                 </div>
                 <div>
-                  <Link href="https://x.com/campuscodein">
+                  <Link href="https://x.com/campuscodein" target="_blank">
                     <div className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full h-[35px] w-[35px] cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 ">
                       <FontAwesomeIcon
                         icon={faXTwitter}
@@ -72,13 +72,13 @@ const Footer = () => {
                 </div>
 
                 <div>
-                  <Link href="https://www.linkedin.com/company/campuscodein">
+                  <Link href="https://www.linkedin.com/company/campuscodein" target="_blank">
                     <FaLinkedinIn className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300 " />
                   </Link>
                 </div>
 
                 <div>
-                  <Link href="https://www.instagram.com/campuscodein/">
+                  <Link href="https://www.instagram.com/campuscode" target="_blank">
                     <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer  ease-in duration-300 " />
                   </Link>
                 </div>
