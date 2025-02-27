@@ -223,13 +223,14 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
                 <div className="flex items-center gap-x-3 ">
                   <p className={`  ${event.hostImage ? "flex" : "hidden"}`}>
                     {event.hostImage && (
-                      <img
-                        src={event.hostImage}
-                        alt="logo"
-                        className="w-[40px] rounded-full"
-                        width={0}
-                        height={0}
-                      />
+                     <Image
+                     src={event.hostImage}
+                     alt="logo"
+                     className="w-[40px] rounded-full"
+                     width={0} // Set the actual width
+                     height={0} // Set the actual height
+                     priority // Optional: for faster loading
+                   />
                     )}
                   </p>
                   <p
@@ -458,13 +459,14 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
                 <div className="flex items-center gap-x-3 ">
                   <p className={` ${event.hostImage ? "flex" : "hidden"}`}>
                     {event.hostImage && (
-                      <img
+  
+                        <Image
                         src={event.hostImage}
                         alt="logo"
                         className="w-[40px] rounded-md"
                         width={0}
-                        height={0}
-                      />
+                        height={0}/>
+
                     )}
                   </p>
                   <p

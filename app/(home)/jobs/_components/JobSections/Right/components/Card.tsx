@@ -57,7 +57,7 @@ const Card = ({id, location, slug, lastDateToApply, companyName, jobRole, skills
           {jobRole}
         </p>
         <div className="w-10 h-10 bg-black rounded-full overflow-hidden ml-2">
-          <img src={imageUrl} alt="Job" className="w-full h-full" />
+          <Image src={imageUrl} alt="Job" className="w-full h-full" />
         </div>
       </div>
       <div className='grid grid-cols-3 gap-x-3 gap-y-4'>
