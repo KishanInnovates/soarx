@@ -11,8 +11,8 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import { AuthOptions } from "next-auth";
 
 export const authOptions: AuthOptions = {
-  // @ts-ignore
   adapter: PrismaAdapter(db),
+    // @ts-ignore
   allowDangerousEmailAccountLinking: true,
   pages: {
     signIn: "/sign-in",
@@ -23,8 +23,8 @@ export const authOptions: AuthOptions = {
   },
   providers: [
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      clientId: process.env.GOOGLE_CLIENT_ID_PROD!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET_PROD!,
       idToken: true,
       authorization: {
         params: {
