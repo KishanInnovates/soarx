@@ -21,8 +21,8 @@ const Footer = () => {
                 <Image
                   src={"/campusCodeImages/lastfinalcampuscodeFooter.png"}
                   width={180}
-                  height={0}
-                  className="text-black w-auto"
+                  height={18}
+                  className="text-black w-auto h-[85px]  "
                   alt="Header Logo"
                 />
               </div>

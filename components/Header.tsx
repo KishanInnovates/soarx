@@ -31,7 +31,7 @@ const Header = ({ admin }: User) => {
               
               <motion.div
                 whileHover={{
-                  y: [-5, 5, -5, 0], // Creates a bounce effect on hover
+                  y: [-3, 5, -3, 0], // Creates a bounce effect on hover
                   transition: {
                     duration: 0.5,
                     repeat: Infinity,
@@ -43,7 +43,7 @@ const Header = ({ admin }: User) => {
                   src={HeaderLogo}
                   width={0}
                   height={0}
-                  className="w-auto h-[55px]"
+                  className="w-auto h-[58px]"
                   alt="Header Logo"
                 />
               </motion.div>
