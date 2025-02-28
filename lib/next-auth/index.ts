@@ -79,7 +79,7 @@ export const authOptions: AuthOptions = {
           const jwtUserId = signJwt({
             userId: user.id,
           });
-          const activationUrl = `${process.env.NEXTAUTH_URL}/activation/${jwtUserId}`;
+          const activationUrl = `${process.env.NEXTAUTH_URL_PROD}/activation/${jwtUserId}`;
           const body = await compileActivationTemplate(user.username!, activationUrl);
           await sendMail({to: user.email!,subject: "Activate your account", body});
           throw new Error("Please check your email to activate your account");
