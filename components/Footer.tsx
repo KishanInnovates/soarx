@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import "./styles/Footer.css";
@@ -8,8 +10,15 @@ import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { BsTelephone } from "react-icons/bs";
 import { AiOutlineMail } from "react-icons/ai";
+import { useTheme } from "next-themes";
+
+// Import Light and Dark Mode Logos
+import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.png";
+import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.png";
 
 const Footer = () => {
+  const { theme } = useTheme(); // Get current theme
+
   return (
     <div>
       <footer className="block bg-[#4BA492] dark:border-t-2 dark:border-gray-800 dark:bg-gradient-to-b dark:from-black dark:to-[#4BA492] lg:pl-20 pl-4 pr-4 lg:pr-20 text-white pt-10">
@@ -18,19 +27,21 @@ const Footer = () => {
           <div className="flex-row flex items-center justify-between max-[767px]:flex-col max-[767px]:items-start">
             <div className="w-full max-w-[560px] max-[991px]:mr-4 max-[991px]:flex-initial">
               <div className="">
+                {/* Dynamically change logo based on theme */}
                 <Image
-                  src={"/campusCodeImages/lastfinalcampuscodeFooter.png"}
+                  src={theme === "dark" ? DarkLogo : LightLogo}
                   width={180}
-                  height={18}
-                  className="text-black w-auto h-[85px]  "
-                  alt="Header Logo"
+                  height={85}
+                  className="text-black w-auto h-[85px]"
+                  alt="Footer Logo"
                 />
               </div>
               <h2 className="font-bold text-3xl md:text-5xl -mt-3">
                 Rise Together, Soar Higher
               </h2>
             </div>
-            <div className="max-[991px]:ml-4 max-[991px]:flex-none max-[767px]: max-[767px]:mt-8">
+
+            <div className="max-[991px]:ml-4 max-[991px]:flex-none max-[767px]:mt-8">
               <div className="mb-4 flex max-w-[360px] items-center gap-2">
                 <FontAwesomeIcon icon={faLocationDot} className="h-[23px]" />{" "}
                 <p className="max-[479px]:text-sm">
@@ -79,45 +90,34 @@ const Footer = () => {
 
                 <div>
                   <Link href="https://www.instagram.com/campuscode" target="_blank">
-                    <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer  ease-in duration-300 " />
+                    <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer ease-in duration-300 " />
                   </Link>
                 </div>
               </div>
             </div>
           </div>
+
           <div className="pb-6 w-full border-hr md:mt-16"></div>
           <div className="flex-row pb-6 pt-7 flex justify-between items-center max-[991px]:items-center max-[767px]:flex-col text-center max-[767px]:items-start max-[479px]:flex-col-reverse">
-            <div className="font-semibold  ease-in-out transition-all duration-300 max-[991px]: max-[479px]:mb-4 max-[991px]:py-1 text-center sm:text-center">
+            <div className="font-semibold ease-in-out transition-all duration-300 max-[991px]:max-[479px]:mb-4 max-[991px]:py-1 text-center sm:text-center">
               <Link
                 href={"/privacy"}
-                className="inline-block font-normal dark:hover:text-black   transition hover:text-slate-500 hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal dark:hover:text-black transition hover:text-slate-500 hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
                 Privacy Policy
               </Link>
               <Link
                 href={"/refund-policy"}
-                className="inline-block font-normal   transition hover:text-slate-500 dark:hover:text-black  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal transition hover:text-slate-500 dark:hover:text-black hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
                 Refunds & Cancellation Policy
               </Link>
               <Link
                 href={"/terms"}
-                className="inline-block font-normal   transition hover:text-slate-500 dark:hover:text-black  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5  sm:py-2 pr-6"
+                className="inline-block font-normal transition hover:text-slate-500 dark:hover:text-black hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
-                Terms & Conditons
+                Terms & Conditions
               </Link>
-              {/* <a
-                href="#"
-                className="inline-block font-normal   transition hover:text-slate-300 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
-              >
-                Support
-              </a>
-              <a
-                href="#"
-                className="inline-block font-normal   transition hover:text-slate-300 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
-              >
-                Help
-              </a> */}
             </div>
             <div className="max-[991px]:flex-none">
               <p className="max-[479px]:text-sm">
@@ -130,4 +130,5 @@ const Footer = () => {
     </div>
   );
 };
+
 export default Footer;

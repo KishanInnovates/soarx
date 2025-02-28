@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Fade as Hamburger } from "hamburger-react";
 import { usePathname, useRouter } from "next/navigation";
 import { Admin, User } from "@prisma/client";
-import HeaderLogo from "@/public/campusCodeImages/lastfinalcampuscodeNavbar.png";
+import LightLogo from "@/public/campusCodeImages/Light Mode - NavBar Logo.png";
+import DarkLogo from "@/public/campusCodeImages/Dark Mode - NavBar Logo.png";
+import { useTheme } from "next-themes";
 import HeaderDropdown from "./HeaderDropdown";
 import ButtonAuth from "./ButtonAuth";
 import ThemeSwitcher from "./DarkThemes";
@@ -17,6 +19,7 @@ const Header = ({ admin }: User) => {
   const [isClient, setIsClient] = useState(false);
   const [showNavbar, setShowNavbar] = useState(false);
   const [UpperInitiative, setUpperInitiative] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     setIsClient(true);
@@ -28,7 +31,6 @@ const Header = ({ admin }: User) => {
         <nav className="navbar lg:ml-16 lg:mr-20 rounded-lg dark:border-0 dark:bg-gray-800  flex justify-between items-center">
           <Link href="/">
             <div className="flex items-center">
-              
               <motion.div
                 whileHover={{
                   y: [-3, 5, -3, 0], // Creates a bounce effect on hover
@@ -40,9 +42,9 @@ const Header = ({ admin }: User) => {
                 }}
               >
                 <Image
-                  src={HeaderLogo}
-                  width={0}
-                  height={0}
+                  src={theme === "dark" ? DarkLogo : LightLogo} // Dynamically switch logo
+                  width={150} // Adjust width as needed
+                  height={50} // Adjust height as needed
                   className="w-auto h-[58px]"
                   alt="Header Logo"
                 />
