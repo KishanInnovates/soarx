@@ -68,7 +68,7 @@ export const registerUser = async (user: signUpType) => {
       userId: newUser.id,
     });
 
-    const activationUrl = `${process.env.NEXTAUTH_URL}/activation/${jwtUserId}`;
+    const activationUrl = `${process.env.NEXTAUTH_URL_PROD}/activation/${jwtUserId}`;
     const body = await compileActivationTemplate(newUser.username!, activationUrl);
     await sendMail({
       to: newUser.email!,
@@ -117,7 +117,7 @@ export const forgotPassword = async (email: string) => {
   const jwtUserId = signJwt({
     userId: user.id,
   });
-  const resetPassUrl = `${process.env.NEXTAUTH_URL}/reset-password/${jwtUserId}`;
+  const resetPassUrl = `${process.env.NEXTAUTH_URL_PROD}/reset-password/${jwtUserId}`;
   const body = await compileResetPasswordTemplate(user.username!, resetPassUrl);
   const sendResult = await sendMail({
     to: user.email!,
