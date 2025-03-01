@@ -45,7 +45,7 @@ const Header = ({ admin }: User) => {
                   src={theme === "dark" ? DarkLogo : LightLogo} // Dynamically switch logo
                   width={150} // Adjust width as needed
                   height={50} // Adjust height as needed
-                  className="w-auto h-[58px]"
+                  className="h-[45px] sm:h-[50px] md:h-[58px] w-auto"
                   alt="Header Logo"
                 />
               </motion.div>
