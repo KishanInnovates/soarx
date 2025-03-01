@@ -6,19 +6,17 @@ import "./styles/Footer.css";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { BsTelephone } from "react-icons/bs";
 import { AiOutlineMail } from "react-icons/ai";
 import { useTheme } from "next-themes";
-
 // Import Light and Dark Mode Logos
 import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.png";
 import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.png";
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
-
   return (
     <div>
       <footer className="block bg-[#4BA492] dark:border-t-2 dark:border-gray-800 dark:bg-gradient-to-b dark:from-black dark:to-[#4BA492] lg:pl-20 pl-4 pr-4 lg:pr-20 text-white pt-10">
@@ -40,8 +38,7 @@ const Footer = () => {
                 Rise Together, Soar Higher
               </h2>
             </div>
-
-            <div className="max-[991px]:ml-4 max-[991px]:flex-none max-[767px]:mt-8">
+            <div className="max-[991px]:ml-4 max-[991px]:flex-none max-[767px]: max-[767px]:mt-8">
               <div className="mb-4 flex max-w-[360px] items-center gap-2">
                 <FontAwesomeIcon icon={faLocationDot} className="h-[23px]" />{" "}
                 <p className="max-[479px]:text-sm">
@@ -66,58 +63,68 @@ const Footer = () => {
                 </a>
               </div>
               <div className="social-icons-footer pt-2 flex items-center gap-2">
-                <div className="">
-                  <Link href="https://www.youtube.com/@campuscodein" target="_blank">
-                    <FaYoutube className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300 " />
-                  </Link>
-                </div>
-                <div>
-                  <Link href="https://x.com/campuscodein" target="_blank">
-                    <div className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full h-[35px] w-[35px] cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 ">
-                      <FontAwesomeIcon
-                        icon={faXTwitter}
-                        style={{ color: "white" }}
-                      />{" "}
-                    </div>
-                  </Link>
-                </div>
+  <div>
+    <Link href="https://www.youtube.com/@campuscodein" target="_blank">
+      <FaYoutube className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300" />
+    </Link>
+  </div>
 
-                <div>
-                  <Link href="https://www.linkedin.com/company/campuscodein" target="_blank">
-                    <FaLinkedinIn className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300 " />
-                  </Link>
-                </div>
+  <div>
+    <Link href="https://x.com/campuscodein" target="_blank">
+      <div className="border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 flex items-center justify-center w-10 h-10">
+        <FaXTwitter className="text-4xl fill-white w-[16px] h-[16px]" />
+      </div>
+    </Link>
+  </div>
 
-                <div>
-                  <Link href="https://www.instagram.com/campuscode" target="_blank">
-                    <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer ease-in duration-300 " />
-                  </Link>
-                </div>
-              </div>
+  <div>
+    <Link href="https://www.linkedin.com/company/campuscodein" target="_blank">
+      <FaLinkedinIn className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300" />
+    </Link>
+  </div>
+
+  <div>
+    <Link href="https://www.instagram.com/campuscode" target="_blank">
+      <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer ease-in duration-300" />
+    </Link>
+  </div>
+</div>
+
             </div>
           </div>
-
           <div className="pb-6 w-full border-hr md:mt-16"></div>
           <div className="flex-row pb-6 pt-7 flex justify-between items-center max-[991px]:items-center max-[767px]:flex-col text-center max-[767px]:items-start max-[479px]:flex-col-reverse">
-            <div className="font-semibold ease-in-out transition-all duration-300 max-[991px]:max-[479px]:mb-4 max-[991px]:py-1 text-center sm:text-center">
+            <div className="font-semibold  ease-in-out transition-all duration-300 max-[991px]: max-[479px]:mb-4 max-[991px]:py-1 text-center sm:text-center">
               <Link
                 href={"/privacy"}
-                className="inline-block font-normal dark:hover:text-black transition hover:text-slate-500 hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal dark:hover:text-black   transition hover:text-slate-500 hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
                 Privacy Policy
               </Link>
               <Link
                 href={"/refund-policy"}
-                className="inline-block font-normal transition hover:text-slate-500 dark:hover:text-black hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal   transition hover:text-slate-500 dark:hover:text-black  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
                 Refunds & Cancellation Policy
               </Link>
               <Link
                 href={"/terms"}
-                className="inline-block font-normal transition hover:text-slate-500 dark:hover:text-black hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal   transition hover:text-slate-500 dark:hover:text-black  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5  sm:py-2 pr-6"
               >
-                Terms & Conditions
+                Terms & Conditons
               </Link>
+              {/* <a
+                href="#"
+                className="inline-block font-normal   transition hover:text-slate-300 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+              >
+                Support
+              </a>
+              <a
+                href="#"
+                className="inline-block font-normal   transition hover:text-slate-300 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+              >
+                Help
+              </a> */}
             </div>
             <div className="max-[991px]:flex-none">
               <p className="max-[479px]:text-sm">
@@ -130,5 +137,4 @@ const Footer = () => {
     </div>
   );
 };
-
 export default Footer;
