@@ -12,8 +12,8 @@ import { BsTelephone } from "react-icons/bs";
 import { AiOutlineMail } from "react-icons/ai";
 import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
-import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.png";
-import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.png";
+import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.svg";
+import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.svg";
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
