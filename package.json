@@ -45,6 +45,7 @@
     "framer-motion": "^11.18.2",
     "hamburger-react": "^2.5.0",
     "handlebars": "^4.7.8",
+    "html5-qrcode": "^2.3.8",
     "jsonwebtoken": "^9.0.2",
     "lottie-react": "^2.4.0",
     "lucide-react": "^0.372.0",
