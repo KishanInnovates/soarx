@@ -41,7 +41,7 @@ const HomeSlider = () => {
             {/* BUTTONS FLEX WRAPPER */}
             <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 mt-10">
               <button className="signInbut">
-                <Link href="https://chat.whatsapp.com/CcJFFC99PJv4iJnNvog2Jf" className="text-xl">
+                <Link href="https://chat.whatsapp.com/J0h5Pe7mRSS0hHkN8RRWHg" className="text-xl">
                   Join Us
                 </Link>
               </button>

@@ -41,6 +41,7 @@ const Header = ({ admin }: User) => {
                   },
                 }}
               >
+                <a href="https://www.campuscode.in/"></a>
                 <Image
                   src={theme === "dark" ? DarkLogo : LightLogo} // Dynamically switch logo
                   width={150} // Adjust width as needed
