@@ -8,10 +8,10 @@ const VerifyCertificateRedirectButton: React.FC = () => {
 
   return (
     <button
-      onClick={() => router.push("/verifycertificate")}
+   
       className="signInbut"
     >
-        <a className="text-xl">Verify Certificate</a>
+        <a href="https://verify.campuscode.in/" className="text-xl">Verify Certificate</a>
      
     </button>
   );
