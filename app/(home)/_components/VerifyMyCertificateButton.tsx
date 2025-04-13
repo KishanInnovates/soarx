@@ -7,12 +7,10 @@ const VerifyCertificateRedirectButton: React.FC = () => {
   const router = useRouter();
 
   return (
-    <button
-   
-      className="signInbut"
-    >
-        <a href="https://verify.campuscode.in/" className="text-xl">Verify Certificate</a>
-     
+    <button className="signInbut">
+      <a href="https://verify.campuscode.in/" className="text-xl">
+        Verify Certificate
+      </a>
     </button>
   );
 };
