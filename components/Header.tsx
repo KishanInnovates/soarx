@@ -10,9 +10,9 @@ import DarkLogo from "@/public/campusCodeImages/Dark Mode - NavBar Logo.svg";
 import { useTheme } from "next-themes";
 import HeaderDropdown from "./HeaderDropdown";
 import ButtonAuth from "./ButtonAuth";
-import ThemeSwitcher from "./DarkThemes";
 import InitiativesDropdown from "./InititiativesDropDown";
 import { motion } from "framer-motion";
+import ToggleButton from "./Toogle/ToggleButton";
 
 const Header = ({ admin }: User) => {
   const pathname = usePathname();
@@ -115,7 +115,7 @@ const Header = ({ admin }: User) => {
           </div>
 
           <div className="flex items-center gap-x-5">
-            <ThemeSwitcher />
+         <ToggleButton/>
             <span className="hidden md:flex">
               {/* <Pythonbootcamp /> */}
               <ButtonAuth />
