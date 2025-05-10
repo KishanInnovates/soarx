@@ -20,9 +20,13 @@ const TeamSection = () => {
     const fetchLeaders = async () => {
       try {
         const res = await fetch("/api/chapter-leader")
-        const { data } = await res.json()
-        console.log(data)
-        setChapterLeaders(data)
+        const json = await res.json();
+        if (res.ok && Array.isArray(json.data)) {
+        setChapterLeaders(json.data);
+        } else {
+        console.error("Invalid API response", json);
+      }
+
       } catch (error) {
         console.error("Failed to fetch chapter leaders", error)
       }
@@ -39,21 +43,25 @@ const TeamSection = () => {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {chapterLeaders.map((leader) => (
-          <TeamMemberCard
-            key={leader.id}
-            leaderName={leader.leaderName}
-            slug={leader.slug}
-            leaderPhotoUrl={leader.leaderPhotoUrl}
-        
-            socialLinks={[
-              ...(leader.linkedinUrl ? [{ platform: "LinkedIn", url: leader.linkedinUrl }] : []),
-              ...(leader.instagramUrl ? [{ platform: "Instagram", url: leader.instagramUrl }] : []),
-              ...(leader.websiteUrl ? [{ platform: "Website", url: leader.websiteUrl }] : []),
-            ]}
-          />
-        ))}
-      </div>
+  {Array.isArray(chapterLeaders) && chapterLeaders.length > 0 ? (
+    chapterLeaders.map((leader) => (
+      <TeamMemberCard
+        key={leader.id}
+        leaderName={leader.leaderName}
+        slug={leader.slug}
+        leaderPhotoUrl={leader.leaderPhotoUrl}
+        socialLinks={[
+          ...(leader.linkedinUrl ? [{ platform: "LinkedIn", url: leader.linkedinUrl }] : []),
+          ...(leader.instagramUrl ? [{ platform: "Instagram", url: leader.instagramUrl }] : []),
+          ...(leader.websiteUrl ? [{ platform: "Website", url: leader.websiteUrl }] : []),
+        ]}
+      />
+    ))
+  ) : (
+    <p className="text-gray-500 col-span-full">No chapter leaders available.</p>
+  )}
+</div>
+
     </div>
   )
 }
