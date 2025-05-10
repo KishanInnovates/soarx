@@ -264,10 +264,31 @@ model Job {
   section               String?
   slug                  String
   skills                String
-  jobRole               String?      // Full Time, Part Time, Internship
+  jobRole               String?     
   qualificationRequired String
   imageUrl              String?
   updatedAt             DateTime @updatedAt
   creatorId             String
   createdAt             DateTime @default(now())
 }
+
+model ChapterLeader {
+  id             String   @id @default(cuid())
+  name           String
+  slug           String   @unique
+  description    String?
+  leaderName     String
+  leaderPhotoUrl String
+  linkedinUrl    String?
+  twitterUrl     String?
+  instagramUrl   String?
+  otherUrl       String?
+  websiteUrl     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+
+
+
+
