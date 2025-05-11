@@ -8,7 +8,8 @@ import { RxDropdownMenu } from "react-icons/rx";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { truncateWord } from "@/utils/truncateWord";
 import Image from "next/image";
-import { FaPython, FaSalesforce } from "react-icons/fa";
+import { FaPython,  FaUser } from "react-icons/fa";
+import { PiBankDuotone } from "react-icons/pi";
 
 const dsa = [
   /*{
@@ -35,12 +36,12 @@ const dsa = [
     code: "/python-bootcamp",
     image: <FaPython size={24}/>,
   },
-  // {
-  //   name: "2.5 Month Salesforce Training Program",
-  //   desc: "Salesforce's powerful CRM platform",
-  //   code: "/salesforce-pioneers",
-  //   image: <FaSalesforce size={24}/>,
-  // }
+  {
+    name: "Chapter Leader Program",
+    desc: "Represent us at your college",
+    code: "/chapter-leaders",
+    image: <PiBankDuotone size={ 24} />,
+  }
 ];
 
 const HeaderDropdown = () => {

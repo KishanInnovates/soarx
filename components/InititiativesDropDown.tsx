@@ -3,7 +3,8 @@ import Link from "next/link";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { FaPython, FaSalesforce } from "react-icons/fa";
+import { FaPython } from "react-icons/fa";
+import { PiBankDuotone } from "react-icons/pi";
 
 const InitiativesDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -113,17 +114,17 @@ const InitiativesDropdown = () => {
             </Link>
           </li>
             <hr />
-          {/* <li>
+          <li>
             <Link
-              href="/salesforce-pioneers"
+              href="/chapter-leaders"
               className="block px-4 py-2 md:hover:text-primaryPurple"
             >
               <p className="flex  items-center gap-x-3 text-2xl">
-              <FaSalesforce size={24} className="text-white"/>
-                <span className="text-2xl text-white">Salesforce Training Program</span>
+              <PiBankDuotone size={24} className="text-white"/>
+                <span className="text-2xl text-white">Chapter Leader Program</span>
               </p>
             </Link>
-          </li> */}
+          </li>
 
         </ul>
       )}

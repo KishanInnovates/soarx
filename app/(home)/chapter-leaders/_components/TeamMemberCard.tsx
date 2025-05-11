@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { FaLinkedin, FaInstagram, FaGlobe } from "react-icons/fa"
+import { FaLinkedin, FaInstagram, FaGlobe, FaWhatsapp, FaWhatsappSquare } from "react-icons/fa"
 import { cn } from "@/lib/utils"
 
 interface TeamMemberCardProps {
@@ -52,8 +52,8 @@ const TeamMemberCard = ({
       <h3 className="text-xl font-semibold text-center">{leaderName}</h3>
 
       {/* Colored line under name */}
-      <div className="w-10 h-1 mb-4" style={{ backgroundColor:  color}}></div>
-      <p className="text-gray-600 dark:text-gray-300 mb-3">
+      {/* <div className="w-10 h-1 mb-4" style={{ backgroundColor:  color}}></div> */}
+      <p className="text-gray-600 dark:text-gray-300 mb-3 text-center break-words">
         {slug}
       </p>
       {/* Social links */}
@@ -63,6 +63,7 @@ const TeamMemberCard = ({
           const platform = link.platform.toLowerCase()
           if (platform.includes("linkedin")) Icon = FaLinkedin
           else if (platform.includes("instagram")) Icon = FaInstagram
+          else if (platform.includes("whatsapp")) Icon = FaWhatsapp
 
           return (
             <Link
