@@ -1,5 +1,3 @@
-import { FaInstagram, FaTwitter, FaLinkedin, FaDiscord } from "react-icons/fa"
-import Link from "next/link"
 
 
 const ChapterInfoCard = () => {
@@ -7,12 +5,7 @@ const ChapterInfoCard = () => {
     name: "Want to lead a chapter in your college?",
     description:
       "Our Campus Chapters unite students from various colleges to foster innovation, collaboration, and leadership. These chapters organize regular events, hackathons, and meetups to grow local developer communities.",
-    socialLinks: [
-      { platform: "Instagram", url: "https://instagram.com/campuschapters", icon: FaInstagram },
-      { platform: "Twitter", url: "https://twitter.com/campuschapters", icon: FaTwitter },
-      { platform: "LinkedIn", url: "https://linkedin.com/company/campuschapters", icon: FaLinkedin },
-      { platform: "Discord", url: "https://discord.gg/campuschapters", icon: FaDiscord },
-    ],
+    
   }
 
   return (
@@ -22,10 +15,12 @@ const ChapterInfoCard = () => {
 
       <div className="mt-4">
         <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 mt-10">
-              <button className="signInbut">
-                  Apply Now
-              </button>
-            </div >
+        <a href="https://campuscode.fillout.com/intern" target="_blank" rel="noopener noreferrer">
+          <button className="signInbut">
+                Apply Now
+          </button>
+        </a>
+        </div>
       </div>
       </div>
   )
