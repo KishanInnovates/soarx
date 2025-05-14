@@ -1,9 +1,9 @@
 "use client"
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 
 function Gallery() {
-  const images = [
+  const images = useMemo(() => [
     "/images/g1.png",
     "/images/g2.png",
     "/images/g3.png",
@@ -38,9 +38,10 @@ function Gallery() {
     "/images/g32.png",
     "/images/g33.png",
     "/images/g34.png",
-  ];
+  ], []);
 
-  const initialDisplayImages = images.slice(0, 13);
+  const initialDisplayImages = useMemo(() => images.slice(0, 13), [images]);
+
   const [displayImages, setDisplayImages] = useState(initialDisplayImages);
 
   useEffect(() => {
