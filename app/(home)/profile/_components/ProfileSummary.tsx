@@ -19,7 +19,7 @@ function ProfileSummary() {
         SetUser(User);
         }
         gettingTheUser();
-    } , [User])
+    } , [session?.user?.id])
     
   return (
     <section className="shadow-lg pb-4 px-4 lg:pl-4 lg:pr-4 mx-4">

@@ -29,29 +29,29 @@ const Header = ({ admin }: User) => {
     <header className="mt-6 z-40">
       <div className="container mx-auto px-4">
         <nav className="navbar lg:ml-16 lg:mr-20 rounded-lg dark:border-0 dark:bg-gray-800  flex justify-between items-center">
-          <Link href="/">
-            <div className="flex items-center">
-              <motion.div
-                whileHover={{
-                  y: [-3, 5, -3, 0], // Creates a bounce effect on hover
-                  transition: {
-                    duration: 0.5,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                  },
-                }}
-              >
-                <a href="https://www.campuscode.in/"></a>
-                <Image
-                  src={theme === "dark" ? DarkLogo : LightLogo} // Dynamically switch logo
-                  width={150} // Adjust width as needed
-                  height={50} // Adjust height as needed
-                  className="h-[45px] sm:h-[50px] md:h-[58px] w-auto"
-                  alt="Header Logo"
-                />
-              </motion.div>
-            </div>
-          </Link>
+        <Link href="/">
+  <div className="flex items-center">
+    <motion.div
+      whileHover={{
+        y: [-3, 5, -3, 0],
+        transition: {
+          duration: 0.5,
+          repeat: Infinity,
+          repeatType: "reverse",
+        },
+      }}
+    >
+      <Image
+        src={theme === "dark" ? DarkLogo : LightLogo}
+        width={150}
+        height={50}
+        className="h-[45px] sm:h-[50px] md:h-[58px] w-auto"
+        alt="Header Logo"
+      />
+    </motion.div>
+  </div>
+</Link>
+
 
           <div className="hidden md:flex items-center space-x-4">
             <ul className="flex items-center text-textColor dark:text-white font-medium space-x-4">

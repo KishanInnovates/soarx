@@ -23,7 +23,7 @@ export const TextGenerateEffectTitles = ({
         delay: stagger(0.2),
       }
     );
-  }, [scope.current]);
+  }, [animate, scope]);
 
   const renderWords = () => {
     return (

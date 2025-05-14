@@ -21,6 +21,8 @@ const nextConfig = {
         protocol: "https",
       },
     ],
+    domains: ['lh3.googleusercontent.com', 'avatars.githubusercontent.com'], 
+    
   },
 };
 

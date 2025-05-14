@@ -9,8 +9,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CampusAmbassadorSchema, CampusLeaderSchema, CampusLeaderSchemaProps, CampusAmbassadorSchemaProps } from "@/schema/campus";
 import { createCampusLeader, createCampusAmbassador, getCampusAmbassador, getCampusLeader  , deleteCampusAmbassador , deleteCampusLeader} from "@/actions/campus";
 import { useTransition } from "react";
-import { get } from "http";
-import { set } from "zod";
 function CampusApplyCard() {
   const { data: session } = useSession();
   const [isOpen, setIsOpen] = useState(false);
@@ -133,9 +131,12 @@ function CampusApplyCard() {
     if (errors2) {
       console.log(errors2)
     }
-    CheckingUserForm(session?.user?.id!);
+    if (session?.user?.id) {
+      CheckingUserForm(session?.user?.id!);
+    }
+    
 
-  }, [errors, errors2])
+  }, [errors, errors2, session?.user?.id])
 
   function CheckingUserForm(userId: string) {
     try {

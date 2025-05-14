@@ -45,7 +45,7 @@ function ProfilePictureSection() {
       setBgImage(data?.bgImage);
     };
     fetchData();
-  }, [image]);
+  }, [session?.user?.id]);
 
   const handleBgImageUploadFrom = () => {
     setUploadBgForm(!uploadBgForm);
@@ -128,12 +128,17 @@ function ProfilePictureSection() {
               )}
               {/* <FaPenToSquare className="text-gray-500" /> */}
             </button>
-            <img
-            onClick={handleProfileImageUploadFrom}
-              src={image || ""}
-              alt="Image"
-              className="w-[120px] hover:cursor-pointer h-[120px] bg-gray-800 md:w-[200px] md:h-[200px] rounded-full border-gray-300 border-3 object-cover"
-            />
+            <div
+  onClick={handleProfileImageUploadFrom}
+  className="relative w-[120px] h-[120px] md:w-[200px] md:h-[200px] cursor-pointer rounded-full overflow-hidden border-4 border-gray-300 bg-gray-800"
+>
+  <Image
+    src={image || "/images/default-profile.png"} // fallback image
+    alt="Profile"
+    fill
+    className="object-cover rounded-full"
+  />
+</div>
           </div>
         </div>
       </div>

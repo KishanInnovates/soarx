@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { signIn, signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { TiArrowSortedDown } from "react-icons/ti";
+import Image from "next/image";
 
 const ButtonAuth = () => {
   const { data: session } = useSession();
@@ -40,11 +41,13 @@ const ButtonAuth = () => {
               />
               {session.user.image && (
                 <div className="w-8 h-8">
-                  <img
-                    src={session.user.image}
-                    alt="Profile"
-                    className="rounded-full w-full h-full object-cover"
-                  />
+                  <Image
+  src={session.user.image}
+  alt="Profile"
+  width={32}
+  height={32}
+  className="rounded-full w-full h-full object-cover"
+/>
                 </div>
               )}
             </span>
