@@ -31,7 +31,7 @@ const FaqItem = ({ question, answer, id }: FaqItemProps) => {
             <IoMdArrowDropdown
               size={24}
               className={cn(
-                "rotate-0 text-[#9241d4] transition-all duration-200",
+                "rotate-0 text-[#4BA492] transition-all duration-200",
                 {
                   "rotate-180": isOpen[id],
                 }

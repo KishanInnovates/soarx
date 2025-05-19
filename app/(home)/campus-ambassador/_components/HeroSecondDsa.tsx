@@ -26,13 +26,12 @@ function ScrollingToPage() {
 
 const HeroSecondDsa = () => {
   return (
-    <article className="lg:ml-20">
+    <article className="px-4">
       <div className="container myfonts 2xl:pr-10 flex flex-col-reverse md:flex-row md:grid md:grid-cols-2 space-y-4 gap-4">
         <div className="space-y-4 py-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Represent SoarX at your Campus</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Represent Campus Code at your Campus</h1>
           <p className="text-2xl lg:text-2xl text-gray-500 lg:text-[30px] tracking-wider font-normal lg:leading-10">
-            Organize online and offline events with industry professionals and take your students to visit Microsoft
-            Office for upskilling events.
+            Organize online and offline events with industry experts, and empower your peers through knowledge and collaboration.
           </p>
           <a onClick={ScrollingToPage} className="block py-2 cursor-pointer" data-modal-toggle="crud-modal">
             <button className="signInbut">
@@ -41,7 +40,7 @@ const HeroSecondDsa = () => {
           </a>
         </div>
 
-        <div>
+        {/* <div>
           <Image
             src="/images/hero_section_campus_ambasadar-removebg-preview.png"
             alt="Campus Ambassadors"
@@ -50,7 +49,7 @@ const HeroSecondDsa = () => {
             quality={100}
             className="object-contain w-[682px] md:ml-5 xl:ml-0 lg:ml-16 pt-10 h-[381px] dark:brightness-200"
           />
-        </div>
+        </div> */}
       </div>
     </article>
   );
