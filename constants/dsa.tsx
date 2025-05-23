@@ -115,6 +115,16 @@ export const instructorsForPython = [
   },
 ];
 
+export const instructorsForPython1 = [
+  {
+    title: "Rizul sharma",
+    image: "/images/RizulSharmaPic.png",
+    description:"Rizul Sharma is a seasoned Software Engineer with over 6 years of experience in the tech industry.such as Tekion, Innovaccer, and InfoEdge.His expertise spans a wide range of technologies, including React, Node.js, AngularJS, MongoDB, and Python",
+    subDescription:"Rizul has a strong background in developing scalable web applications and has contributed to significant performance improvements in large-scale projects. He is also passionate about teaching and has mentored over 600 students as a Fullstack Trainer",
+    logos: ["/images/Tekion_corp_logo.png", "/images/Innovaccer-Logo.png", "/images/Infoedgelogo.png"],
+  },
+  
+];
 
 export const instructorsForSalesForce = [
   {
