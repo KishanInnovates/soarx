@@ -8,20 +8,20 @@ const CertificateOfCompletion = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
         
         <div className="flex items-center justify-center h-full">
-  <div className="text-left space-y-8">
-    <p className="text-[28px] sm:text-4xl lg:text-5xl font-semibold leading-snug">
-      Also, Get a Signed
-    </p>
-    <p className="text-[28px] sm:text-4xl lg:text-5xl font-semibold leading-snug">
-      Certificate on successful
-    </p>
-    <p className="text-[28px] sm:text-4xl lg:text-5xl font-semibold leading-snug">
-      Completion of the
-    </p>
-    <p className="text-[28px] sm:text-4xl lg:text-5xl font-semibold leading-snug">
-      Program.
-    </p>
-  </div>
+  <div className="text-left space-y-6 max-w-[1375px] mx-auto">
+  <p className="text-[22px] sm:text-[28px] lg:text-[36px] font-semibold leading-snug">
+    Also, Get a Signed
+  </p>
+  <p className="text-[22px] sm:text-[28px] lg:text-[36px] font-semibold leading-snug">
+    Certificate on successful
+  </p>
+  <p className="text-[22px] sm:text-[28px] lg:text-[36px] font-semibold leading-snug">
+    Completion of the
+  </p>
+  <p className="text-[22px] sm:text-[28px] lg:text-[36px] font-semibold leading-snug">
+    Program.
+  </p>
+</div>
 </div>
 
         
