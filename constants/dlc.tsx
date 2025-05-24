@@ -218,6 +218,88 @@ export const faqDlc = [
 ];
 
 
+export const faqDlc1 = [
+  {
+    question:
+      "I don't have any prior experience in any programming language. Can I take this course?",
+    answer:
+      "Yes, this course will cover all important concepts from basic to advanced. So, there is no need to know anything about coding beforehand.",
+    id: "1",
+  },
+  {
+    question: "If I miss any live session, how can I attend it again?",
+    answer:
+      "You will be provided with session recordings, which you can access whenever you want.",
+    id: "2",
+  },
+  {
+    question:
+      "I am a Working Professional or College Student, can i watch this course along with studies ?",
+    answer:
+      "Yes, you can. This course will be beneficial for you if you are targeting those dream software jobs.",
+    id: "3",
+  },
+  {
+    question: "Do, I need to learn anything before this course starts ?",
+    answer:
+      "No, there are no prerequisites. We will cover everything right from scratch in this course.",
+    id: "4",
+  },
+  {
+    question: "Can I get a refund if I change my mind ?",
+    answer: "Currently, we have a strict no-refund policy in place.",
+    id: "5",
+  },
+  {
+    question: "I live outside of India. How can I purchase the course ?",
+    answer:
+      "Yes, you can purchase the course. We already support international payments.",
+    id: "6",
+  },
+  {
+    question: "Is the course in Hindi or English?",
+    answer:
+      "The course is taught in Hinglish, which is a mix of Hindi and English.",
+    id: "7",
+  },
+  {
+    question: "How long is the course access?",
+    answer: "The course is accessible for a lifetime.",
+    id: "8",
+  },
+  {
+    question: "Will there be a Certificate of completion?",
+    answer: "Yes, you will get a certificate after finishing this course.",
+    id: "9",
+  },
+  {
+    question: "Is there a course schedule?",
+    answer:
+      "Yes, the Java Bootcamp has a detailed schedule. The course will span 2 weeks with 6 classes to be held on Wednesdays, Saturdays, and Sundays. Each class will last 90 minutes.",
+    id: "10",
+  },
+  {
+    question: "Will there be question practice in the course?",
+    answer:
+      "Yes, the course includes multiple problem-solving lectures.",
+    id: "11",
+  },
+  
+  {
+    question: "Is there a group/community I can join after enrolling?",
+    answer:
+      "Yes, we will send you an invite right after you purchase the course.",
+    id: "12",
+  },
+  {
+    question:
+      "I paid but still did not receive any welcome email or unable to access my course. What should I do ?",
+    answer: "Please email us at team@soarx.tech, and we will assist you promptly.",
+    id: "13",
+  },
+];
+
+
 export const faqDlcSalesForce = [
   {
     question: "What is Salesforce?",

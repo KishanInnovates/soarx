@@ -125,6 +125,24 @@ const InitiativesDropdown = () => {
               </p>
             </Link>
           </li>
+          <hr/>
+          <li>
+  <Link
+    href="/training-internship"
+    className="block px-4 py-2 md:hover:text-primaryPurple hover:text-white"
+  >
+    <p className="flex gap-x-3 text-2xl">
+      <Image
+        src="/images/web-dev-icon.png"
+        alt="Web Dev"
+        width={23}
+        height={23}
+        className="w-[23px] py-0.5"
+      />
+      <span className="text-2xl">45-Day Web Dev Training + Internship</span>
+    </p>
+  </Link>
+</li>
 
         </ul>
       )}
