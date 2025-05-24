@@ -14,24 +14,24 @@ const StepsToAmmbassdar = () => {
           <p className="text-4xl text-[#4BA492]">
             <SlCalender />
           </p>
-          <p className="text-2xl">Application Submission</p>
-          <p className="text-5xl text-[#4BA492] font-bold">1</p>
+          <p className="text-xl">Application Submission</p>
+          <p className="text-3xl text-[#4BA492] font-medium">1</p>
         </div>
 
         <div className="flex justify-around lg:justify-normal gap-x-4 hover:scale-105 ease-in-out duration-300 hover:cursor-pointer shadow-lg dark:shadow-xl dark:shadow-gray-800 dark:border-t-0 border-t-1 rounded-md p-4 items-center">
           <p className="text-4xl text-[#4BA492]">
             <CgProfile />
           </p>
-          <p className="text-xl">Interview (Telephonic/Google Meet)</p>
-          <p className="text-5xl text-[#4BA492] font-bold">2</p>
+          <p className="text-xl">Online Interview</p>
+          <p className="text-3xl text-[#4BA492] font-medium">2</p>
         </div>
 
         <div className="flex justify-around lg:justify-normal gap-x-4  hover:scale-105 ease-in-out duration-300 hover:cursor-pointer shadow-lg border-t-1 rounded-md p-4 items-center dark:shadow-xl dark:shadow-gray-800 dark:border-t-0">
           <p className="text-4xl text-[#4BA492]">
             <GoCodeReview />
           </p>
-          <p className="text-xl">Selection and Offer Letter via Email</p>
-          <p className="text-5xl text-[#4BA492] font-bold">3</p>
+          <p className="text-xl">Selection Email</p>
+          <p className="text-3xl text-[#4BA492] font-medium">3</p>
         </div>
       </div>
     </div>
