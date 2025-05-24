@@ -10,27 +10,28 @@ interface SendMailProps {
 }
 
 export const sendMail = async ({ to, subject, body }: SendMailProps) => {
-  const { SMTP_EMAIL, SMTP_PASS } = process.env;
+  const { SMTP_EMAIL, SMTP_PASS ,SMTP_HOST,SMTP_PORT} = process.env;
 
-  if (!SMTP_EMAIL || !SMTP_PASS) {
+  if (!SMTP_EMAIL || !SMTP_PASS || !SMTP_HOST || !SMTP_PORT) {
+    // console.log("SMTP_EMAIL or SMTP_PASS environment variables are not set");
     console.log('SMTP_EMAIL or SMTP_PASS environment variables are not set');
     throw new Error('SMTP_EMAIL or SMTP_PASS environment variables are not set');
   }
 
   const transport = nodemailer.createTransport({
-    host: 'smtp.mailgun.org',  // Replace with your SMTP server
-    port: 587,
+    host: SMTP_HOST as string,  // Replace with your SMTP server
+    port: Number(SMTP_PORT),
     secure: false,  // Use TLS
     auth: {
       user: SMTP_EMAIL,
       pass: SMTP_PASS,
     },
-  });
+  } as nodemailer.TransportOptions);
 
   revalidatePath("/");
 
     await transport.sendMail({
-      from: "SoarX@soarx.tech", // Sender address
+      from: "team@campuscode.in", // Sender address
       to,
       subject,
       html: body,

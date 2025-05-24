@@ -10,6 +10,9 @@ import { truncateWord } from "@/utils/truncateWord";
 import Image from "next/image";
 import { FaPython,  FaUser } from "react-icons/fa";
 import { PiBankDuotone } from "react-icons/pi";
+import { FaCode } from "react-icons/fa";
+// Then use image: <FaCode size={24} />
+
 
 const dsa = [
   /*{
@@ -41,7 +44,15 @@ const dsa = [
     desc: "Represent us at your college",
     code: "/chapter-leaders",
     image: <PiBankDuotone size={ 24} />,
-  }
+  },
+
+  {
+  name: " 45-Day Web Development Training + Internship",
+  desc: "Learn Web Dev & Get Internship Experience!",
+  code: "/training-internship",
+  image: <FaCode size={23} className="mt-1" />,
+    
+},
 ];
 
 const HeaderDropdown = () => {
