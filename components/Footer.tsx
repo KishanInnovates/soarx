@@ -72,7 +72,7 @@ const Footer = () => {
   <div>
     <Link href="https://x.com/campuscodein" target="_blank">
       <div className="border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 flex items-center justify-center w-10 h-10">
-        <FaXTwitter className="text-4xl fill-white w-[16px] h-[16px]" />
+        <FaXTwitter className="text-4xl fill-white w-[14px] h-[14px]" />
       </div>
     </Link>
   </div>

@@ -13,9 +13,10 @@ function RefundPage() {
         REFUND & CANCELATION POLICY
       </h1>
       <p className="pl-7 pr-7 md:py-10 md:px-32 text-[1.2rem] text-center">
-        There is a strict no refund & no cancellation policy. You are entitled
-        to a refund only in the case where you have not been allotted the course
-        after payment.
+        REFUND & CANCELLATION POLICY There is a strict no refund & no
+        cancellation policy. You are entitled to a refund only in the case where
+        you have not been allotted the course after payment. If a refund is
+        approved, it will be credited to your account within 1-7 business days.
       </p>
     </div>
   );
