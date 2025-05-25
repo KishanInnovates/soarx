@@ -24,7 +24,6 @@ const CertificateOfCompletion = () => {
 </div>
 </div>
 
-        
         {/* ✅ RIGHT COLUMN — Certificate Image */}
         <div>
           <Image
