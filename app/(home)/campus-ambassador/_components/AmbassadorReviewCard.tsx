@@ -1,20 +1,33 @@
 import React from 'react'
 import Image from 'next/image'
 import { CgProfile } from 'react-icons/cg'
-function AmbassadorReviewCard({name , imageURL ,  position, review} : {name: string, imageURL: string ,position: string , review: string}) {
+function AmbassadorReviewCard({ name, imageURL, position, review }: { name: string, imageURL: string, position: string, review: string }) {
   return (
-    <div className="flex bg-gray-100 hover:shadow-lg hover:scale-105 ease-in-out transition-all duration-300 gap-x-5 hover:cursor-pointer dark:bg-gray-700 shadow-md rounded-lg p-4 md:p-8 mb-4">
-          <div className="w-1/6 flex justify-center dark:text-white pt-4 text-5xl">
-            <Image src={imageURL} width={70}  alt='' className='rounded-full max-h-[70px] min-h-[70px] min-w-[70px] max-w-[70px]'/>
-          </div>
-          <div className="w-5/6">
-            <h2 className="text-xl font-semibold">{name}</h2>
-            <h6>{position}</h6>
-            <p className="mt-2">
-             {review}
-            </p>
-          </div>
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 p-6 md:p-8">
+      {/* Image and Name Section */}
+      <div className="flex flex-col md:flex-row items-center gap-4 mb-6">
+        <div className="relative w-20 h-20 md:w-24 md:h-24">
+          <Image
+            src={imageURL}
+            alt={name}
+            fill
+            className="rounded-full object-cover border-4 border-[#4BA492]"
+          />
         </div>
+        <div className="text-center md:text-left">
+          <h2 className="text-2xl font-semibold text-[#4BA492]">{name}</h2>
+          <h6 className="text-gray-600 dark:text-gray-300 mt-1">{position}</h6>
+        </div>
+      </div>
+
+      {/* Review Section */}
+      <div className="relative">
+        <div className="absolute -left-2 top-0 bottom-0 w-1 bg-[#4BA492] rounded-full"></div>
+        <p className="pl-4 text-gray-700 dark:text-gray-200 leading-relaxed">
+          {review}
+        </p>
+      </div>
+    </div>
   )
 }
 

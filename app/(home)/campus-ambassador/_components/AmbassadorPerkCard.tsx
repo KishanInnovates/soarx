@@ -7,7 +7,7 @@ interface AmbassadorPerkCardProps {
 
 const AmbassadorPerkCard = ({ title, description }: AmbassadorPerkCardProps) => {
   return (
-    <div className="bg-[#FAF0F1] rounded-sm flex flex-col p-4 gap-y-2 hover:cursor-pointer dark:bg-gray-800 w-fit sm:w-auto transition-transform duration-400 ease-in-out hover:rounded-xl hover:-rotate-6">
+    <div className="bg-[#aae1d6] rounded-sm flex flex-col p-4 gap-y-2 hover:cursor-pointer dark:bg-gray-800 w-fit sm:w-auto transition-transform duration-400 ease-in-out hover:rounded-xl hover:-rotate-6">
       <div className="flex gap-x-2">
         <p className="text-3xl">
           <PiHandshakeLight />
