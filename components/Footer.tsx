@@ -14,6 +14,7 @@ import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
 import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.svg";
 import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.svg";
+import footerLogo from "@/public/campusCodeImages/footer.svg"; 
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
@@ -27,14 +28,14 @@ const Footer = () => {
               <div className="">
                 {/* Dynamically change logo based on theme */}
                 <Image
-                  src={theme === "dark" ? DarkLogo : LightLogo}
+                  src={theme === "dark" ? footerLogo : footerLogo}
                   width={180}
                   height={85}
                   className="h-[50px] sm:h-[65px] md:h-[85px] w-auto"
                   alt="Footer Logo"
                 />
               </div>
-              <h2 className="font-bold text-3xl md:text-5xl -mt-3">
+              <h2 className="pt-3 font-bold text-3xl md:text-5xl -mt-3">
                 Rise Together, Soar Higher
               </h2>
             </div>
