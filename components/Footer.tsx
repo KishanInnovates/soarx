@@ -14,7 +14,7 @@ import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
 import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.svg";
 import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.svg";
-import footerLogo from "@/public/campusCodeImages/footer.svg"; 
+import footerLogo from "@/public/campusCodeImages/Footer.svg"; 
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
