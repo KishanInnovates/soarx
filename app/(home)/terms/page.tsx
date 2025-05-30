@@ -648,7 +648,7 @@ function TermsPage() {
             These Terms and your use of the Services will be interpreted in
             accordance with the laws of India excluding its rules on conflicts
             of laws. You and we agree to submit any dispute arising under these
-            Terms to the personal jurisdiction of a court located in New Delhi
+            Terms to the personal jurisdiction of a court located in Haryana
             for any actions for which the parties retain the right to seek
             injunctive or other equitable relief in a court of competent
             jurisdiction to prevent the actual or threatened infringement,
@@ -664,7 +664,7 @@ function TermsPage() {
             arbitration in India, before a sole arbitrator mutually appointed by
             Members and Campus Code. Arbitration shall be conducted in
             accordance with the Arbitration and Conciliation Act, 1996. The seat
-            of such arbitration shall be New Delhi. All proceedings of such
+            of such arbitration shall be Haryana. All proceedings of such
             arbitration, including, without limitation, any awards, shall be in
             the English language. The award shall be final and binding on the
             parties to the dispute.
