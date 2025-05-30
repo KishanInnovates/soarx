@@ -201,7 +201,7 @@ const Header = ({ admin }: User) => {
 
               <li>
                 {/* <Pythonbootcamp /> */}
-                <ButtonAutxh />
+                <ButtonAuth />
               </li>
             </ul>
           </div>
