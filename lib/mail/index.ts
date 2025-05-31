@@ -12,27 +12,41 @@ interface SendMailProps {
 }
 
 export const sendMail = async ({ to, subject, body }: SendMailProps) => {
-  const { SMTP_EMAIL, SMTP_PASS } = process.env;
+  const { SMTP_EMAIL, SMTP_PASS, SMTP_HOST, SMTP_PORT } = process.env;
 
-  if (!SMTP_EMAIL || !SMTP_PASS) {
-    console.log('SMTP_EMAIL or SMTP_PASS environment variables are not set');
-    throw new Error('SMTP_EMAIL or SMTP_PASS environment variables are not set');
+  if (!SMTP_EMAIL || !SMTP_PASS || !SMTP_HOST || !SMTP_PORT) {
+    console.error("Missing SMTP credentials in environment variables.");
+    throw new Error("Missing SMTP credentials in environment variables.");
   }
 
+  const port = parseInt(SMTP_PORT, 10);
+  const isSecure = port === 465;
+
   const transport = nodemailer.createTransport({
-    host: 'smtp.mailgun.org',  // Replace with your SMTP server
-    port: 587,
-    secure: false,  // Use TLS
+    host: SMTP_HOST,
+    port,
+    secure: isSecure,
     auth: {
       user: SMTP_EMAIL,
       pass: SMTP_PASS,
     },
+    logger: true, // Add these two lines for detailed SMTP logs
+    debug: true,
   });
+
+  try {
+    await transport.verify();
+    console.log("SMTP connection verified successfully.");
+
+    if (!body) {
+      console.warn("Email body is empty.");
+      throw new Error("Email body is required.");
+    }
 
     revalidatePath("/");
 
-    await transport.sendMail({
-      from: "SoarX@soarx.tech", // Sender address
+    const info = await transport.sendMail({
+      from: '"The SoarX Team" <team@soarx.me>', // Must be verified in Resend
       to,
       subject,
       html: body,
