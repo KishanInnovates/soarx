@@ -6,7 +6,7 @@ const StepsToAmmbassdar = () => {
   return (
     <div className="w-full flex flex-col items-center gap-y-14 pt-6 pb-10 pl-6 pr-5 md:pr-12 lg:pr-4 xl:pl-0 xl:pr-8 2xl:pl-7 2xl:pr-36">
       <div className="text-3xl md:text-4xl font-semibold">
-        Become a <span className="text-[#4BA492]">Campus Coder</span> in 3 simple
+        Become a <span className="text-[#4BA492]">SoarXer</span> in 3 simple
         steps
       </div>
       <div className="flex flex-col lg:flex-row  gap-x-7 lg:gap-x-4 gap-y-12 lg:gap-y-0 w-full justify-between">

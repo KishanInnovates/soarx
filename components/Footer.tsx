@@ -49,11 +49,11 @@ const Footer = () => {
               <div className="mb-4 flex gap-2 max-w-[360px] items-center">
                 <AiOutlineMail className="text-xl font-medium" />{" "}
                 <a
-                  href="mailto:team@campuscode.in"
+                  href="mailto:soarxnetwork@gmail.com"
                   title="email"
                   className="max-[479px]:text-sm"
                 >
-                  team@campuscode.in
+                  soarxnetwork@gmail.com
                 </a>
               </div>
               <div className="mb-4 flex gap-2 max-w-[360px] items-center">
