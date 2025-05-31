@@ -218,11 +218,11 @@ function CampusApplyCard() {
               <h5 className="font-bold mt-2">Duration: 1 Year</h5>
               <h6 className="font-bold mt-2">Roles & Responsibilities:</h6>
               <ul className="list-disc pl-5 mt-2 flex flex-col gap-2">
-                <li>Establish and effectively lead a Campus Code chapter at your college.</li>
+                <li>Establish and effectively lead a SoarX chapter at your college.</li>
                 <li>Form a core team by conducting interviews and selecting members.</li>
                 <li>Organize and manage events, workshops, and hackathons on campus.</li>
                 <li>Foster a tech community by engaging with students and organizing networking opportunities.</li>
-                <li>Represent Campus Code Network and build partnerships with industry professionals and organizations.</li>
+                <li>Represent SoarX Network and build partnerships with industry professionals and organizations.</li>
               </ul>
             </div>
             <button
@@ -248,11 +248,11 @@ function CampusApplyCard() {
               <h5 className="font-bold mt-2">Duration: 6 Months</h5>
               <h6 className="font-bold mt-2">Roles & Responsibilities:</h6>
               <ul className="list-disc pl-5 mt-2 flex flex-col gap-2">
-                <li>Promote Campus Code events, workshops, and initiatives on campus.</li>
-                <li>Engage with students and encourage participation in Campus Code activities.</li>
+                <li>Promote SoarX events, workshops, and initiatives on campus.</li>
+                <li>Engage with students and encourage participation in SoarX activities.</li>
                 <li>Assist in organizing and coordinating events, both online and offline.</li>
-                <li>Represent Campus Code Network in a positive light and embody its values and mission.</li>
-                <li>Provide feedback and suggestions for improving Campus Code programs and initiatives.</li>
+                <li>Represent SoarX Network in a positive light and embody its values and mission.</li>
+                <li>Provide feedback and suggestions for improving SoarX programs and initiatives.</li>
               </ul>
             </div>
             <button
@@ -293,7 +293,7 @@ function CampusApplyCard() {
                           htmlFor="WhyCapterLeader"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          Why do you want to be a Chapter Leader for Campus Code?{" "}
+                          Why do you want to be a Chapter Leader for SoarX?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -352,7 +352,7 @@ function CampusApplyCard() {
                           htmlFor="StrategyForSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How would you go about recruiting and building a core team for the Campus Code chapter?{" "}
+                          How would you go about recruiting and building a core team for the SoarX chapter?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -372,7 +372,7 @@ function CampusApplyCard() {
                           htmlFor="CoreTeamSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How would you go about recruiting and building a core team for the Campus Code chapter?{" "}
+                          How would you go about recruiting and building a core team for the SoarX chapter?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -410,7 +410,7 @@ function CampusApplyCard() {
                           htmlFor="WeekHoursForChapterLeader"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How many hours per week can you commit to the Campus Code chapter leader role?{" "}
+                          How many hours per week can you commit to the SoarX chapter leader role?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -449,7 +449,7 @@ function CampusApplyCard() {
                           htmlFor="HearAboutSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How did you hear about Campus Code? <span className="text-[#4BA492]">*</span>
+                          How did you hear about SoarX? <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
                           type="text"
@@ -539,7 +539,7 @@ function CampusApplyCard() {
                           htmlFor="WhyCampusAmbassador"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          Why do you want to be a Campus Ambassador for Campus Code?{" "}
+                          Why do you want to be a Campus Ambassador for SoarX?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -657,7 +657,7 @@ function CampusApplyCard() {
                           htmlFor="HearAboutSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How did you hear about the Campus Code Campus Ambassador Program?{" "}
+                          How did you hear about the SoarX Campus Ambassador Program?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input

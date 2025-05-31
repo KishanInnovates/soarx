@@ -14,7 +14,7 @@ const inter = Roboto({ weight: '400', subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "SoarX",
   description:
-    "Campus Code is a nationwide community dedicated to empowering students through impactful events, sessions, and hackathons.",
+    "SoarX is a nationwide community dedicated to empowering students through impactful events, sessions, and hackathons.",
   metadataBase: new URL("https://soarx.me/"),
   
 };

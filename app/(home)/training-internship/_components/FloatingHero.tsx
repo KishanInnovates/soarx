@@ -1,5 +1,5 @@
 "use client";
-import { courseDetailsHero, courseDetailsHeroFloat } from "@/constants/dlc";
+import { courseDetailsHero, courseDetailsHeroFloat1 } from "@/constants/dlc";
 import Image from "next/image";
 import React, { useEffect } from "react";
 import { useGlobalState } from "@/lib/zustand";
@@ -21,7 +21,7 @@ const FloatingHero = () => {
     toast.info("Redirecting to Enrollment Form...", {
       toastId: "enroll-toast",
     });
-    window.open("https://forms.gle/GPAteAuLtcXYHFVVA");
+    
   };
 
 
@@ -38,12 +38,12 @@ const FloatingHero = () => {
               <span className="text-3xl font-semibold text-[#4BA492]">
                 ₹999
               </span>
-              <del className="text-shark text-2xl">₹1999</del>
+              <del className="text-shark text-2xl">₹4999</del>
             </div>
             <p className="text-xl font-semibold dark:text-white">
               This Course Includes :
             </p>
-            {courseDetailsHeroFloat.map((course, index) => (
+            {courseDetailsHeroFloat1.map((course, index) => (
               <p key={index} className="dark:text-white flex gap-x-3">
                 <AiFillThunderbolt size="24" fill="#4BA492" />
                 {course}
@@ -64,9 +64,9 @@ const FloatingHero = () => {
               <div>
                 <button
                   onClick={handleNotify}
-                  className=" signInbut hover:bg-purple-800 ease-in-out transition-all duration-300 w-full text-white px-2 font-medium rounded-xl"
+                  className=" signInbut  ease-in-out transition-all duration-300 w-full text-white px-2 font-medium rounded-xl"
                 >
-                  Enroll Now
+                  Coming Soon
                 </button>
               </div>
           </motion.div>
