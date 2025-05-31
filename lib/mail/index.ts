@@ -31,7 +31,7 @@ export const sendMail = async ({ to, subject, body }: SendMailProps) => {
   revalidatePath("/");
 
     await transport.sendMail({
-      from: "team@campuscode.in", // Sender address
+      from: "soarxnetwork@gmail.com", // Sender address
       to,
       subject,
       html: body,

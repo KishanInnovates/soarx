@@ -177,7 +177,7 @@ function PolicyPage() {
         generally users use the same password on multiple sites, to prevent any
         kind of theft, piracy or unauthorised access. If you think that your
         SoarX account has been compromised, you can contact us by writing an
-        email to team@campuscode.in 
+        email to soarxnetwork@gmail.com 
       </p>
       <h2 className="font-bold  text-[25px] md:text-3xl pl-7 pr-4 pt-10 md:px-32 ">
         7. CHANGES TO THIS POLICY
