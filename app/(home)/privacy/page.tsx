@@ -13,16 +13,16 @@ function PolicyPage() {
         PRIVACY POLICY
       </h1>
       <p className="pl-7 pr-7 sm:py-10 sm:px-32 text-[1.2rem]">
-        This Privacy Policy discloses the privacy practices for Campus Code (“We/we”
+        This Privacy Policy discloses the privacy practices for SoarX (“We/we”
         or “Us/us”) with regard to Your (“You/you” or “Your/your”) use of the
-        online platform www.campuscode.in (“Website”). This Privacy Policy and
+        online platform www.soarx.me (“Website”). This Privacy Policy and
         Terms of Use describes our current practices regarding, including your
         choices in relation to how we collect, compile, store, use, share and
         secure your personal information across our Website. It also describes
         your choices regarding access, use and correction of personal
         information and your rights in relation to your personal information and
         how you can contact us or authorities in the event you have a grievance
-        or complaint. By visiting www.campuscode.in, you agree to be bound by the
+        or complaint. By visiting www.soarx.me, you agree to be bound by the
         terms and conditions of this Privacy Policy. Kindly go through this
         Privacy Policy carefully. By using the Website, you indicate that you
         understand and abide by this Policy. If you are not in agreement with
@@ -39,7 +39,7 @@ function PolicyPage() {
       </h2>
       <p className="pl-7 pr-7 sm:py-10 sm:px-32 text-[1.2rem]">
         As a visitor, you can browse through our Website to find out more about
-        Campus Code. You are not required to provide us with any Personal Data if you
+        SoarX. You are not required to provide us with any Personal Data if you
         are merely a visitor. When you visit the Site, we collect and store
         certain information in order to increase security, analyse developments
         and administer the Website with a view to help us in making customer
@@ -100,9 +100,9 @@ function PolicyPage() {
         paid products, we store information about the web pages on our servers.
         This helps us to track items that have been completed by you, and those
         that you need to see. The user’s full name and his/her display picture
-        can be publicly displayed on the Website. Campus Code can seek more
+        can be publicly displayed on the Website. SoarX can seek more
         information regarding billing information, address, certificates, etc
-        depending on what profile and what services they are seeking. Campus Code can
+        depending on what profile and what services they are seeking. SoarX can
         use technologies like cookies, clear gifs, log files, etc to help
         understand how you interact with our site and services, so as to render
         a better experience.
@@ -131,11 +131,11 @@ function PolicyPage() {
       </p>
       <h2 className="font-bold  text-[25px] md:text-3xl pl-7 pr-4 pt-10 md:px-32 ">3. COMMUNITY</h2>
       <p className="pl-7 pr-7 md:py-10 md:px-32 text-[1.2rem]">
-        Campus Code is a community, wherein we offer a number of features that allow
+        SoarX is a community, wherein we offer a number of features that allow
         members to connect and communicate in public or semi-public spaces, such
         as Forums and Teams. Please use your judgment before posting in these
         community spaces or sharing your personal information with others on
-        Campus Code. You should be aware that any personal information you submit
+        SoarX. You should be aware that any personal information you submit
         there can be read, collected, or used by others, or could be used to
         send you unsolicited messages.
       </p>
@@ -176,14 +176,14 @@ function PolicyPage() {
         passwords are encrypted in 64-bit encryption and stored because
         generally users use the same password on multiple sites, to prevent any
         kind of theft, piracy or unauthorised access. If you think that your
-        Campus Code account has been compromised, you can contact us by writing an
+        SoarX account has been compromised, you can contact us by writing an
         email to team@campuscode.in 
       </p>
       <h2 className="font-bold  text-[25px] md:text-3xl pl-7 pr-4 pt-10 md:px-32 ">
         7. CHANGES TO THIS POLICY
       </h2>
       <p className="pl-7 pr-7 md:py-10 md:px-32 text-[1.2rem]">
-        Campus Code reserves the right to change this Privacy Policy as we may deem
+        SoarX reserves the right to change this Privacy Policy as we may deem
         necessary from time to time or as may be required by law. Any changes
         will be immediately posted on the Web Site and you are deemed to have
         accepted the terms of the Policy on your first use of the Web Site

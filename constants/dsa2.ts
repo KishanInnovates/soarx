@@ -76,7 +76,7 @@ export const advantageDsa2 = [
   },
   {
     icon: "🥰",
-    title: "Mentorship from engineering leaders at Campus Code",
+    title: "Mentorship from engineering leaders at SoarX",
     color: "#fcd34d",
   },
   {
@@ -97,43 +97,43 @@ export const advantageDsa2 = [
 ];
 
 export const responsibilityDsa2 = [
-  "Lead the Campus Code community within your campus",
+  "Lead the SoarX community within your campus",
   "Conduct Hackathons and assessment tests or/and plug in with existing events",
-  "Establish communication between Campus Code& the coding communities",
-  "Network with the Campus Code Campus Ambassador community by sharing resources, training material and feedback",
+  "Establish communication between SoarX& the coding communities",
+  "Network with the SoarX Campus Ambassador community by sharing resources, training material and feedback",
   "Drive registrations for ongoing client hackathons, coding events and practice sessions",
 ];
 
 export const itemsFaqDsa2 = [
   {
     id: "1",
-    question: "What is Campus Code Network and What does it do?",
+    question: "What is SoarX Network and What does it do?",
     answer:
-      "Campus Code Network is a nationwide tech community of college students dedicated to igniting the potential of students through engaging events, sessions, and hackathons.",
+      "SoarX Network is a nationwide tech community of college students dedicated to igniting the potential of students through engaging events, sessions, and hackathons.",
   },
   {
     id: "2",
-    question: "How can I become a part of Campus Code?",
+    question: "How can I become a part of SoarX?",
     answer:
-      "You can become a part of Campus Code by applying for our Campus Lead or Community Ambassador programs.",
+      "You can become a part of SoarX by applying for our Campus Lead or Community Ambassador programs.",
   },
   {
     id: "3",
-    question: "What are the benefits of joining Campus Code?",
+    question: "What are the benefits of joining SoarX?",
     answer:
-      "Joining Campus Code offers opportunities for networking with industry professionals, skill development, recognition, rewards, and more..",
+      "Joining SoarX offers opportunities for networking with industry professionals, skill development, recognition, rewards, and more..",
   },
   {
     id: "4",
     question: "What is the Community Ambassador Program?",
     answer:
-      "The Community Ambassador Program is designed for students who want to represent Campus Code at their college or university. Ambassadors organize events, engage with the community, and promote Campus Code initiatives on campus.",
+      "The Community Ambassador Program is designed for students who want to represent SoarX at their college or university. Ambassadors organize events, engage with the community, and promote SoarX initiatives on campus.",
   },
   {
     id: "5",
     question: "What is the Chapter Leader Program?",
     answer:
-      "The Chapter Leader Program is for students who want to establish and lead a Campus Codechapter at their college or university. Leaders coordinate events, manage a team, and drive the growth of the Campus Code community on campus.",
+      "The Chapter Leader Program is for students who want to establish and lead a SoarXchapter at their college or university. Leaders coordinate events, manage a team, and drive the growth of the SoarX community on campus.",
   },
   {
     id: "6",
@@ -151,7 +151,7 @@ export const itemsFaqDsa2 = [
   {
     id: "8",
     question:
-      "How can I contact Campus Code for further inquiries?",
+      "How can I contact SoarX for further inquiries?",
     answer:
       "You can contact us via email at team@soarx.tech or drop a WhatsApp message at +91 87086 86261.",
   },
