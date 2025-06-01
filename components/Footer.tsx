@@ -12,11 +12,9 @@ import { BsTelephone } from "react-icons/bs";
 import { AiOutlineMail } from "react-icons/ai";
 import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
-import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.svg";
-import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.svg";
-import footerLogo from "@/public/campusCodeImages/Footer.svg"; 
-import lightLogo from "@/public/campusCodeImages/lightLogo.svg";
-import darkLogo from "@/public/campusCodeImages/darkLogo.svg";
+
+import lightLogo from "@/public/campusCodeImages/lightLogo.png";
+import darkLogo from "@/public/campusCodeImages/darkLogo.png";
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
