@@ -43,9 +43,9 @@ const Header = ({ admin }: User) => {
     >
       <Image
         src={theme === "dark" ? darkLogo : lightLogo}
-        width={100}
-        height={30}
-        className="h-[45px] sm:h-[50px] md:h-[58px] w-auto"
+        width={70}
+        height={20}
+        className="h-[40px] sm:h-[45px] md:h-[54px] w-auto"
         alt="Header Logo"
       />
     </motion.div>

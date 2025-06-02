@@ -31,7 +31,7 @@ const Footer = () => {
                   src={theme === "dark" ? darkLogo : lightLogo}
                   width={180}
                   height={85}
-                  className="h-[50px] sm:h-[65px] md:h-[85px] w-auto"
+                  className="h-[60px] sm:h-[70px] md:h-[90px] w-auto"
                   alt="Footer Logo"
                 />
               </div>
