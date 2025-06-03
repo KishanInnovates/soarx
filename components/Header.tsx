@@ -5,9 +5,8 @@ import Link from "next/link";
 import { Fade as Hamburger } from "hamburger-react";
 import { usePathname, useRouter } from "next/navigation";
 import { Admin, User } from "@prisma/client";
-import LightLogo from "@/public/campusCodeImages/Light Mode - NavBar Logo.svg";
-import DarkLogo from "@/public/campusCodeImages/Dark Mode - NavBar Logo.svg";
-import newlogo from "@/public/campusCodeImages/new logo.svg";
+import lightLogo1 from "@/public/campusCodeImages/lightLogo1.png";
+import darkLogo1 from "@/public/campusCodeImages/darkLogo1.png";
 import { useTheme } from "next-themes";
 import HeaderDropdown from "./HeaderDropdown";
 import ButtonAuth from "./ButtonAuth";
@@ -43,10 +42,10 @@ const Header = ({ admin }: User) => {
       }}
     >
       <Image
-        src={theme === "dark" ? newlogo : newlogo}
-        width={100}
-        height={30}
-        className="h-[45px] sm:h-[50px] md:h-[58px] w-auto"
+        src={theme === "dark" ? darkLogo1 : lightLogo1}
+        width={70}
+        height={20}
+        className="h-[40px] sm:h-[45px] md:h-[54px] w-auto"
         alt="Header Logo"
       />
     </motion.div>

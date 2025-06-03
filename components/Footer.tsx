@@ -12,9 +12,9 @@ import { BsTelephone } from "react-icons/bs";
 import { AiOutlineMail } from "react-icons/ai";
 import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
-import LightLogo from "@/public/campusCodeImages/Light Mode - Footer Logo.svg";
-import DarkLogo from "@/public/campusCodeImages/Dark Mode - Footer Logo.svg";
-import footerLogo from "@/public/campusCodeImages/Footer.svg"; 
+
+import lightLogo1 from "@/public/campusCodeImages/lightLogo1.png";
+import darkLogo1 from "@/public/campusCodeImages/darkLogo1.png";
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
@@ -28,10 +28,10 @@ const Footer = () => {
               <div className="">
                 {/* Dynamically change logo based on theme */}
                 <Image
-                  src={theme === "dark" ? footerLogo : footerLogo}
+                  src={theme === "dark" ? darkLogo1 : lightLogo1}
                   width={180}
                   height={85}
-                  className="h-[50px] sm:h-[65px] md:h-[85px] w-auto"
+                  className="h-[60px] sm:h-[70px] md:h-[90px] w-auto"
                   alt="Footer Logo"
                 />
               </div>
