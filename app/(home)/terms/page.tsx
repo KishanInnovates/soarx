@@ -18,28 +18,30 @@ function TermsPage() {
       </h2>
 
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        1. Campus Code provides online courses and conducts online classes, live demo,
-        doubt clearing sessions for the students seeking to enrol for such
+        1. SoarX is legally registered as an Udyam enterprise under the
+        Ministry of Micro, Small & Medium Enterprises (MSME) by Mr. MAYANK ARORA<br /> <br />
+        2. SoarX provides online courses and conducts online classes, live
+        demo, doubt clearing sessions for the students seeking to enrol for such
         courses (the &quot; Services&quot;), which Services are accessible at
-        https://www.campuscode.in/ and any other websites through which Campus Code makes
-        the Services available (collectively, the &quot;Site &quot;) and as
-        applications for mobile, tablet and other smart devices and application
-        program interfaces (collectively, the &quot;Applications&quot;). <br />{" "}
-        <br /> 2. By accessing or using the Site, Application or Services or by
-        downloading or posting any content from or on the Site, via the
-        Applications, you would be indicating that you have read, and that you
-        understand and agree to be bound by these terms and receive our Services
-        (“ Terms of Services” or “Terms”), whether or not you have registered
-        with the Site and/or Application. <br /> <br /> 3. Therefore, kindly
-        read these Terms of service before accessing or using the Site,
-        Application or Services or downloading or posting any content from or on
-        the Site, via the Application or through the Services, carefully as they
-        contain important information regarding your legal rights, remedies and
-        obligations. <br /> <br /> 4. If you do not agree to these Terms, then
-        you have no right to access or use the Site, Application, Services, or
-        Collective Content (as defined below). <br /> <br /> 5. If you are using
-        the Site, Application or Services then these Terms of Service are
-        binding between you and Campus Code.
+        https://www.soarx.me/ and any other websites through which Campus
+        Code makes the Services available (collectively, the &quot;Site &quot;)
+        and as applications for mobile, tablet and other smart devices and
+        application program interfaces (collectively, the
+        &quot;Applications&quot;). <br /> <br /> 3. By accessing or using the
+        Site, Application or Services or by downloading or posting any content
+        from or on the Site, via the Applications, you would be indicating that
+        you have read, and that you understand and agree to be bound by these
+        terms and receive our Services (“ Terms of Services” or “Terms”),
+        whether or not you have registered with the Site and/or Application.{" "}
+        <br /> <br /> 4. Therefore, kindly read these Terms of service before
+        accessing or using the Site, Application or Services or downloading or
+        posting any content from or on the Site, via the Application or through
+        the Services, carefully as they contain important information regarding
+        your legal rights, remedies and obligations. <br /> <br /> 5. If you do
+        not agree to these Terms, then you have no right to access or use the
+        Site, Application, Services, or Collective Content (as defined below).{" "}
+        <br /> <br /> 6. If you are using the Site, Application or Services then
+        these Terms of Service are binding between you and SoarX.
       </p>
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
@@ -54,40 +56,41 @@ function TermsPage() {
         courses listed on the Site or Application. <br /> <br /> 2. Course
         Fees&quot; means the fee or amount that are due and payable by a Student
         for enrolment of Course. <br /> <br /> 3. Collective Content&quot; means
-        Member Content and Campus Code Content. <br /> <br /> 4. Content&quot; means
-        text, graphics, images, music, software (excluding the Application),
-        audio, video, information or other materials. <br /> <br /> 5.
-        Listing&quot; means Courses that are listed by Campus Code as available via
-        the Site, Application, and Services. <br /> <br /> 6. Member&quot; means
-        a person, who completes Campus Code’s account registration process, including
-        but not limited to Teachers and Students, as described under Account
-        Registration &quot; in Clause 7 below. <br /> <br /> 7. Member
-        Content&quot; means all Content that a Member posts, uploads, publishes,
-        submits, transmits, or includes in their Listing, Member profile or
-        Campus Code promotional campaign to be made available through the Site,
-        Application or Services. <br /> <br /> 8. Payment Method&quot; means a
-        payment method that you have added to your Campus Code Account, such as a
-        credit card, debit card or net banking. <br /> <br /> 9. Student&quot;
-        means a Member who enrols for Courses on Application or Site, in case of
-        minor student the parent or guardian who enrol their child or ward for
-        the Courses on Application or Site. <br /> <br /> 10. Tax&quot; or
-        &quot;Taxes&quot; mean any sales taxes, value added taxes (VAT), goods
-        and services taxes (GST), service tax, that Campus Code may be required by law
-        to collect and remit to governmental agencies, and other similar
-        municipal, state, federal and national indirect or other withholding and
-        personal or corporate income taxes. <br /> <br /> 11. Teacher” means a
-        Member who has been selected by Campus Code in order to provide services
-        through the Site or Application. <br /> <br /> 12. Campus Code Content&quot;
-        means all Content that Campus Code makes available through the Site,
-        Application, Services, or its related promotional campaigns and official
-        social media channels, including any Content licensed from a third
-        party, but excluding Student Content.
+        Member Content and SoarX Content. <br /> <br /> 4. Content&quot;
+        means text, graphics, images, music, software (excluding the
+        Application), audio, video, information or other materials. <br />{" "}
+        <br /> 5. Listing&quot; means Courses that are listed by SoarX as
+        available via the Site, Application, and Services. <br /> <br /> 6.
+        Member&quot; means a person, who completes SoarX’s account
+        registration process, including but not limited to Teachers and
+        Students, as described under Account Registration &quot; in Clause 7
+        below. <br /> <br /> 7. Member Content&quot; means all Content that a
+        Member posts, uploads, publishes, submits, transmits, or includes in
+        their Listing, Member profile or SoarX promotional campaign to be
+        made available through the Site, Application or Services. <br /> <br />{" "}
+        8. Payment Method&quot; means a payment method that you have added to
+        your SoarX Account, such as a credit card, debit card or net
+        banking. <br /> <br /> 9. Student&quot; means a Member who enrols for
+        Courses on Application or Site, in case of minor student the parent or
+        guardian who enrol their child or ward for the Courses on Application or
+        Site. <br /> <br /> 10. Tax&quot; or &quot;Taxes&quot; mean any sales
+        taxes, value added taxes (VAT), goods and services taxes (GST), service
+        tax, that SoarX may be required by law to collect and remit to
+        governmental agencies, and other similar municipal, state, federal and
+        national indirect or other withholding and personal or corporate income
+        taxes. <br /> <br /> 11. Teacher” means a Member who has been selected
+        by SoarX in order to provide services through the Site or
+        Application. <br /> <br /> 12. SoarX Content&quot; means all
+        Content that SoarX makes available through the Site, Application,
+        Services, or its related promotional campaigns and official social media
+        channels, including any Content licensed from a third party, but
+        excluding Student Content.
       </p>
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         3. GDPR COMPLIANCE STATEMENT
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        Campus Code Respects And Complies With The EU General Data Protection
+        SoarX Respects And Complies With The EU General Data Protection
         Regulations (GDPR). Some Of The Key Ways We Comply With These
         Regulations Are: <br /> <br /> 1. Consent : We explain what you’re
         consenting to clearly and without ‘legalese’, and ask that you
@@ -101,7 +104,7 @@ function TermsPage() {
         have compared your rights to the public interest in the availability of
         the data, we may delete your personal data where you have requested
         this. <br /> <br /> 5. Listing&quot; means Courses that are listed by
-        Campus Code as available via the Site, Application, and Services. <br />{" "}
+        SoarX as available via the Site, Application, and Services. <br />{" "}
         <br /> 6. Data Portability : We allow you to receive the personal data
         concerning you, which we will provide in a &apos;commonly used and
         machine readable format&apos; and you have the right to transmit that
@@ -117,23 +120,25 @@ function TermsPage() {
         can open an account and help you enrol in courses that are appropriate
         for you.
       </p>
-      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">4. COMMUNITY</h2>
+      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
+        4. COMMUNITY
+      </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         <ul className="list-disc ml-10">
           <li>
             {" "}
-            Campus Code will create Listing of various Courses and the details about
-            the Course will be listed on the Website. Listings will be made
-            publicly available on the Website.
+            SoarX will create Listing of various Courses and the details
+            about the Course will be listed on the Website. Listings will be
+            made publicly available on the Website.
           </li>
           <li>
-            Kindly note that Campus Code assumes no responsibility for a
+            Kindly note that SoarX assumes no responsibility for a
             Student&apos;s compliance with any agreements with or duties to
-            third parties, applicable laws, rules and regulations. Campus Code
+            third parties, applicable laws, rules and regulations. SoarX
             reserves the right, at any time and without prior notice, to remove
-            or disable access to any Student for any reason, that Campus Code, in its
-            sole discretion, considers to be objectionable for any reason, in
-            violation of these Terms
+            or disable access to any Student for any reason, that SoarX,
+            in its sole discretion, considers to be objectionable for any
+            reason, in violation of these Terms
           </li>
         </ul>
       </p>
@@ -145,7 +150,7 @@ function TermsPage() {
         To Obtain For Actions Of Other Members Or Other Third Parties Will Be
         Limited To A Claim Against The Particular Members Or Other Third Parties
         Who Caused You Harm. You Agree Not To Attempt To Impose Liability On Or
-        Seek Any Legal Remedy From Campus Code With Respect To Such Actions.
+        Seek Any Legal Remedy From SoarX With Respect To Such Actions.
       </p>
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         6. USER CONDUCT
@@ -172,7 +177,7 @@ function TermsPage() {
           <li>
             Use The Website For Any Commercial Or Other Purposes That Are Not
             Expressly Permitted By These Terms Or In A Manner That Falsely
-            Implies Campus Code Endorsement;
+            Implies SoarX Endorsement;
           </li>
           <li>
             {" "}
@@ -180,9 +185,9 @@ function TermsPage() {
             The Website For Purposes Not Expressly Permitted By These Terms;
           </li>
           <li>
-            Infringe The Rights Of Campus Code Or The Rights Of Any Other Person Or
-            Entity, Including Without Limitation, Their Intellectual Property,
-            Privacy, Publicity Or Contractual Right.
+            Infringe The Rights Of SoarX Or The Rights Of Any Other Person
+            Or Entity, Including Without Limitation, Their Intellectual
+            Property, Privacy, Publicity Or Contractual Right.
           </li>
           <li>
             {" "}
@@ -204,8 +209,8 @@ function TermsPage() {
           </li>
           <li>
             Recruit Or Otherwise Solicit Any Member To Join Third-Party Services
-            Or Websites That Are Competitive To Campus Code, Without Campus Code&apos;s
-            Prior Written Approval;
+            Or Websites That Are Competitive To SoarX, Without Campus
+            Code&apos;s Prior Written Approval;
           </li>
           <li>
             Impersonate Any Person Or Entity, Or Falsify Or Otherwise
@@ -216,8 +221,8 @@ function TermsPage() {
             Interact With The Website;
           </li>
           <li>
-            Violate These Terms Or Campus Code&apos;s Then-Current Policies And Or
-            Standards;
+            Violate These Terms Or SoarX&apos;s Then-Current Policies And
+            Or Standards;
           </li>
           <li>
             Engage In Disruptive, Circumventive, Abusive Or Harassing Behaviour
@@ -229,19 +234,19 @@ function TermsPage() {
           </li>
           <li>
             Use Or Display Website Or Any Individual Element Within The Website,
-            Campus Code&apos;s Name, Any Campus Code Trademark, Logo Or Other Proprietary
-            Information, Or The Layout And Design Of Any Page Or Form Contained
-            On A Page In The Website Without Campus Code&apos;s Express Written
-            Consent;
+            SoarX&apos;s Name, Any SoarX Trademark, Logo Or Other
+            Proprietary Information, Or The Layout And Design Of Any Page Or
+            Form Contained On A Page In The Website Without SoarX&apos;s
+            Express Written Consent;
           </li>
           <li>
             {" "}
-            Access, Tamper With, Or Use Non-Public Areas Of The Website,
-            Campus Code&apos;s Computer Systems, Or The Technical Delivery Systems Or
-            Campus Code&apos;s Providers;
+            Access, Tamper With, Or Use Non-Public Areas Of The Website, Campus
+            Code&apos;s Computer Systems, Or The Technical Delivery Systems Or
+            SoarX&apos;s Providers;
           </li>
           <li>
-            Attempt To Probe, Scan, Or Test The Vulnerability Of Any Campus Code
+            Attempt To Probe, Scan, Or Test The Vulnerability Of Any SoarX
             System Or Network Or Breach Any Security Or Authentication Measures;
           </li>
           <li>
@@ -260,46 +265,48 @@ function TermsPage() {
             Foregoing;
           </li>
         </ul>
-        <br /> <br /> 2. Campus Code has the right to investigate and prosecute
+        <br /> <br /> 2. SoarX has the right to investigate and prosecute
         violations of any of the above to the fullest extent of the law. In
-        addition, and as set in these Terms, Campus Code may take a range of actions
-        against you for a violation of this Section or these Terms. <br />{" "}
-        <br /> 3. Campus Code may access, preserve and disclose any of your
-        information if we are required to do so by law, or if we believe in good
-        faith that it is reasonably necessary to <br /> <br />
-        (i) respond to claims asserted against Campus Code <br /> <br />
+        addition, and as set in these Terms, SoarX may take a range of
+        actions against you for a violation of this Section or these Terms.{" "}
+        <br /> <br /> 3. SoarX may access, preserve and disclose any of
+        your information if we are required to do so by law, or if we believe in
+        good faith that it is reasonably necessary to <br /> <br />
+        (i) respond to claims asserted against SoarX <br /> <br />
         (ii) comply with legal process, <br /> <br />
         (iii) enforce our agreements with users, <br /> <br />
         (iii) for fraud prevention, or <br /> <br /> (iv) protect the rights,
-        property or safety of Campus Code and its users. <br /> <br /> 4. You
-        acknowledge that Campus Code has no obligation to monitor your access to or
-        use of the Website, or to review or edit any Member Content, but has the
-        right to do so for the purpose of operating and improving the Website.
+        property or safety of SoarX and its users. <br /> <br /> 4. You
+        acknowledge that SoarX has no obligation to monitor your access to
+        or use of the Website, or to review or edit any Member Content, but has
+        the right to do so for the purpose of operating and improving the
+        Website.
       </p>
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         7. CHILD SAFETY POLICY
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         1. This policy is applicable to all persons and organizations associated
-        with Campus Code, referred to as Campus Code’s Stakeholders, including:
+        with SoarX, referred to as SoarX’s Stakeholders, including:
         <ul className="list-disc ml-10">
           <li>
-            Employees Of Campus Code, Who Maybe Full-Time Or Part-Time Employees,
-            Permanent Or Temporary Employee, Regular Permanent Employee Or
-            Employed On Contract
+            Employees Of SoarX, Who Maybe Full-Time Or Part-Time
+            Employees, Permanent Or Temporary Employee, Regular Permanent
+            Employee Or Employed On Contract
           </li>
           <li>
             Organizations And Persons Belonging To That Organization, Who May
-            Partner And/ Or Work With Campus Code In Any Capacity, Even For A Limited
-            Time Period Or Job
+            Partner And/ Or Work With SoarX In Any Capacity, Even For A
+            Limited Time Period Or Job
           </li>
           <li>
-            Volunteers Who May Work With Campus Code Even For A Limited Period Of Time
+            Volunteers Who May Work With SoarX Even For A Limited Period
+            Of Time
           </li>
           <li>
-            Children Enrolled As Students Of Campus Code And Their Parents Or
+            Children Enrolled As Students Of SoarX And Their Parents Or
             Guardians Who Associate With The Child In The Official Records Of
-            Campus Code
+            SoarX
           </li>
           <li>
             Children Who May Not Be Enrolled But Are Reached Out Through
@@ -308,18 +315,19 @@ function TermsPage() {
           </li>
           <li>
             Any Other Person Or Organisations Who May Be Officially Associated
-            With Campus Code And Its Ambit Of Work And Activity
+            With SoarX And Its Ambit Of Work And Activity
           </li>
         </ul>
         <br />
-        2. In instances and circumstances where Campus Code may not have required
-        control over the person alleged of any concern under this policy,
-        including an instance of child abuse, Campus Code shall provide the required
-        cooperation to such parent or guardian of the affected child, in
-        approaching any external, legal mechanism including the Police and/or
-        the Courts, though Campus Code is itself not personally liable in such
-        instances. Campus Code expects all its stakeholders falling within the scope
-        of this policy to adhere to the following child safety code of conduct :
+        2. In instances and circumstances where SoarX may not have
+        required control over the person alleged of any concern under this
+        policy, including an instance of child abuse, SoarX shall provide
+        the required cooperation to such parent or guardian of the affected
+        child, in approaching any external, legal mechanism including the Police
+        and/or the Courts, though SoarX is itself not personally liable in
+        such instances. SoarX expects all its stakeholders falling within
+        the scope of this policy to adhere to the following child safety code of
+        conduct :
       </p>
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         {" "}
@@ -398,21 +406,25 @@ function TermsPage() {
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         If Anyone Is Acting Improperly And (I) Engages In Offensive or Sexually
         Improper Behaviour, Or (Ii) Engages In Misconduct, You Should Instantly
-        Report It To Concerned Authorities And Then To Campus Code By Contacting Us
-        With Your Police Station And Report Number; Provided That Your Report
+        Report It To Concerned Authorities And Then To SoarX By Contacting
+        Us With Your Police Station And Report Number; Provided That Your Report
         Will Not Obligate Us To Take Any Action Beyond That Required By Law.
       </p>
-      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10"> 11. PRIVACY</h2>
+      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
+        {" "}
+        11. PRIVACY
+      </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         In Order To Provide You Services We Gather Your Personal Information. We
         Describe This Collection And Use Of Personal Information In Our Privacy
         Policy. Kindly Review This Policy. You Must Agree To The Processing Of
-        Your Personal Information As Mentioned In Campus Code&apos;s Privacy Policy.
-        You Accept That Campus Code May Disclose Personal Information Provided To Us,
-        Including The Data Entered Into The Website, If Required To By Law Or
-        Government Request Such As A Warrant, Or As Specified In The Privacy
-        Policy . You Must Be 18 Years Or Older To Use This Service. You Yourself
-        Are Responsible For Preventing Unauthorized Access To Your Account.
+        Your Personal Information As Mentioned In SoarX&apos;s Privacy
+        Policy. You Accept That SoarX May Disclose Personal Information
+        Provided To Us, Including The Data Entered Into The Website, If Required
+        To By Law Or Government Request Such As A Warrant, Or As Specified In
+        The Privacy Policy . You Must Be 18 Years Or Older To Use This Service.
+        You Yourself Are Responsible For Preventing Unauthorized Access To Your
+        Account.
       </p>
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         {" "}
@@ -422,19 +434,19 @@ function TermsPage() {
         The Website Is Protected By Intellectual Property Rights Like Copyright,
         Trademark, And Other Laws Of India. You Acknowledge And Agree That The
         Website, Including All Associated Intellectual Property Rights, Are The
-        Exclusive Property Of Campus Code And Its Licensors. You Will Not Change Any
-        Copyright, Trademark, Service Mark Or Other Proprietary Rights Notices
-        Incorporated In The Website. All Trademarks, Service Marks, Logos, Trade
-        Names, And Any Other Proprietary Designations Of Campus Code Used On Or In
-        Connection With The Website, And Campus Code Content Are Trademarks Or
-        Registered Trademarks Of Campus Code In India And Abroad. Trademarks, Service
-        Marks, Logos, Trade Names And Any Other Proprietary Designations Of
-        Third Parties Used On Or In Connection With The Website And Campus Code
-        Content Are Used For Identification Purposes Only And May Be The
-        Property Of Their Respective Owners. As A Member, You Understand And
-        Agree That You Are Bound By The Additional Terms, Guidelines And
-        Policies That Apply To Your Use Of The Website, Including Campus Code&apos;s
-        Trademark & Branding Guidelines.
+        Exclusive Property Of SoarX And Its Licensors. You Will Not Change
+        Any Copyright, Trademark, Service Mark Or Other Proprietary Rights
+        Notices Incorporated In The Website. All Trademarks, Service Marks,
+        Logos, Trade Names, And Any Other Proprietary Designations Of Campus
+        Code Used On Or In Connection With The Website, And SoarX Content
+        Are Trademarks Or Registered Trademarks Of SoarX In India And
+        Abroad. Trademarks, Service Marks, Logos, Trade Names And Any Other
+        Proprietary Designations Of Third Parties Used On Or In Connection With
+        The Website And SoarX Content Are Used For Identification Purposes
+        Only And May Be The Property Of Their Respective Owners. As A Member,
+        You Understand And Agree That You Are Bound By The Additional Terms,
+        Guidelines And Policies That Apply To Your Use Of The Website, Including
+        SoarX&apos;s Trademark & Branding Guidelines.
       </p>
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         {" "}
@@ -450,15 +462,16 @@ function TermsPage() {
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         {" "}
-        14. Campus Code CONTENT AND MEMBER CONTENT LICENSE
+        14. SoarX CONTENT AND MEMBER CONTENT LICENSE
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        Subject To Your Compliance With These Terms, Campus Code Grants You A Limited,
-        Non-Exclusive, Non-Transferable License, To (A) Access And View Any
-        Campus Code Content Solely For Your Personal And Non-Commercial Purposes And
-        (B) Access And View Any Member Content To Which You Are Permitted
-        Access, Solely For Your Personal And Non-Commercial Purposes. You Have
-        No Right To Sublicense The License Rights Granted In This Section.
+        Subject To Your Compliance With These Terms, SoarX Grants You A
+        Limited, Non-Exclusive, Non-Transferable License, To (A) Access And View
+        Any SoarX Content Solely For Your Personal And Non-Commercial
+        Purposes And (B) Access And View Any Member Content To Which You Are
+        Permitted Access, Solely For Your Personal And Non-Commercial Purposes.
+        You Have No Right To Sublicense The License Rights Granted In This
+        Section.
       </p>
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
@@ -467,12 +480,12 @@ function TermsPage() {
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         The Site, Application And Services May Contain Links To Third-Party
-        Websites Or Resources. You Acknowledge And Agree That Campus Code Is Not
+        Websites Or Resources. You Acknowledge And Agree That SoarX Is Not
         Responsible Or Liable For: (I) The Availability Or Accuracy Of Such
         Websites Or Resources; Or (Ii) The Content, Products, Or Services On Or
         Available From Such Websites Or Resources. Links To Such Websites Or
-        Resources Do Not Imply Any Endorsement By Campus Code Of Such Websites Or
-        Resources Or The Content, Products, Or Services Available From Such
+        Resources Do Not Imply Any Endorsement By SoarX Of Such Websites
+        Or Resources Or The Content, Products, Or Services Available From Such
         Websites Or Resources. You Acknowledge Sole Responsibility For Use Of
         Any Such Websites.
       </p>
@@ -481,11 +494,11 @@ function TermsPage() {
         16. COPYRIGHT POLICY
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        Campus Code Respects Copyright Law And Expects Its Users To Do The Same. It Is
-        Campus Code&apos;s Policy To Terminate In Appropriate Circumstances The Campus Code
-        Accounts Of Members Or Other Account Holders Who Repeatedly Infringe Or
-        Are Believed To Be Repeatedly Infringing The Rights Of Copyright
-        Holders.
+        SoarX Respects Copyright Law And Expects Its Users To Do The Same.
+        It Is SoarX&apos;s Policy To Terminate In Appropriate
+        Circumstances The SoarX Accounts Of Members Or Other Account
+        Holders Who Repeatedly Infringe Or Are Believed To Be Repeatedly
+        Infringing The Rights Of Copyright Holders.
       </p>
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
@@ -495,34 +508,37 @@ function TermsPage() {
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         This Agreement shall be effective for till the time Members access or
         use the Website or by downloading or posting any content from or on the
-        Website, through the Services Until such time when you or Campus Code
+        Website, through the Services Until such time when you or SoarX
         terminate the Agreement as described below.
         <ul className="list-disc ml-10">
           <li>
-            Campus Code may instantly, without notice terminate this Agreement if (i)
-            you have materially breached these Terms or our Policies, (ii) you
-            have provided incorrect information during the Campus Code Account
-            registration, (iii) you have violated applicable laws and
-            regulations, or (iv) Campus Code believes in good faith that such action
-            is important to protect the safety or property of other Members,
-            Campus Code or third parties, for fraud prevention and security purposes
+            SoarX may instantly, without notice terminate this Agreement
+            if (i) you have materially breached these Terms or our Policies,
+            (ii) you have provided incorrect information during the SoarX
+            Account registration, (iii) you have violated applicable laws and
+            regulations, or (iv) SoarX believes in good faith that such
+            action is important to protect the safety or property of other
+            Members, SoarX or third parties, for fraud prevention and
+            security purposes
           </li>
           <li>
             In case of non-material breaches and where appropriate, you will be
-            given notice of any measure by Campus Code and an opportunity to resolve
-            the issue to Campus Code&apos;s reasonable satisfaction.
+            given notice of any measure by SoarX and an opportunity to
+            resolve the issue to SoarX&apos;s reasonable satisfaction.
           </li>
         </ul>
       </p>
 
-      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">18. SURVIVAL</h2>
+      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
+        18. SURVIVAL
+      </h2>
 
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        Campus Code Respects Copyright Law And Expects Its Users To Do The Same. It Is
-        Campus Code&apos;s Policy To Terminate In Appropriate Circumstances The Campus Code
-        Accounts Of Members Or Other Account Holders Who Repeatedly Infringe Or
-        Are Believed To Be Repeatedly Infringing The Rights Of Copyright
-        Holders.
+        SoarX Respects Copyright Law And Expects Its Users To Do The Same.
+        It Is SoarX&apos;s Policy To Terminate In Appropriate
+        Circumstances The SoarX Accounts Of Members Or Other Account
+        Holders Who Repeatedly Infringe Or Are Believed To Be Repeatedly
+        Infringing The Rights Of Copyright Holders.
       </p>
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
@@ -532,8 +548,8 @@ function TermsPage() {
         <ul className="list-disc ml-10">
           <li>
             If you choose to use the Website, you do so at your sole risk. You
-            acknowledge and agree that Campus Code does not have an obligation to
-            conduct background checks on any Member, but may conduct such
+            acknowledge and agree that SoarX does not have an obligation
+            to conduct background checks on any Member, but may conduct such
             background checks in its sole discretion. If we choose to conduct
             such checks, to the extent permitted by applicable law, we disclaim
             warranties of any kind that such checks will identify prior
@@ -542,25 +558,25 @@ function TermsPage() {
           </li>
           <li>
             The Website is provided &ldquo;as is&ldquo;, without warranty of any
-            kind. Without limiting the foregoing, Campus Code explicitly disclaims any
-            warranties of merchantability, fitness for a particular purpose,
-            quiet enjoyment or non-infringement, and any warranties arising out
-            of course of dealing or usage of trade. Campus Code makes no warranty that
-            the Website will meet your requirements or be available on an
-            uninterrupted or secure basis. Campus Code makes no warranty regarding the
-            Courses, teachers, Students or the Services obtained through the
-            Website.
+            kind. Without limiting the foregoing, SoarX explicitly
+            disclaims any warranties of merchantability, fitness for a
+            particular purpose, quiet enjoyment or non-infringement, and any
+            warranties arising out of course of dealing or usage of trade.
+            SoarX makes no warranty that the Website will meet your
+            requirements or be available on an uninterrupted or secure basis.
+            SoarX makes no warranty regarding the Courses, teachers,
+            Students or the Services obtained through the Website.
           </li>
           <li>
             No advice or information, whether oral or written, obtained from
-            Campus Code or through the Website will create any warranty not expressly
-            made herein.
+            SoarX or through the Website will create any warranty not
+            expressly made herein.
           </li>
           <li>
             You are solely responsible for all of your communications and
             interactions with other users of the Website and with other persons
             with whom you interact as a result of your use of the Website. You
-            understand that Campus Code does not make any attempt to verify the
+            understand that SoarX does not make any attempt to verify the
             statements of users of the Website or to review any Course. v makes
             no representations or warranties as to the conduct of users of the
             Website or their compatibility with any users of the Website. You
@@ -569,8 +585,9 @@ function TermsPage() {
             and with other persons with whom you communicate or interact as a
             result of your use of the Website, particularly if you decide to
             meet offline or in person regardless of whether such meetings are
-            organized by Campus Code. Campus Code explicitly disclaims all liability for any
-            act or omission of any Student or other third party.
+            organized by SoarX. SoarX explicitly disclaims all
+            liability for any act or omission of any Student or other third
+            party.
           </li>
         </ul>
       </p>
@@ -581,18 +598,18 @@ function TermsPage() {
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         You Acknowledge And Agree That, To The Maximum Extent Permitted By Law,
         The Entire Risk Arising Out Of Your Access To And Use Of The Website and
-        Any Contact You Have With Other Users Of Campus Code Whether In Person Or
-        Online Remains With You. Neither Campus Code Nor Any Other Party Involved In
-        Creating, Producing, Or Delivering The Website Will Be Liable For Any
-        Damages.
+        Any Contact You Have With Other Users Of SoarX Whether In Person
+        Or Online Remains With You. Neither SoarX Nor Any Other Party
+        Involved In Creating, Producing, Or Delivering The Website Will Be
+        Liable For Any Damages.
       </p>
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
         21. INDEMNIFICATION
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        You Agree To Indemnify Campus Code And Its Affiliates And Subsidiaries, And
-        Their Officers, Directors, Employees And Agents, Harmless From And
+        You Agree To Indemnify SoarX And Its Affiliates And Subsidiaries,
+        And Their Officers, Directors, Employees And Agents, Harmless From And
         Against Any Claims, Liabilities, Damages, Losses, And Expenses,
         Including, Without Limitation, Reasonable Legal And Accounting Fees,
         Arising Out Of Or In Any Way Connected With (A) Your Access To Or Use Of
@@ -600,24 +617,24 @@ function TermsPage() {
         (C) Your Interaction With Any Member.
       </p>
 
-      <h2 className="font-bold  text-2xl px-32 ">
-        22. ENTIRE AGREEMENT
-      </h2>
+      <h2 className="font-bold  text-2xl px-32 ">22. ENTIRE AGREEMENT</h2>
 
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        Except As They May Be Supplemented By Additional Campus Code Policies, These
-        Terms Constitute The Entire Agreement Between Campus Code And You Regarding
-        The Website And These Terms Supersede And Replace Any And All Prior Oral
-        Or Written Understandings Or Agreements Between Campus Code And You Regarding
-        The Website.
+        Except As They May Be Supplemented By Additional SoarX Policies,
+        These Terms Constitute The Entire Agreement Between SoarX And You
+        Regarding The Website And These Terms Supersede And Replace Any And All
+        Prior Oral Or Written Understandings Or Agreements Between SoarX
+        And You Regarding The Website.
       </p>
 
-      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">23. NOTICES</h2>
+      <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
+        23. NOTICES
+      </h2>
 
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         Any Notices Or Other Communications Permitted Or Required Hereunder,
         Including Those Regarding Modifications To These Terms, Will Be In
-        Writing And Given By Campus Code (I) Via Email Or (Ii) By Posting To The
+        Writing And Given By SoarX (I) Via Email Or (Ii) By Posting To The
         Website. For Notices Made By E-Mail, The Date Of Receipt Will Be Deemed
         The Date On Which Such Notice Is Transmitted.
       </p>
@@ -631,7 +648,7 @@ function TermsPage() {
             These Terms and your use of the Services will be interpreted in
             accordance with the laws of India excluding its rules on conflicts
             of laws. You and we agree to submit any dispute arising under these
-            Terms to the personal jurisdiction of a court located in New Delhi
+            Terms to the personal jurisdiction of a court located in Haryana
             for any actions for which the parties retain the right to seek
             injunctive or other equitable relief in a court of competent
             jurisdiction to prevent the actual or threatened infringement,
@@ -645,12 +662,12 @@ function TermsPage() {
             this Terms to arbitrate, or your use of the Application or
             information to which it gives access, shall be determined by
             arbitration in India, before a sole arbitrator mutually appointed by
-            Members and Campus Code. Arbitration shall be conducted in accordance with
-            the Arbitration and Conciliation Act, 1996. The seat of such
-            arbitration shall be New Delhi. All proceedings of such arbitration,
-            including, without limitation, any awards, shall be in the English
-            language. The award shall be final and binding on the parties to the
-            dispute.
+            Members and SoarX. Arbitration shall be conducted in
+            accordance with the Arbitration and Conciliation Act, 1996. The seat
+            of such arbitration shall be Haryana. All proceedings of such
+            arbitration, including, without limitation, any awards, shall be in
+            the English language. The award shall be final and binding on the
+            parties to the dispute.
           </li>
           <li>
             If you are a resident of the European Economic Area (EEA) you have
@@ -666,17 +683,17 @@ function TermsPage() {
         25. NO WAIVER
       </h2>
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
-        The Failure Of Campus Code To Enforce Any Right Or Provision Of These Terms
-        Will Not Constitute A Waiver Of Future Enforcement Of That Right Or
-        Provision. The Waiver Of Any Such Right Or Provision Will Be Effective
-        Only If In Writing And Signed By A Duly Authorized Representative Of
-        Campus Code. Except As Expressly Set Forth In These Terms, The Exercise By
-        Either Party Of Any Of Its Remedies Under These Terms Will Be Without
-        Prejudice To Its Other Remedies Under These Terms Or Otherwise. If For
-        Any Reason A Court Of Competent Jurisdiction Finds Any Provision Of
-        These Terms Invalid Or Unenforceable, That Provision Will Be Enforced To
-        The Maximum Extent Permissible And The Other Provisions Of These Terms
-        Will Remain In Full Force And Effect.
+        The Failure Of SoarX To Enforce Any Right Or Provision Of These
+        Terms Will Not Constitute A Waiver Of Future Enforcement Of That Right
+        Or Provision. The Waiver Of Any Such Right Or Provision Will Be
+        Effective Only If In Writing And Signed By A Duly Authorized
+        Representative Of SoarX. Except As Expressly Set Forth In These
+        Terms, The Exercise By Either Party Of Any Of Its Remedies Under These
+        Terms Will Be Without Prejudice To Its Other Remedies Under These Terms
+        Or Otherwise. If For Any Reason A Court Of Competent Jurisdiction Finds
+        Any Provision Of These Terms Invalid Or Unenforceable, That Provision
+        Will Be Enforced To The Maximum Extent Permissible And The Other
+        Provisions Of These Terms Will Remain In Full Force And Effect.
       </p>
 
       <h2 className="font-bold  text-[25px] md:px-32 pl-7 pr-7 pt-10">
@@ -686,36 +703,38 @@ function TermsPage() {
       <p className="md:px-32 md:py-10 pl-7 pr-7 text-[1.2rem]">
         <ul className="list-disc ml-10">
           <li>
-            Campus Code shall have no liability of any nature, whether in contract, or
-            otherwise, for any losses whatsoever and howsoever caused, from or
-            in any manner connected with any of the Services provided by Us.
+            SoarX shall have no liability of any nature, whether in
+            contract, or otherwise, for any losses whatsoever and howsoever
+            caused, from or in any manner connected with any of the Services
+            provided by Us.
           </li>
           <li>
-            Campus Code is not liable for any failure or delay of performance (or
-            otherwise) arising out of a cause beyond Campus Code’s reasonable control.
+            SoarX is not liable for any failure or delay of performance
+            (or otherwise) arising out of a cause beyond SoarX’s
+            reasonable control.
           </li>
           <li>
-            You may not assign or transfer these Terms without Campus Code&apos;s
-            prior written consent. Any attempt by you to assign or transfer
-            these Terms, without such consent, will be of no effect. Campus Code may
-            assign or transfer these Terms, at its sole discretion, without
-            restriction. Subject to the foregoing, these Terms will bind and
-            inure to the benefit of the parties, their successors and permitted
-            assigns.
+            You may not assign or transfer these Terms without Campus
+            Code&apos;s prior written consent. Any attempt by you to assign or
+            transfer these Terms, without such consent, will be of no effect.
+            SoarX may assign or transfer these Terms, at its sole
+            discretion, without restriction. Subject to the foregoing, these
+            Terms will bind and inure to the benefit of the parties, their
+            successors and permitted assigns.
           </li>
           <li>
-            Campus Code reserves the right at any time and from time to time to modify
-            or discontinue, temporarily or permanently, the Services provided by
-            us with or without notice. You accept that Campus Code shall not be liable
-            to You or to any third party for any modification of such Services.
-            It is your responsibility to review these Terms periodically for
-            updates and changes.
+            SoarX reserves the right at any time and from time to time to
+            modify or discontinue, temporarily or permanently, the Services
+            provided by us with or without notice. You accept that SoarX
+            shall not be liable to You or to any third party for any
+            modification of such Services. It is your responsibility to review
+            these Terms periodically for updates and changes.
           </li>
           <li>
             You agree not to reproduce, duplicate, copy, sell, resell or exploit
             for any commercial purposes, any portion of the information provided
-            by us, including any intellectual property rights of Campus Code or any
-            person firm or corporation having posted information for
+            by us, including any intellectual property rights of SoarX or
+            any person firm or corporation having posted information for
             availability through the Services provided by us.
           </li>
           <li>

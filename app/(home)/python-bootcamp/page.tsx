@@ -10,7 +10,7 @@ import '../../globals.css';
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "5 Days Bootcamp by Campus Code",
+  title: "5 Days Bootcamp by SoarX",
   description: "Our Python Bootcamp is designed to provide an immersive learning experience in python programming. This bootcamp will help you learn Python from scratch and build a strong foundation in programming.",
   // icons: '/images/icon.png',
   keywords: ["Python", "Course", "DSA", "Bootcamp", "Maang", "programming"],

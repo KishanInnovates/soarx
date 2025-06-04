@@ -12,10 +12,10 @@ import GoogleAdSense from "@/components/AdSense/GoogleAdSense";
 const inter = Roboto({ weight: '400', subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Campus Code",
+  title: "SoarX",
   description:
-    "Campus Code is a nationwide community dedicated to empowering students through impactful events, sessions, and hackathons.",
-  metadataBase: new URL("https://www.campuscode.in/"),
+    "SoarX is a nationwide community dedicated to empowering students through impactful events, sessions, and hackathons.",
+  metadataBase: new URL("https://soarx.me/"),
   
 };
 

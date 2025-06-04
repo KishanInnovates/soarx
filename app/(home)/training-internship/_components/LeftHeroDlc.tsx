@@ -21,7 +21,7 @@ const LeftHeroDlc = () => {
     toast.info("Redirecting to Enrollment Form...", {
       toastId: "enroll-toast",
     });
-    window.open("https://forms.gle/GPAteAuLtcXYHFVVA");
+    
   };
 
 
@@ -43,10 +43,11 @@ const LeftHeroDlc = () => {
       <div className="lg:grid lg:grid-cols-3 myfonts space-y-12 pl-7 md:pl-20 md:pr-28 sm:pl-16 sm:pr-16 pr-7">
         <div className="break-words  2xl:ml-7 lg:mr-40 space-y-6 col-span-2">
           <div className="flex flex-col gap-y-3">
-            <p className="text-lg dark:text-white border-black border-2 w-fit pl-2 pr-2 border-opacity-20 text-red-800 font-medium rounded-sm">
-              LIVE
+            <p className="text-lg dark:text-white border-black border-2 w-fit pl-2 pr-2 border-opacity-20 text-red-800 font-medium rounded-sm flex items-center gap-x-2">
+              <span className="h-2.5 w-2.5 bg-red-600 rounded-full animate-pulse" />
+            LIVE
             </p>
-          </div>
+</div>
           <div className="space-y-4">
             <h3 className="text-[25px] lg:text-4xl leading-normal lg:leading-relaxed sm:leading-normal sm:text-3xl font-semibold 2xl:text-5xl">
               {"45-Days Web Development Training + Internship".split("").map((child, idx) => (
@@ -88,7 +89,7 @@ const LeftHeroDlc = () => {
                 <span className=" text-[#4BA492] text-3xl font-semibold">
                   ₹999
                 </span>
-                <del className=" text-shark text-xl">₹1999</del>
+                <del className=" text-shark text-xl">₹4999</del>
               </div>
               <p className="text-2xl font-semibold dark:text-white text-black">
                 BONUS INCLUDES:
@@ -107,7 +108,7 @@ const LeftHeroDlc = () => {
                 onClick={handleNotify}
                 className="mt-4 signInbut hover:bg-[#256457] ease-in-out transition-all duration-300 w-full text-white  py-4 px-2 font-medium rounded-xl"
               >
-              Enroll Now
+              Coming Soon
               </button>
             </motion.div>
           )}
