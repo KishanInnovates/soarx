@@ -9,7 +9,7 @@ import { MdOutlineEmojiEvents } from "react-icons/md";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { User } from "@prisma/client";
 import Link from "next/link";
-import { FaCampground, FaEarlybirds, FaUser, FaVenus } from "react-icons/fa";
+import { FaCampground, FaEarlybirds, FaUniversity, FaUser, FaVenus } from "react-icons/fa";
 import { MdOutlineWorkOutline } from "react-icons/md";
 
 
@@ -56,7 +56,13 @@ const sidebarItems = [
     title: "Jobs",
     icons: <MdOutlineWorkOutline />,
     links: "/admin/jobsAdmin",
-  }
+  },
+  {
+    id: "7",
+    title: "Chapter Leader",
+    icons: <FaUniversity />,
+    links: "/admin/chapter-leaders",
+  },
   // {
   //   id: "2",
   //   title: "Ongoing Events",
