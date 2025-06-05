@@ -11,10 +11,12 @@ import React, {
   useCallback,
 } from "react";
 
+// Context setup
 const MouseEnterContext = createContext<
   [boolean, React.Dispatch<React.SetStateAction<boolean>>] | undefined
 >(undefined);
 
+// CardContainer component
 export const CardContainer = ({
   children,
   className,
@@ -46,6 +48,7 @@ export const CardContainer = ({
     setIsMouseEntered(false);
     containerRef.current.style.transform = `rotateY(0deg) rotateX(0deg)`;
   };
+
   return (
     <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>
       <div
@@ -77,6 +80,7 @@ export const CardContainer = ({
   );
 };
 
+// CardBody component
 export const CardBody = ({
   children,
   className,
@@ -96,6 +100,7 @@ export const CardBody = ({
   );
 };
 
+// CardItem component
 export const CardItem = ({
   as: Tag = "div",
   children,
@@ -122,10 +127,6 @@ export const CardItem = ({
   const ref = useRef<HTMLDivElement>(null);
   const [isMouseEntered] = useMouseEnter();
 
-  useEffect(() => {
-    handleAnimations();
-  }, [isMouseEntered]);
-
   const handleAnimations = useCallback(() => {
     if (!ref.current) return;
     if (isMouseEntered) {
@@ -134,11 +135,10 @@ export const CardItem = ({
       ref.current.style.transform = `translateX(0px) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)`;
     }
   }, [isMouseEntered, translateX, translateY, translateZ, rotateX, rotateY, rotateZ]);
-  
+
   useEffect(() => {
     handleAnimations();
   }, [handleAnimations]);
-  
 
   return (
     <Tag
@@ -151,7 +151,7 @@ export const CardItem = ({
   );
 };
 
-// Create a hook to use the context
+// Hook to access context
 export const useMouseEnter = () => {
   const context = useContext(MouseEnterContext);
   if (context === undefined) {

@@ -20,7 +20,7 @@ const Footer = () => {
   const { theme } = useTheme(); // Get current theme
   return (
     <div>
-      <footer className="block bg-[#4BA492] dark:border-t-2 dark:border-gray-800 dark:bg-gradient-to-b dark:from-black dark:to-[#4BA492] lg:pl-20 pl-4 pr-4 lg:pr-20 text-white pt-10">
+      <footer className="block bg-gradient-to-b from-black to-[#212F42] border-t-2 border-gray-800 lg:pl-20 pl-4 pr-4 lg:pr-20 text-white pt-10">
         <div className="custom-container pl-10 pb-5">
           {/* Component */}
           <div className="flex-row flex items-center justify-between max-[767px]:flex-col max-[767px]:items-start">
@@ -28,7 +28,7 @@ const Footer = () => {
               <div className="">
                 {/* Dynamically change logo based on theme */}
                 <Image
-                  src={theme === "dark" ? darkLogo1 : lightLogo1}
+                  src={theme === "dark" ? darkLogo1 : darkLogo1}
                   width={180}
                   height={85}
                   className="h-[60px] sm:h-[70px] md:h-[90px] w-auto"

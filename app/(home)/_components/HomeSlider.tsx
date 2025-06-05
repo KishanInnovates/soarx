@@ -21,7 +21,7 @@ const HomeSlider = () => {
               <div className="w-7">
                 <Lottie animationData={groovyWalkAnimation} loop={true} />
               </div>
-              <div className="text-center text-[#4BA492] dark:text-[#4BA492] cursor-pointer">
+              <div className="text-center text-[#5bcae6] dark:text-[#5bcae6] cursor-pointer">
                 {"Engage, Innovate, Elevate"
                   .split("")
                   .map((child, idx) => (

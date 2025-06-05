@@ -51,7 +51,7 @@ const ForgotPasswordForm = ({
     startTransition(() => {
       forgotPassword(data.email)
         .then((data) => {
-          if (data?.error) {
+          if ("error" in data) {
             setError(data.error);
             return toast.error(data.error);
           }
