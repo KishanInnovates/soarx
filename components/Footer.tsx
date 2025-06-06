@@ -20,7 +20,7 @@ const Footer = () => {
   const { theme } = useTheme(); // Get current theme
   return (
     <div>
-      <footer className="block bg-[#4BA492] dark:border-t-2 dark:border-gray-800 dark:bg-gradient-to-b dark:from-black dark:to-[#4BA492] lg:pl-20 pl-4 pr-4 lg:pr-20 text-white pt-10">
+      <footer className="block bg-gradient-to-b from-black to-[#212F42] border-t-2 border-gray-800 lg:pl-20 pl-4 pr-4 lg:pr-20 text-white pt-10">
         <div className="custom-container pl-10 pb-5">
           {/* Component */}
           <div className="flex-row flex items-center justify-between max-[767px]:flex-col max-[767px]:items-start">
@@ -28,7 +28,7 @@ const Footer = () => {
               <div className="">
                 {/* Dynamically change logo based on theme */}
                 <Image
-                  src={theme === "dark" ? darkLogo1 : lightLogo1}
+                  src={theme === "dark" ? darkLogo1 : darkLogo1}
                   width={180}
                   height={85}
                   className="h-[60px] sm:h-[70px] md:h-[90px] w-auto"
@@ -65,13 +65,13 @@ const Footer = () => {
               </div>
               <div className="social-icons-footer pt-2 flex items-center gap-2">
   <div>
-    <Link href="https://www.youtube.com/@campuscodein" target="_blank">
+    <Link href="https://www.youtube.com/@soarxnetwork" target="_blank">
       <FaYoutube className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300" />
     </Link>
   </div>
 
   <div>
-    <Link href="https://x.com/campuscodein" target="_blank">
+    <Link href="https://x.com/soarxnetwork" target="_blank">
       <div className="border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 flex items-center justify-center w-10 h-10">
         <FaXTwitter className="text-4xl fill-white w-[14px] h-[14px]" />
       </div>
@@ -79,13 +79,13 @@ const Footer = () => {
   </div>
 
   <div>
-    <Link href="https://www.linkedin.com/company/campuscodein" target="_blank">
+    <Link href="https://www.linkedin.com/company/soarxin/" target="_blank">
       <FaLinkedinIn className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300" />
     </Link>
   </div>
 
   <div>
-    <Link href="https://www.instagram.com/campuscode" target="_blank">
+    <Link href="https://www.instagram.com/soarxnetwork" target="_blank">
       <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer ease-in duration-300" />
     </Link>
   </div>

@@ -61,7 +61,7 @@ const Header = ({ admin }: User) => {
                 }
               >
                 <Link
-                  className="hover:text-[#4BA492] hover:transition-all ease-in-out duration-300 p-2"
+                  className="hover:text-[#5bcae6] hover:transition-all ease-in-out duration-300 p-2"
                   href="/"
                 >
                   Home
@@ -76,7 +76,7 @@ const Header = ({ admin }: User) => {
                 }
               >
                 <Link
-                  className="hover:text-[#4BA492] p-2"
+                  className="hover:text-[#5bcae6] p-2"
                   href="/events"
                   prefetch={true}
                 >
@@ -106,7 +106,7 @@ const Header = ({ admin }: User) => {
                       : "rounded-lg"
                   }
                 >
-                  <Link className="hover:text-[#4BA492] p-2" href="/admin">
+                  <Link className="hover:text-[#5bcae6] p-2" href="/admin">
                     Admin
                   </Link>
                 </li>
