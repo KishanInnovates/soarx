@@ -65,13 +65,13 @@ const Footer = () => {
               </div>
               <div className="social-icons-footer pt-2 flex items-center gap-2">
   <div>
-    <Link href="https://www.youtube.com/@campuscodein" target="_blank">
+    <Link href="https://www.youtube.com/@soarxnetwork" target="_blank">
       <FaYoutube className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300" />
     </Link>
   </div>
 
   <div>
-    <Link href="https://x.com/campuscodein" target="_blank">
+    <Link href="https://x.com/soarxnetwork" target="_blank">
       <div className="border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 flex items-center justify-center w-10 h-10">
         <FaXTwitter className="text-4xl fill-white w-[14px] h-[14px]" />
       </div>
@@ -79,13 +79,13 @@ const Footer = () => {
   </div>
 
   <div>
-    <Link href="https://www.linkedin.com/company/campuscodein" target="_blank">
+    <Link href="https://www.linkedin.com/company/soarxin/" target="_blank">
       <FaLinkedinIn className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300" />
     </Link>
   </div>
 
   <div>
-    <Link href="https://www.instagram.com/campuscode" target="_blank">
+    <Link href="https://www.instagram.com/soarxnetwork" target="_blank">
       <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer ease-in duration-300" />
     </Link>
   </div>
