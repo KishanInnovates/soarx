@@ -21,7 +21,7 @@ const HomeSlider = () => {
               <div className="w-7">
                 <Lottie animationData={groovyWalkAnimation} loop={true} />
               </div>
-              <div className="text-center text-[#4BA492] dark:text-[#4BA492] cursor-pointer">
+              <div className="text-center text-[#5bcae6] dark:text-[#5bcae6] cursor-pointer">
                 {"Engage, Innovate, Elevate"
                   .split("")
                   .map((child, idx) => (
@@ -32,7 +32,7 @@ const HomeSlider = () => {
               </div>
             </div>
             <h1 className="sm:text-[50px] text-[35px] leading-relaxed font-bold 2xl:text-[70px] md:text-[60px] pt-3">
-              Campus Code
+              SoarX
             </h1>
             <p className="pt-5 text-[20px] lg:text-[25px] min-[1400px]:text-[35px] text-slate-500">
               A nationwide community committed to igniting the potential of students through engaging events, sessions, and hackathons.

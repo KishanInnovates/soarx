@@ -426,6 +426,11 @@ export const courseDetailsHeroFloat = [
   "Doubt Support",
   "Lecture Recordings",
 ];
+export const courseDetailsHeroFloat1 = [
+  "Web Development Classes",
+  "Doubt Support",
+  "Certificate and LOR",
+];
 
 
 export const courseDetailsHeroFloatSalesForce = [

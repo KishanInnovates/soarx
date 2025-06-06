@@ -26,10 +26,10 @@ function ScrollingToPage() {
 
 const HeroSecondDsa = () => {
   return (
-    <article className="px-4">
-      <div className="container myfonts 2xl:pr-10 flex flex-col-reverse md:flex-row md:grid md:grid-cols-2 space-y-4 gap-4">
-        <div className="space-y-4 py-16">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Represent Campus Code at your Campus</h1>
+    <article className="w-full">
+      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8 myfonts flex flex-col-reverse md:flex-row items-center gap-4 py-12">
+        <div className="space-y-4">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Represent SoarX at your Campus</h1>
           <p className="text-2xl lg:text-2xl text-gray-500 lg:text-[30px] tracking-wider font-normal lg:leading-10">
             Organize online and offline events with industry experts, and empower your peers through knowledge and collaboration.
           </p>

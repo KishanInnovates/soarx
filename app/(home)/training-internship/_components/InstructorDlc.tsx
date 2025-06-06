@@ -29,7 +29,7 @@ const InstructorDLc = ({
   // TODO AUTO INTERVAL IF SOARX WANT
 
   return (
-<article className="my-8 sm:mr-4 min-h-screen relative overflow-x-hidden">
+    <article className="my-8 sm:mr-4 md:h-[1000px] lg:h-[600px] relative overflow-x-hidden">
       {/* <motion.div
         className=" active:cursor-grabbing flex items-center"
         drag="x"
@@ -81,8 +81,8 @@ const InstructorDLc = ({
                     <Image
                       src={instructor.image}
                       alt="Instructor"
-                      width={400}
-                      height={400}
+                      width={312}
+                      height={312}
                       className="sm:mx-auto lg:w-auto pl-4 pr-5 w-full sm:ml-3.5 rounded-sm"
                       quality={100}
                     />
@@ -97,16 +97,15 @@ const InstructorDLc = ({
                     <p className="font-medium flex-wrap">{instructor.description}.</p>
                     <p className="font-medium">{instructor.subDescription}</p>
                     <div className="flex items-center gap-x-6">
-                     {instructor.logos.map((companyLogo, idx) => (
-                        <div className="flex" key={idx}>
+                      {instructor.logos.map((companies) => (
+                        <div className="flex" key={instructor.title}>
                           <Image
-                            src={companyLogo}
-                            alt={`Logo ${idx}`}
+                            src={companies}
+                            alt="Instructor"
                             width={100}
                             height={100}
-                             // You can comment out the dark mode filters temporarily
-                            // className="dark:filter dark:invert dark:hue-rotate-180"
-                            />
+                            className="dark:filter dark:invert dark:hue-rotate-180"
+                          />
                         </div>
                       ))}
                     </div>

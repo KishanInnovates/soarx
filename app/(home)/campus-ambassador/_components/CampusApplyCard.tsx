@@ -1,5 +1,6 @@
 "use client"
-import { useState, useEffect } from "react"
+
+import { useState, useEffect, useTransition } from "react"
 import { useSession } from "next-auth/react"
 import { toast } from "react-toastify"
 import { useRouter } from "next/navigation"
@@ -20,13 +21,15 @@ import {
   deleteCampusAmbassador,
   deleteCampusLeader,
 } from "@/actions/campus"
-import { useTransition } from "react"
+
 function CampusApplyCard() {
   const { data: session } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [isOpenLeader, setOpenLeader] = useState(false)
-  const router = useRouter()
+  const [isUserFormSubmitted, setIsUserFormSubmitted] = useState(false)
   const [isPending, startTransition] = useTransition()
+  const router = useRouter()
+
   const {
     register,
     handleSubmit,
@@ -67,11 +70,18 @@ function CampusApplyCard() {
       AdditionalInfo: "",
     },
   })
-  const [isUserFormSubmitted, setIsUserFormSubmitted] = useState(false)
-  const toggleModalAmbassador = () => {
-    if (!isUserAllowToRegister()) return
-    setOpenLeader(!isOpenLeader)
-  }
+
+  useEffect(() => {
+    if (errors) {
+      console.log(errors)
+    }
+    if (errors2) {
+      console.log(errors2)
+    }
+    if (session?.user?.id) {
+      CheckingUserForm(session?.user?.id!)
+    }
+  }, [errors, errors2, session?.user?.id])
 
   const isUserAllowToRegister = () => {
     if (!session || !session.user) {
@@ -88,6 +98,39 @@ function CampusApplyCard() {
   const toggleModalLeader = () => {
     if (!isUserAllowToRegister()) return
     setIsOpen(!isOpen)
+  }
+
+  const toggleModalAmbassador = () => {
+    if (!isUserAllowToRegister()) return
+    setOpenLeader(!isOpenLeader)
+  }
+
+  function CheckingUserForm(userId: string) {
+    try {
+      getCampusAmbassador(userId)
+        .then((data) => {
+          console.log("Data: ", data)
+          if (data) {
+            setIsUserFormSubmitted(true)
+          }
+        })
+        .catch((error) => {
+          console.log("Error: ", error)
+        })
+
+      getCampusLeader(userId)
+        .then((data) => {
+          console.log("Data: ", data)
+          if (data) {
+            setIsUserFormSubmitted(true)
+          }
+        })
+        .catch((error) => {
+          console.log("Error: ", error)
+        })
+    } catch (error) {
+      console.log("Error: ", error)
+    }
   }
 
   const OnSubmitCampusLeaderForm = (data: CampusLeaderSchemaProps) => {
@@ -121,46 +164,6 @@ function CampusApplyCard() {
           console.log(error)
         })
     })
-  }
-
-  useEffect(() => {
-    if (errors) {
-      console.log(errors)
-    }
-    if (errors2) {
-      console.log(errors2)
-    }
-    if (session?.user?.id) {
-      CheckingUserForm(session?.user?.id!)
-    }
-  }, [errors, errors2, session?.user?.id])
-
-  function CheckingUserForm(userId: string) {
-    try {
-      getCampusAmbassador(userId)
-        .then((data) => {
-          console.log("Data: ", data)
-          if (data) {
-            setIsUserFormSubmitted(true)
-          }
-        })
-        .catch((error) => {
-          console.log("Error: ", error)
-        })
-
-      getCampusLeader(userId)
-        .then((data) => {
-          console.log("Data: ", data)
-          if (data) {
-            setIsUserFormSubmitted(true)
-          }
-        })
-        .catch((error) => {
-          console.log("Error: ", error)
-        })
-    } catch (error) {
-      console.log("Error: ", error)
-    }
   }
 
   function WithdrawForm() {
@@ -202,80 +205,69 @@ function CampusApplyCard() {
       <div
         id="crud-modal"
         aria-hidden="true"
-        className="flex flex-col lg:flex-row justify-center items-center w-full mt-12"
+        className="max-w-screen-xl mx-auto mt-12 flex flex-row flex-wrap md:flex-nowrap gap-4 px-4"
       >
-        <div className="">
-          <div className="flex  flex-row lg:flex-row gap-y-9 xl:gap-y-0 items-stretch md:justify-evenly md:pl-5 xl:pl-0 xl:pr-0 md:pr-5 lg:pr-0">
-            <div className="pl-5 pr-3 sm:pr-5 xl:pr-10 lg:w-1/2 flex flex-col">
-              <div className="relative bg-[#ffff] rounded-lg shadow-md shadow-gray-600 flex-1 dark:bg-gray-800">
-                <div className="flex flex-col justify-between p-4 md:p-5 rounded-t h-full">
-                  <div>
-                    <div className="w-full flex pb-6">
-                      <button className="text-2xl font-semibold text-transparent bg-clip-text bg-[#4BA492]">
-                        Chapter Leader Program
-                      </button>
-                    </div>
-                    <hr />
-                    <h5 className="font-bold mt-2">Duration: 1 Year</h5>
-                    <h6 className="font-bold mt-2">Roles & Responsibilities:</h6>
-                    <ul className="w list-disc p-4 flex flex-col gap-y-2">
-                      <li>Establish and effectively lead a Campus Code chapter at your college.</li>
-                      <li>Form a core team by conducting interviews and selecting members.</li>
-                      <li>Organize and manage events, workshops, and hackathons on campus.</li>
-                      <li>
-                        Foster a tech community by engaging with students and organizing networking opportunities.
-                      </li>
-                      <li>
-                        Represent Campus Code Network and build partnerships with industry professionals and organizations.
-                      </li>
-                    </ul>
-                  </div>
-                  <button
-                    onClick={() => {
-                      toggleModalLeader()
-                      CheckingUserForm(session?.user.id!)
-                    }}
-                    className="px-8 font-bold py-3 bg-gradient-to-r from-[#4BA492] to-[#3F8D7E] text-white rounded-xl text-lg mt-4">
-                    Apply As Chapter Leader
-                  </button>
-                </div>
-              </div>
+        {/* Card 1 */}
+        <div className="w-full md:w-[48%]">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#4BA492] mb-4">
+                Chapter Leader Program
+              </h2>
+              <hr />
+              <h5 className="font-bold mt-2">Duration: 1 Year</h5>
+              <h6 className="font-bold mt-2">Roles & Responsibilities:</h6>
+              <ul className="list-disc pl-5 mt-2 flex flex-col gap-2">
+                <li>Establish and effectively lead a SoarX chapter at your college.</li>
+                <li>Form a core team by conducting interviews and selecting members.</li>
+                <li>Organize and manage events, workshops, and hackathons on campus.</li>
+                <li>Foster a tech community by engaging with students and organizing networking opportunities.</li>
+                <li>Represent SoarX Network and build partnerships with industry professionals and organizations.</li>
+              </ul>
             </div>
+            <button
+              onClick={() => {
+                toggleModalLeader();
+                CheckingUserForm(session?.user.id!);
+              }}
+              className="mt-6 px-8 py-3 bg-gradient-to-r from-[#4BA492] to-[#3F8D7E] text-white rounded-xl text-lg font-bold"
+            >
+              Apply As Chapter Leader
+            </button>
+          </div>
+        </div>
 
-            <div className="pl-5 pr-3 sm:pr-5 xl:pl-0 xl:pr-8 lg:w-1/2 flex flex-col">
-              <div className="relative bg-[#ffff] dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 flex-1">
-                <div className="flex flex-col justify-between p-4 md:p-5 rounded-t h-full">
-                  <div>
-                    <div className="w-full flex pb-6">
-                      <button className="text-2xl font-semibold text-transparent bg-clip-text bg-[#4BA492]">
-                        Campus Ambassador Program
-                      </button>
-                    </div>
-                    <hr />
-                    <h5 className="font-bold mt-2">Duration: 6 Months</h5>
-                    <h6 className="font-bold mt-2">Roles & Responsibilities:</h6>
-                    <ul className="w list-disc p-4 flex flex-col gap-y-2">
-                      <li>Promote Campus Code events, workshops, and initiatives on campus.</li>
-                      <li>Engage with students and encourage participation in Campus Code activities.</li>
-                      <li>Assist in organizing and coordinating events, both online and offline.</li>
-                      <li>Represent Campus Code Network in a positive light and embody its values and mission.</li>
-                      <li>Provide feedback and suggestions for improving Campus Code programs and initiatives.</li>
-                    </ul>
-                  </div>
-                  <button
-                    onClick={() => {
-                      toggleModalAmbassador()
-                      CheckingUserForm(session?.user.id!)
-                    }}
-                    className="px-8 font-bold py-3 bg-gradient-to-r from-[#4BA492] to-[#3F8D7E] text-white rounded-xl text-lg mt-4">
-                    Apply As Campus Ambassador
-                  </button>
-                </div>
-              </div>
+        {/* Card 2 */}
+        <div className="w-full md:w-[48%]">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#4BA492] mb-4">
+                Campus Ambassador Program
+              </h2>
+              <hr />
+              <h5 className="font-bold mt-2">Duration: 6 Months</h5>
+              <h6 className="font-bold mt-2">Roles & Responsibilities:</h6>
+              <ul className="list-disc pl-5 mt-2 flex flex-col gap-2">
+                <li>Promote SoarX events, workshops, and initiatives on campus.</li>
+                <li>Engage with students and encourage participation in SoarX activities.</li>
+                <li>Assist in organizing and coordinating events, both online and offline.</li>
+                <li>Represent SoarX Network in a positive light and embody its values and mission.</li>
+                <li>Provide feedback and suggestions for improving SoarX programs and initiatives.</li>
+              </ul>
             </div>
+            <button
+              onClick={() => {
+                toggleModalAmbassador();
+                CheckingUserForm(session?.user.id!);
+              }}
+              className="mt-6 px-8 py-3 bg-gradient-to-r from-[#4BA492] to-[#3F8D7E] text-white rounded-xl text-lg font-bold"
+            >
+              Apply As Campus Ambassador
+            </button>
           </div>
         </div>
       </div>
+
       {isOpen &&
         (!isUserFormSubmitted ? (
           <div
@@ -301,7 +293,8 @@ function CampusApplyCard() {
                           htmlFor="WhyCapterLeader"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          Why do you want to be a Chapter Leader for Campus Code? <span className="text-[#4BA492]">*</span>
+                          Why do you want to be a Chapter Leader for SoarX?{" "}
+                          <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
                           type="text"
@@ -359,7 +352,7 @@ function CampusApplyCard() {
                           htmlFor="StrategyForSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How would you go about recruiting and building a core team for the Campus Code chapter?{" "}
+                          How would you go about recruiting and building a core team for the SoarX chapter?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -379,7 +372,7 @@ function CampusApplyCard() {
                           htmlFor="CoreTeamSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How would you go about recruiting and building a core team for the Campus Code chapter?{" "}
+                          How would you go about recruiting and building a core team for the SoarX chapter?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -417,7 +410,7 @@ function CampusApplyCard() {
                           htmlFor="WeekHoursForChapterLeader"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How many hours per week can you commit to the Campus Code chapter leader role?{" "}
+                          How many hours per week can you commit to the SoarX chapter leader role?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -456,7 +449,7 @@ function CampusApplyCard() {
                           htmlFor="HearAboutSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How did you hear about Campus Code? <span className="text-[#4BA492]">*</span>
+                          How did you hear about SoarX? <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
                           type="text"
@@ -546,7 +539,7 @@ function CampusApplyCard() {
                           htmlFor="WhyCampusAmbassador"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          Why do you want to be a Campus Ambassador for Campus Code?{" "}
+                          Why do you want to be a Campus Ambassador for SoarX?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input
@@ -664,7 +657,7 @@ function CampusApplyCard() {
                           htmlFor="HearAboutSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How did you hear about the Campus Code Campus Ambassador Program?{" "}
+                          How did you hear about the SoarX Campus Ambassador Program?{" "}
                           <span className="text-[#4BA492]">*</span>
                         </label>
                         <input

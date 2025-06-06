@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Fade as Hamburger } from "hamburger-react";
 import { usePathname, useRouter } from "next/navigation";
 import { Admin, User } from "@prisma/client";
-import LightLogo from "@/public/campusCodeImages/Light Mode - NavBar Logo.svg";
-import DarkLogo from "@/public/campusCodeImages/Dark Mode - NavBar Logo.svg";
+import lightLogo1 from "@/public/campusCodeImages/lightLogo1.png";
+import darkLogo1 from "@/public/campusCodeImages/darkLogo1.png";
 import { useTheme } from "next-themes";
 import HeaderDropdown from "./HeaderDropdown";
 import ButtonAuth from "./ButtonAuth";
@@ -42,10 +42,10 @@ const Header = ({ admin }: User) => {
       }}
     >
       <Image
-        src={theme === "dark" ? DarkLogo : LightLogo}
-        width={150}
-        height={50}
-        className="h-[45px] sm:h-[50px] md:h-[58px] w-auto"
+        src={theme === "dark" ? darkLogo1 : lightLogo1}
+        width={70}
+        height={20}
+        className="h-[40px] sm:h-[45px] md:h-[54px] w-auto"
         alt="Header Logo"
       />
     </motion.div>
@@ -61,7 +61,7 @@ const Header = ({ admin }: User) => {
                 }
               >
                 <Link
-                  className="hover:text-[#4BA492] hover:transition-all ease-in-out duration-300 p-2"
+                  className="hover:text-[#5bcae6] hover:transition-all ease-in-out duration-300 p-2"
                   href="/"
                 >
                   Home
@@ -76,7 +76,7 @@ const Header = ({ admin }: User) => {
                 }
               >
                 <Link
-                  className="hover:text-[#4BA492] p-2"
+                  className="hover:text-[#5bcae6] p-2"
                   href="/events"
                   prefetch={true}
                 >
@@ -106,7 +106,7 @@ const Header = ({ admin }: User) => {
                       : "rounded-lg"
                   }
                 >
-                  <Link className="hover:text-[#4BA492] p-2" href="/admin">
+                  <Link className="hover:text-[#5bcae6] p-2" href="/admin">
                     Admin
                   </Link>
                 </li>
@@ -174,7 +174,7 @@ const Header = ({ admin }: User) => {
                   className="md:hover:text-primaryPurple p-2"
                   href="/jobs"
                 >
-                  Jobs
+             x     Jobs
                 </Link>
               </li> */}
 
