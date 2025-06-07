@@ -8,7 +8,7 @@ import { RxDropdownMenu } from "react-icons/rx";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { truncateWord } from "@/utils/truncateWord";
 import Image from "next/image";
-import { FaPython,  FaUser } from "react-icons/fa";
+import { FaPython, FaUser } from "react-icons/fa";
 import { PiBankDuotone } from "react-icons/pi";
 import { FaCode } from "react-icons/fa";
 // Then use image: <FaCode size={24} />
@@ -37,22 +37,22 @@ const dsa = [
     name: "5 Day Python Bootcamp",
     desc: "Master Python: Join Live Classes!",
     code: "/python-bootcamp",
-    image: <FaPython size={24}/>,
+    image: <FaPython size={24} />,
   },
   {
     name: "Chapter Leader Program",
     desc: "Represent us at your college",
     code: "/chapter-leaders",
-    image: <PiBankDuotone size={ 24} />,
+    image: <PiBankDuotone size={24} />,
   },
 
-  {
-  name: " 45-Day Web Development Training + Internship",
-  desc: "Learn Web Dev & Get Internship Experience!",
-  code: "/training-internship",
-  image: <FaCode size={23} className="mt-1" />,
-    
-},
+  //   {
+  //   name: " 45-Day Web Development Training + Internship",
+  //   desc: "Learn Web Dev & Get Internship Experience!",
+  //   code: "/training-internship",
+  //   image: <FaCode size={23} className="mt-1" />,
+
+  // },
 ];
 
 const HeaderDropdown = () => {
@@ -82,7 +82,7 @@ const HeaderDropdown = () => {
           >
             Initiatives
           </p>
-          
+
           <span>
             <IoMdArrowDropdown
               className={cn("rotate-0 transition-all duration-300", {
@@ -143,7 +143,7 @@ const HeaderDropdown = () => {
                           height={23}
                           alt="img"
                         /> */}
-                          {d.image}
+                        {d.image}
                       </div>
                       <div>
                         <div className="font-semibold dark:text-white">
