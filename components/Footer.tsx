@@ -13,8 +13,8 @@ import { AiOutlineMail } from "react-icons/ai";
 import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
 
-import lightLogo1 from "@/public/campusCodeImages/lightLogo1.png";
-import darkLogo1 from "@/public/campusCodeImages/darkLogo1.png";
+import lightLogo1 from "@/public/campusCodeImages/lightLogo1.svg";
+import darkLogo1 from "@/public/campusCodeImages/darkLogo1.svg";
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
