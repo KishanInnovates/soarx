@@ -13,8 +13,8 @@ import { AiOutlineMail } from "react-icons/ai";
 import { useTheme } from "next-themes";
 // Import Light and Dark Mode Logos
 
-import lightLogo1 from "@/public/campusCodeImages/lightLogo1.png";
-import darkLogo1 from "@/public/campusCodeImages/darkLogo1.png";
+import lightLogo1 from "@/public/campusCodeImages/lightLogo1.svg";
+import darkLogo1 from "@/public/campusCodeImages/darkLogo1.svg";
 
 const Footer = () => {
   const { theme } = useTheme(); // Get current theme
@@ -31,7 +31,7 @@ const Footer = () => {
                   src={theme === "dark" ? darkLogo1 : darkLogo1}
                   width={180}
                   height={85}
-                  className="h-[60px] sm:h-[70px] md:h-[90px] w-auto"
+                  className="h-[60px] sm:h-[70px] md:h-[90px] w-auto mb-4"
                   alt="Footer Logo"
                 />
               </div>
@@ -66,27 +66,30 @@ const Footer = () => {
               <div className="social-icons-footer pt-2 flex items-center gap-2">
   <div>
     <Link href="https://www.youtube.com/@soarxnetwork" target="_blank">
-      <FaYoutube className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300" />
-    </Link>
-  </div>
-
-  <div>
-    <Link href="https://x.com/soarxnetwork" target="_blank">
-      <div className="border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300 flex items-center justify-center w-10 h-10">
-        <FaXTwitter className="text-4xl fill-white w-[14px] h-[14px]" />
+      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300">
+        <FaYoutube className="text-xl fill-white" />
       </div>
     </Link>
   </div>
-
   <div>
-    <Link href="https://www.linkedin.com/company/soarxin/" target="_blank">
-      <FaLinkedinIn className="text-4xl p-2 font-medium hover:fill-white border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300" />
+    <Link href="https://x.com/soarxnetwork" target="_blank">
+      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300">
+        <FaXTwitter className="text-xl fill-white" />
+      </div>
     </Link>
   </div>
-
+  <div>
+    <Link href="https://www.linkedin.com/company/soarxin/" target="_blank">
+      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300">
+        <FaLinkedinIn className="text-xl fill-white" />
+      </div>
+    </Link>
+  </div>
   <div>
     <Link href="https://www.instagram.com/soarxnetwork" target="_blank">
-      <FaInstagram className="text-4xl p-2 font-medium hover:fill-white border instagram-footer-button border-white rounded-full cursor-pointer ease-in duration-300" />
+      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#E1306C] hover:border-[#E1306C] ease-in duration-300">
+        <FaInstagram className="text-xl fill-white" />
+      </div>
     </Link>
   </div>
 </div>
@@ -98,19 +101,19 @@ const Footer = () => {
             <div className="font-semibold  ease-in-out transition-all duration-300 max-[991px]: max-[479px]:mb-4 max-[991px]:py-1 text-center sm:text-center">
               <Link
                 href={"/privacy"}
-                className="inline-block font-normal dark:hover:text-black   transition hover:text-slate-500 hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal transition hover:text-[#5bcae6] hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
                 Privacy Policy
               </Link>
               <Link
                 href={"/refund-policy"}
-                className="inline-block font-normal   transition hover:text-slate-500 dark:hover:text-black  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
+                className="inline-block font-normal   transition hover:text-[#5bcae6]  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5 sm:py-2 pr-6"
               >
                 Refunds & Cancellation Policy
               </Link>
               <Link
                 href={"/terms"}
-                className="inline-block font-normal   transition hover:text-slate-500 dark:hover:text-black  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5  sm:py-2 pr-6"
+                className="inline-block font-normal   transition hover:text-[#5bcae6]  hover:ease-in-out duration-200 sm:pr-6 lg:pr-12 py-1.5  sm:py-2 pr-6"
               >
                 Terms & Conditons
               </Link>
