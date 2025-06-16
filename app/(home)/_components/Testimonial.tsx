@@ -267,7 +267,7 @@ const Testimonial = () => {
                 >
                   {testimonials.map((testimonial, index) => (
                     <SwiperSlide key={index}>
-                      <div className="bg-[rgba(91,202,230,0.4)] dark:bg-[rgba(91,202,230,0.4)] rounded-lg p-6 shadow-md sm:p-8 lg:p-12">
+                      <div className="bg-[rgba(91,202,230,0.3)] dark:bg-[rgba(33,158,188,0.3)] rounded-lg p-6 shadow-md sm:p-8 lg:p-12 backdrop-blur-sm">
                         <div>
                           <div className="mt-2 leading-relaxed">
                             <div className="w-12 h-12 ">

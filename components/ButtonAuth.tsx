@@ -71,7 +71,7 @@ const ButtonAuth = () => {
               >
                 <Link
                   href="/profile"
-                  className="block px-4 py-2 lg:text-md text-white bg-[#212F42] hover:bg-[#5bcae6] border-b-2 border-white dark:border-black rounded-md font-medium"
+                  className="block px-4 py-2 lg:text-md text-white bg-[#212F42] hover:bg-[#5bcae6] hover:text-[#212F42] border-b-2 border-white dark:border-black rounded-md font-medium"
                   role="menuitem"
                   prefetch={true}
                 >
@@ -79,7 +79,7 @@ const ButtonAuth = () => {
                 </Link>
                 <button
                   onClick={() => signOut()}
-                 className="block w-full text-left px-4 py-2 lg:text-md text-white bg-[#212F42] hover:bg-[#5bcae6] rounded-md font-medium"
+                 className="block w-full text-left px-4 py-2 lg:text-md text-white bg-[#212F42] hover:bg-[#5bcae6] hover:text-[#212F42] rounded-md font-medium"
                   role="menuitem"
                 >
                   Logout
