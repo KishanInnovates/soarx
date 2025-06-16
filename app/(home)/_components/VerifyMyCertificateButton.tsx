@@ -8,7 +8,7 @@ const VerifyCertificateRedirectButton: React.FC = () => {
 
   return (
     <button className="signInbut">
-      <a href="https://verify.campuscode.in/" className="text-xl">
+      <a href="https://verify.soarx.me/" className="text-xl">
         Verify Certificate
       </a>
     </button>
