@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "cockroachdb"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -176,7 +176,7 @@ model Event {
   Order        Order[]
   registration Registration[]
 
-  @@index([id], name: "id_index")
+ @@index([id], name: "event_id_index")  
   @@index([creatorId], name: "creatorId_index")
   @@index([title], name: "search_index")
 }
@@ -212,7 +212,7 @@ model Order {
   event     Event    @relation(fields: [eventId], references: [id])
   user      User     @relation(fields: [userId], references: [id])
 
-  @@index([id], name: "id_index")
+ @@index([id], name: "order_id_index")  
   @@index([userId], name: "userId_index")
   @@index([amount], name: "amount_index")
 }
