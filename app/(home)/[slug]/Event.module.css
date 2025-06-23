@@ -7,3 +7,15 @@
     list-style-type: decimal;
     margin-left: 1.5em;
   }
+  .dynamicContent {
+  color: black;
+}
+/* Dark mode override */
+:global(.dark) .dynamicContent,
+:global(.dark) .dynamicContent * {
+  color: white !important;
+}
+
+:global(.dark) .dynamicContent a {
+  color: #60a5fa !important;
+}

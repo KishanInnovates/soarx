@@ -223,14 +223,14 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
                 <div className="flex items-center gap-x-3 ">
                   <p className={`  ${event.hostImage ? "flex" : "hidden"}`}>
                     {event.hostImage && (
-                     <Image
-                     src={event.hostImage}
-                     alt="logo"
-                     className="w-[40px] rounded-full"
-                     width={0} // Set the actual width
-                     height={0} // Set the actual height
-                     priority // Optional: for faster loading
-                   />
+                      <Image
+                        src={event.hostImage}
+                        alt="logo"
+                        className="w-[40px] rounded-full"
+                        width={0} // Set the actual width
+                        height={0} // Set the actual height
+                        priority // Optional: for faster loading
+                      />
                     )}
                   </p>
                   <p
@@ -422,11 +422,11 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
               </div>
             </div>
             <div className="xl:border-l-[3px] border-[#C2A1F4] border-dashed mt-10 xl:mr-28">
-              <div className="lg:ml-[3%] font-semibold text-[#8919E4]  text-[20px]">
+              <div className="lg:ml-[3%] font-semibold text-[#8919E4] dark:text-[#CBA5FF] text-[20px]">
                 About Event
                 <hr className="dark:border-gray-600 border-gray-300 mt-3" />
               </div>
-              <article className="mt-5 ml-3 mr-3 text-wrap text-lg">
+              <article className="mt-5 ml-3 mr-3 text-wrap text-lg text-black dark:text-white">
                 {event.description && (
                   <div
                     className={styles.dynamicContent}
@@ -434,11 +434,11 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
                   />
                 )}
 
-                <p className="text-lg">
+                <p className="text-lg mt-4">
                   For more queries and event updates, join the SoarX Network on{" "}
                   <Link
                     href="https://chat.whatsapp.com/FCwHXkhoOwaJkjlyzRq1RG"
-                    className="text-green-500 text-large"
+                    className="text-green-500 dark:text-green-400"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -450,6 +450,7 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
                 </p>
               </article>
             </div>
+
             <div className="pt-8 pl-4 pr-4 font-medium pb-2">
               <p className="pb-3 text-[14px] block font-semibold xl:hidden">
                 Hosted By
@@ -459,14 +460,13 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
                 <div className="flex items-center gap-x-3 ">
                   <p className={` ${event.hostImage ? "flex" : "hidden"}`}>
                     {event.hostImage && (
-  
-                        <Image
+                      <Image
                         src={event.hostImage}
                         alt="logo"
                         className="w-[40px] rounded-md"
                         width={0}
-                        height={0}/>
-
+                        height={0}
+                      />
                     )}
                   </p>
                   <p
