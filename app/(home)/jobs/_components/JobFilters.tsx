@@ -47,7 +47,7 @@ const JobFilters: React.FC<JobFiltersProps> = ({ onJobsFiltered }) => {
           jobRole: selectedRoles,
         },
       });
-      onJobsFiltered(response.data);
+      onJobsFiltered(response.data as any[]);
     } catch (error) {
       console.error("Error fetching filtered jobs", error);
     }
