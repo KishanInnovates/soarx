@@ -152,7 +152,6 @@ export const CardItem = ({
   );
 };
 
-// Hook to access context
 export const useMouseEnter = () => {
   const context = useContext(MouseEnterContext);
   if (context === undefined) {
