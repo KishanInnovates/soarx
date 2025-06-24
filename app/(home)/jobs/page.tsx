@@ -9,6 +9,7 @@ import SearchArea from "./_components/SearchArea";
 import RecentJobs from "./_components/RecentJobs";
 import JobCategory from "./_components/Catergory";
 import Card from "./_components/JobSections/Right/components/Card";
+import JobFilters from "./_components/JobFilters";
 
 const Jobs = () => {
   const { data: session } = useSession();
@@ -77,7 +78,7 @@ const Jobs = () => {
     }
   }
 
-  const filteredJobs = jobs.filter((job: any) => JobfilterFunction(job));
+const filteredJobs = (jobs || []).filter((job: any) => JobfilterFunction(job));
 
   const handleSearch = (query: any) => {
     setSearchQuery(query);
@@ -101,9 +102,12 @@ const Jobs = () => {
   <Toast ref={toast} />
   <div className="mb-20 w-full flex flex-col md:justify-center  md:flex-row">
     {/* Sidebar */}
-    {/* <div className="md:w-1/4 mt-36  w-full bg-red-900 h-40 md:h-auto md:sticky top-36">Hii</div> */}
+    <div className="md:w-1/4 mt-36  w-full  h-40 md:h-screen md:sticky top-36">
+    <JobFilters onJobsFiltered={setJobs} />
+    
+    </div>
 
-    {/* Card Section */}
+    
     <div className="md:w-3/4 pt-36 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
       {filteredJobs.map((e: any) => (
         <Card key={e.id} {...e} cardBg={bgColors[Math.floor(Math.random() * bgColors.length)]}/>
