@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/utils/cn";
-import Image from "next/image";
+
 import React, {
   createContext,
   useState,
@@ -122,9 +122,6 @@ export const CardItem = ({
   const ref = useRef<HTMLDivElement>(null);
   const [isMouseEntered] = useMouseEnter();
 
-  useEffect(() => {
-    handleAnimations();
-  }, [isMouseEntered]);
 
   const handleAnimations = useCallback(() => {
     if (!ref.current) return;
