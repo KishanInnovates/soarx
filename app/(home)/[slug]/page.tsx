@@ -2,7 +2,6 @@ import EventPage from './EventPage';
 import { getEventBySlug } from '@/services/events';
 import { getUsersRegisteredForEvent } from '@/actions/registration';
 import NotFound from '@/app/not-found';
-import { useSession } from "next-auth/react";
 
 
 async function fetchData(slug: string) {
