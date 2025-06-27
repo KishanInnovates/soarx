@@ -46,10 +46,11 @@ export const sendMail = async ({ to, subject, body }: SendMailProps) => {
     revalidatePath("/");
 
     const info = await transport.sendMail({
-      from: '"The SoarX Team"' , // Must be verified in Resend
+      from: '"SoarX" <team@soarx.me>', // Must be verified in Resend
       to,
       subject,
       html: body,
+      replyTo: "soarxnetwork@gmail.com",
     });
 
     console.log("Email sent:", info.messageId);
