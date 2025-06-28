@@ -5,11 +5,14 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { FaPython } from "react-icons/fa";
 import { PiBankDuotone } from "react-icons/pi";
+import { usePathname } from "next/navigation";
 
-const InitiativesDropdown = () => {
+const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
+
   const [isOpen, setIsOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const dropdownRef = useRef(null);
+  const pathname = usePathname();
 
   const handleClickOutside = (event: any) => {
     // @ts-ignore
@@ -24,6 +27,10 @@ const InitiativesDropdown = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -101,48 +108,32 @@ const InitiativesDropdown = () => {
               </p>
             </Link>
           </li> */}
-            {/* <hr /> */}
+          {/* <hr /> */}
           <li>
             <Link
               href="/python-bootcamp"
               className="block px-4 py-2 md:hover:text-primaryPurple border-none"
+              onClick={() => setIsOpen(false)}
             >
               <p className="flex items-center gap-x-3 text-2xl">
-              <FaPython size={24} className="text-white"/>
+                <FaPython size={24} className="text-white" />
                 <span className="text-2xl text-white">5 Days Python Bootcamp</span>
               </p>
             </Link>
           </li>
-            <hr />
+          <hr />
           <li>
             <Link
               href="/chapter-leaders"
               className="block px-4 py-2 md:hover:text-primaryPurple"
+              onClick={() => setIsOpen(false)}
             >
               <p className="flex  items-center gap-x-3 text-2xl">
-              <PiBankDuotone size={24} className="text-white"/>
+                <PiBankDuotone size={24} className="text-white" />
                 <span className="text-2xl text-white">Chapter Leader Program</span>
               </p>
             </Link>
           </li>
-          <hr/>
-          <li>
-  <Link
-    href="/training-internship"
-    className="block px-4 py-2 md:hover:text-primaryPurple hover:text-white"
-  >
-    <p className="flex gap-x-3 text-2xl">
-      <Image
-        src="/images/web-dev-icon.png"
-        alt="Web Dev"
-        width={23}
-        height={23}
-        className="w-[23px] py-0.5"
-      />
-      <span className="text-2xl">45-Day Web Dev Training + Internship</span>
-    </p>
-  </Link>
-</li>
 
         </ul>
       )}

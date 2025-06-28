@@ -24,6 +24,10 @@ const Header = ({ admin }: User) => {
   useEffect(() => {
     setIsClient(true);
   }, [admin]);
+const closeNavbar = () => {
+    setShowNavbar(false);
+  };
+
 
   return (
     <header className="mt-6 z-40">
@@ -142,6 +146,7 @@ const Header = ({ admin }: User) => {
                 <Link
                   className="md:hover:text-[#4BA492] hover:transition-all ease-in-out duration-300 p-2"
                   href="/"
+                  onClick={closeNavbar}
                 >
                   Home
                 </Link>
@@ -158,6 +163,7 @@ const Header = ({ admin }: User) => {
                   className="md:hover:text-[#4BA492] p-2"
                   href="/events"
                   prefetch={true}
+                     onClick={closeNavbar}
                 >
                   Events
                 </Link>
@@ -180,7 +186,7 @@ const Header = ({ admin }: User) => {
 
               <p>
                 <span>
-                  <InitiativesDropdown />
+                  <InitiativesDropdown closeMenu={() => setShowNavbar(false)} />
                 </span>
               </p>
 

@@ -14,7 +14,7 @@ export const activationTemplate = `
             <div style="font-size: 30px; font-weight: bold; color: #333; margin-bottom: 20px;">Activate your account</div>
             <div style="font-size: 24px; color: #666; margin-bottom: 20px;">Hello, {{name}}!</div>
             <div style="font-size: 16px; color: #555; margin-bottom: 30px;">Click the button below to activate your account and start using our service.</div>
-            <a href="{{url}}" style="display: inline-block; padding: 12px 24px; background-color: #9241d4; color: white; font-size: 16px; font-weight: bold; border-radius: 8px; text-decoration: none;">Activate Account</a>
+            <a href="{{url}}" style="display: inline-block; padding: 12px 24px; background-color: #212F42; color: white; font-size: 16px; font-weight: bold; border-radius: 8px; text-decoration: none;">Activate Account</a>
         </div>
     </div>
 </body>
