@@ -13,45 +13,51 @@ const montserrat = Montserrat({
 
 function ScrollingToPage() {
   const element = document.getElementById('campus-apply-card');
-              if (element) {
-                const elementHeight = element.offsetHeight;
-                const windowHeight = window.innerHeight;
-                const scrollOffset = windowHeight / 2 - elementHeight / 2;
-                window.scrollTo({
-                  top: element.offsetTop - scrollOffset,
-                  behavior: 'smooth',
-                });
-              }
-            }
+  if (element) {
+    const elementHeight = element.offsetHeight;
+    const windowHeight = window.innerHeight;
+    const scrollOffset = windowHeight / 2 - elementHeight / 2;
+    window.scrollTo({
+      top: element.offsetTop - scrollOffset,
+      behavior: 'smooth',
+    });
+  }
+}
 
 const HeroSecondDsa = () => {
   return (
     <article className="w-full">
-      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8 myfonts flex flex-col-reverse md:flex-row items-center gap-4 py-12">
-        <div className="space-y-4">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Represent SoarX at your Campus</h1>
-          <p className="text-2xl lg:text-2xl text-gray-500 lg:text-[30px] tracking-wider font-normal lg:leading-10">
+      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8 py-12 flex flex-col-reverse md:flex-row items-center gap-12">
+
+        {/* Left Content */}
+        <div className="flex-1 space-y-6 t text-left md:text-left">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
+            Represent SoarX at your Campus
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
             Organize online and offline events with industry experts, and empower your peers through knowledge and collaboration.
           </p>
-          <a onClick={ScrollingToPage} className="block py-2 cursor-pointer" data-modal-toggle="crud-modal">
+          <a onClick={ScrollingToPage} className="inline-block cursor-pointer">
             <button className="signInbut">
               Apply Now
             </button>
           </a>
         </div>
 
-        {/* <div>
+        {/* Right Image */}
+        <div className="flex-1 flex justify-center items-center">
           <Image
-            src="/images/hero_section_campus_ambasadar-removebg-preview.png"
+            src="/images/college project-rafiki.svg"
             alt="Campus Ambassadors"
-            width={682}
-            height={381}
-            quality={100}
-            className="object-contain w-[682px] md:ml-5 xl:ml-0 lg:ml-16 pt-10 h-[381px] dark:brightness-200"
+            width={500}
+            height={400}
+            className="object-contain w-full max-w-md h-auto "
+            priority
           />
-        </div> */}
+        </div>
       </div>
     </article>
+
   );
 };
 

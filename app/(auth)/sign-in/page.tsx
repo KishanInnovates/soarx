@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import Login_image from "../../../public/images/Version-control-amico.png";
+import Login_image from "../../../public/images/Programming-amico.svg";
 import SigninForm from "./_components/SigninForm";
 
 interface SignInPageProps {

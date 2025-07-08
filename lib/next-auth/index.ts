@@ -9,10 +9,12 @@ import { sendEmail } from "../utils";
 import GoogleProvider from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { AuthOptions } from "next-auth";
+import { NextAuthOptions } from "next-auth";
 
-export const authOptions: AuthOptions = {
+
+export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(db),
-    // @ts-ignore
+  // @ts-ignore
   allowDangerousEmailAccountLinking: true,
   pages: {
     signIn: "/sign-in",
@@ -35,9 +37,8 @@ export const authOptions: AuthOptions = {
       async profile(profile) {
         return {
           id: profile.sub,
-          username: `${profile.given_name} ${
-            profile.family_name ? profile.family_name : ""
-          }`,
+          username: `${profile.given_name} ${profile.family_name ? profile.family_name : ""
+            }`,
           email: profile.email,
           image: profile.picture,
           emailVerified: new Date(),
@@ -81,7 +82,7 @@ export const authOptions: AuthOptions = {
           });
           const activationUrl = `${process.env.NEXTAUTH_URL_PROD}/activation/${jwtUserId}`;
           const body = await compileActivationTemplate(user.username!, activationUrl);
-          await sendMail({to: user.email!,subject: "Activate your account", body});
+          await sendMail({ to: user.email!, subject: "Activate your account", body });
           throw new Error("Please check your email to activate your account");
         }
 

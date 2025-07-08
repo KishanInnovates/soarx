@@ -147,9 +147,8 @@ const SigninForm = ({ callbackUrl }: signinProps) => {
         <p className="text-center">
           Dont have an account?{" "}
           <Link
-            href={`/sign-up${
-              redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""
-            }`}
+            href={`/sign-up${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""
+              }`}
           >
             Sign up
           </Link>

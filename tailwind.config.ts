@@ -31,6 +31,7 @@ const config: Config = {
         custom: "rgb(144, 0, 255)",
         primary: "#0061FF",
         textColor: "#545759",
+        textColorPrimary: "#5bcae6",
         dsaPrimary: "#6674CC",
         dsaSecondary: "#f8f8fd",
         primaryPurple: "#9241D4",
@@ -41,6 +42,7 @@ const config: Config = {
         secondDsaSecondary: "#293F88",
         secondDsaBg: "#F7F8FA",
         advantageDsa: "#FAF0F1",
+
       },
     },
   },
