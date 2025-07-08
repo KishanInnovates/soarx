@@ -712,3 +712,55 @@ export const compileRegistrationTemplate = async (
   const template = HandleBars.compile(defaultRegistrationTemplate);
   return template({ ...data });
 };
+
+export const campusApplicationTemplate = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Application</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+    <div style="width: 100%; min-height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #f9f9f9; padding: 20px;">
+        <div style="background-color: white; width: 100%; max-width: 800px; padding: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="color: #333; margin-bottom: 10px;">New {{applicationType}} Application</h1>
+                <p style="color: #666; font-size: 18px; margin: 0;">{{applicantName}} ({{applicantEmail}}) has applied for {{applicationType}} Application form.</p>
+            </div>
+            
+            <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h2 style="color: #333; margin-bottom: 15px;">Application Details:</h2>
+                {{#each responses}}
+                <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #e9ecef;">
+                    <h3 style="color: #495057; margin-bottom: 5px; font-size: 16px;">{{question}}</h3>
+                    <p style="color: #6c757d; margin: 0; font-size: 14px;">{{answer}}</p>
+                </div>
+                {{/each}}
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e9ecef;">
+                <p style="color: #6c757d; font-size: 14px; margin: 0;">This application was submitted on {{submissionDate}}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>`;
+
+export const compileCampusApplicationTemplate = async (
+  applicantName: string,
+  applicantEmail: string,
+  applicationType: string,
+  responses: Array<{ question: string; answer: string }>,
+  submissionDate: string
+) => {
+  const template = HandleBars.compile(campusApplicationTemplate);
+  return template({
+    applicantName,
+    applicantEmail,
+    applicationType,
+    responses,
+    submissionDate
+  });
+};

@@ -11,18 +11,18 @@ function AmbassadorReviewCard({ name, imageURL, position, review }: { name: stri
             src={imageURL}
             alt={name}
             fill
-            className="rounded-full object-cover border-4 border-[#4BA492]"
+            className="rounded-full object-cover border-4 border-[#5bcae6]"
           />
         </div>
         <div className="text-center md:text-left">
-          <h2 className="text-2xl font-semibold text-[#4BA492]">{name}</h2>
+          <h2 className="text-2xl font-semibold text-textColorPrimary">{name}</h2>
           <h6 className="text-gray-600 dark:text-gray-300 mt-1">{position}</h6>
         </div>
       </div>
 
       {/* Review Section */}
       <div className="relative">
-        <div className="absolute -left-2 top-0 bottom-0 w-1 bg-[#4BA492] rounded-full"></div>
+        <div className="absolute -left-2 top-0 bottom-0 w-1 bg-[#5bcae6] rounded-full"></div>
         <p className="pl-4 text-gray-700 dark:text-gray-200 leading-relaxed">
           {review}
         </p>

@@ -28,8 +28,6 @@ const ProfilePage = () => {
         yearOfPassing={session?.user.yearOfPassing}
 
       /> */}
-
-      
       <ProfileSection />
     </section>
   )

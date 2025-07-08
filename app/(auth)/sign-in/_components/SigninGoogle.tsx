@@ -28,8 +28,8 @@ const SigninGoogle = ({ isPending }: SigninGoogleProps) => {
   };
 
   return (
-    <button 
-      type="button" 
+    <button
+      type="button"
       disabled={isPending || isLoading}
       onClick={signInWithGoogle}
     >

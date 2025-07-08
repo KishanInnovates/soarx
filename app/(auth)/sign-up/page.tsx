@@ -2,7 +2,7 @@ import React from 'react';
 import SignupForm from './_components/SignupForm';
 import { getAllUser } from '@/services/user';
 import Image from 'next/image';
-import Login_image from '../../../public/images/Programming-amico.png';
+import Login_image from '../../../public/images/Developer activity-bro.svg';
 
 const SignUpPage = async () => {
   const users = await getAllUser();

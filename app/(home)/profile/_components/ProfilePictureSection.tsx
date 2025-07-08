@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import ProfileForm from "./_sub_components/ProfileForm";
-import { useSession } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 import { UploadDropzone } from "@/lib/utils";
 import { toast } from "react-toastify";
 import { userSchemaProps } from "@/schema/user";
@@ -12,6 +12,7 @@ import CoverImage from "../../../../public/images/CoverImage.png";
 import { ImCross } from "react-icons/im";
 import PersonalDetails from "./PersonalDetails";
 
+
 function ProfilePictureSection() {
   const { data: session } = useSession();
   const [showForm, setShowForm] = useState(false);
@@ -19,6 +20,8 @@ function ProfilePictureSection() {
   const [bgImage, setBgImage] = useState<string | null | undefined>(null);
   const [uploadForm, setUploadForm] = useState(false);
   const [uploadBgForm, setUploadBgForm] = useState(false);
+
+  
 
   const uploadImage = (e: any) => {
     const image = e[0].url;
@@ -129,16 +132,16 @@ function ProfilePictureSection() {
               {/* <FaPenToSquare className="text-gray-500" /> */}
             </button>
             <div
-  onClick={handleProfileImageUploadFrom}
-  className="relative w-[120px] h-[120px] md:w-[200px] md:h-[200px] cursor-pointer rounded-full overflow-hidden border-4 border-gray-300 bg-gray-800"
->
-  <Image
-    src={image || "/images/default-profile.png"} // fallback image
-    alt="Profile"
-    fill
-    className="object-cover rounded-full"
-  />
-</div>
+              onClick={handleProfileImageUploadFrom}
+              className="relative w-[120px] h-[120px] md:w-[200px] md:h-[200px] cursor-pointer rounded-full overflow-hidden border-4 border-gray-300 bg-gray-800"
+            >
+              <Image
+                src={image || "/images/default-profile.png"} // fallback image
+                alt="Profile"
+                fill
+                className="object-cover rounded-full"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -146,11 +149,12 @@ function ProfilePictureSection() {
       {/* User Info */}
       <div className="flex md:flex-row justify-between items-center mt-20 ml-2 md:ml-28 px-4 md:px-10">
         <section>
-          <h2 className="text-2xl md:text-3xl pl-2 md:pl-0 font-medium">
+          <h2 className="text-2xl md:text-3xl pl-2 md:pl-0 font-medium flex items-center gap-4">
             {session?.user.username}
+            
           </h2>
           <h2 className="text-lg font-medium text-gray-600 ml-2 md:ml-0">
-            {session?.user.profession}{" "}
+            {session?.user.profession} {" "}
           </h2>
         </section>
 
@@ -187,21 +191,21 @@ function ProfilePictureSection() {
           <h3 className="pt-2">{session?.user.phone}</h3>
         </section> */}
 
-       
+
       </div>
       {/* <hr className="md:hidden border-1 border-gray-400 dark:border-gray-600" /> */}
       <PersonalDetails
-          // handleShowForm={handleShowForm}
-          profession={session?.user.profession}
-          email={session?.user.email!}
-          id={session?.user.id!}
-          gender={session?.user?.gender}
-          username={session?.user.username!}
-          phone={session?.user.phone}
-          city={session?.user.city}
-          country={session?.user.country}
-          college={session?.user.college}
-        />
+        // handleShowForm={handleShowForm}
+        profession={session?.user.profession}
+        email={session?.user.email!}
+        id={session?.user.id!}
+        gender={session?.user?.gender}
+        username={session?.user.username!}
+        phone={session?.user.phone}
+        city={session?.user.city}
+        country={session?.user.country}
+        college={session?.user.college}
+      />
 
       {/* Profile Form */}
       {/* {showForm && (

@@ -28,7 +28,7 @@ const AmbassadorPerks = () => {
     <div className="flex w-full myfonts gap-y-8 flex-col items-center mt-10 mb-10 lg:pl-3 xl:pl-0 2xl:pl-9 2xl:pr-28">
       <div className="flex flex-col gap-y-6 items-center">
         <h2 className="text-3xl md:text-4xl font-semibold">Whats in it for you</h2>
-        <p className="text-[#4BA492]   md:text-2xl font-medium pl-12 sm:pl-16 lg:pl-0 cursor-pointer">
+        <p className="text-[#5bcae6]   md:text-2xl font-medium pl-12 sm:pl-16 lg:pl-0 cursor-pointer">
           {"Discover the exclusive benefits and opportunities waiting for you!".split("").map((char, idx) => (
             <span className="hoverText font-medium" key={idx}>
               {char}

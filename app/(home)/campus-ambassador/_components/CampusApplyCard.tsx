@@ -34,11 +34,12 @@ function CampusApplyCard() {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(CampusLeaderSchema),
     defaultValues: {
-      userId: session?.user.id!,
+      userId: "",
       WhyCapterLeader: "",
       LeaderShipExperience: "",
       StudentOrganizations: "",
@@ -55,11 +56,12 @@ function CampusApplyCard() {
   const {
     register: register2,
     handleSubmit: handleSubmit2,
+    setValue: setValue2,
     formState: { errors: errors2 },
   } = useForm({
     resolver: zodResolver(CampusAmbassadorSchema),
     defaultValues: {
-      userId: session?.user.id!,
+      userId: "",
       WhyCampusAmbassador: "",
       EventOrganization: "",
       TechnicalSkills: "",
@@ -72,16 +74,21 @@ function CampusApplyCard() {
   })
 
   useEffect(() => {
+    if (session?.user?.id) {
+      setValue("userId", session.user.id)
+      setValue2("userId", session.user.id)
+      CheckingUserForm(session.user.id)
+    }
+  }, [session?.user?.id, setValue, setValue2])
+
+  useEffect(() => {
     if (errors) {
       console.log(errors)
     }
     if (errors2) {
       console.log(errors2)
     }
-    if (session?.user?.id) {
-      CheckingUserForm(session?.user?.id!)
-    }
-  }, [errors, errors2, session?.user?.id])
+  }, [errors, errors2])
 
   const isUserAllowToRegister = () => {
     if (!session || !session.user) {
@@ -135,10 +142,17 @@ function CampusApplyCard() {
 
   const OnSubmitCampusLeaderForm = (data: CampusLeaderSchemaProps) => {
     console.log("In Campus Leader form", data)
+    // Ensure userId is set from session
+    const formData = {
+      ...data,
+      userId: session?.user?.id || data.userId
+    }
+
     startTransition(() => {
-      createCampusLeader(data)
+      createCampusLeader(formData)
         .then(() => {
           toast.success("Campus Leader Application Submitted Successfully")
+          toast.info("Application details have been sent to SoarX team via email")
           setIsOpen(!isOpen)
           setIsUserFormSubmitted(true)
         })
@@ -151,10 +165,17 @@ function CampusApplyCard() {
 
   const OnSubmitCampusAmbassardorForm = (data: CampusAmbassadorSchemaProps) => {
     console.log(data)
+    // Ensure userId is set from session
+    const formData = {
+      ...data,
+      userId: session?.user?.id || data.userId
+    }
+
     startTransition(() => {
-      createCampusAmbassador(data)
+      createCampusAmbassador(formData)
         .then(() => {
           toast.success("Campus Ambassador Application Submitted Successfully")
+          toast.info("Application details have been sent to SoarX team via email")
           setOpenLeader(!isOpenLeader)
           setIsUserFormSubmitted(true)
         })
@@ -194,7 +215,7 @@ function CampusApplyCard() {
     <div className="pb-10 lg:pt-6 2xl:pl-9 2xl:pr-28" id="campus-apply-card">
       <div className="flex flex-col gap-y-6 items-center">
         <div className="text-3xl xl:text-4xl font-semibold">Apply Now</div>
-        <div className="text-[#4BA492] pl-4 md:pl-12 xl:pl-0 font-medium md:text-2xl cursor-pointer">
+        <div className="text-[#5bcae6] pl-4 md:pl-12 xl:pl-0 font-medium md:text-2xl cursor-pointer">
           {"Empower yourself with our Chapter Lead and Campus Ambassador programs.".split("").map((child, idx) => (
             <span className={"hoverText font-medium"} key={idx}>
               {child}
@@ -211,7 +232,7 @@ function CampusApplyCard() {
         <div className="w-full md:w-[48%]">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between">
             <div>
-              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#4BA492] mb-4">
+              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#5bcae6] mb-4">
                 Chapter Leader Program
               </h2>
               <hr />
@@ -230,7 +251,7 @@ function CampusApplyCard() {
                 toggleModalLeader();
                 CheckingUserForm(session?.user.id!);
               }}
-              className="mt-6 px-8 py-3 bg-gradient-to-r from-[#4BA492] to-[#3F8D7E] text-white rounded-xl text-lg font-bold"
+              className="signInbut"
             >
               Apply As Chapter Leader
             </button>
@@ -241,7 +262,7 @@ function CampusApplyCard() {
         <div className="w-full md:w-[48%]">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between">
             <div>
-              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#4BA492] mb-4">
+              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#5bcae6] mb-4">
                 Campus Ambassador Program
               </h2>
               <hr />
@@ -260,7 +281,7 @@ function CampusApplyCard() {
                 toggleModalAmbassador();
                 CheckingUserForm(session?.user.id!);
               }}
-              className="mt-6 px-8 py-3 bg-gradient-to-r from-[#4BA492] to-[#3F8D7E] text-white rounded-xl text-lg font-bold"
+              className="signInbut"
             >
               Apply As Campus Ambassador
             </button>
@@ -283,7 +304,7 @@ function CampusApplyCard() {
                       Chapter Leader
                     </h3>
                     <button onClick={toggleModalLeader} type="button" className="" data-modal-toggle="crud-modal">
-                      <TiDeleteOutline className="text-4xl text-[#4BA492]" />
+                      <TiDeleteOutline className="text-4xl text-[#5bcae6]" />
                     </button>
                   </div>
                   <form className="p-4 md:p-5" onSubmit={handleSubmit(OnSubmitCampusLeaderForm)}>
@@ -294,7 +315,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           Why do you want to be a Chapter Leader for SoarX?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -333,7 +354,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           Have you ever founded or led any student organizations or clubs?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -353,7 +374,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           How would you go about recruiting and building a core team for the SoarX chapter?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -373,7 +394,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           How would you go about recruiting and building a core team for the SoarX chapter?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -391,7 +412,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           What qualities would you look for in your team members?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -411,7 +432,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           How many hours per week can you commit to the SoarX chapter leader role?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -430,7 +451,7 @@ function CampusApplyCard() {
                           htmlFor="OneYearCommitment"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          Are you available for a one-year commitment? <span className="text-[#4BA492]">*</span>
+                          Are you available for a one-year commitment? <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -449,7 +470,7 @@ function CampusApplyCard() {
                           htmlFor="HearAboutSoarx"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          How did you hear about SoarX? <span className="text-[#4BA492]">*</span>
+                          How did you hear about SoarX? <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -483,8 +504,12 @@ function CampusApplyCard() {
                       </div>
                     </div>
 
-                    <button type="submit" className="font-semibold h-[40px] signInbut text-white rounded-xl">
-                      Submit
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="font-semibold h-[40px] signInbut text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isPending ? "Submitting..." : "Submit"}
                     </button>
                   </form>
                 </div>
@@ -499,7 +524,7 @@ function CampusApplyCard() {
             >
               <div className="relative p-4 h-full w-full lg:w-3/4">
                 <div
-                  className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 text-[#4BA492] text-center p-10"
+                  className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 text-[#5bcae6] text-center p-10"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <p className="text-[20px] ">
@@ -529,7 +554,7 @@ function CampusApplyCard() {
                       Campus Ambassadar
                     </h3>
                     <button onClick={toggleModalAmbassador} type="button" className="" data-modal-toggle="crud-modal">
-                      <TiDeleteOutline className="text-4xl text-[#4BA492]" />
+                      <TiDeleteOutline className="text-4xl text-[#5bcae6]" />
                     </button>
                   </div>
                   <form className="p-4 md:p-5" onSubmit={handleSubmit2(OnSubmitCampusAmbassardorForm)}>
@@ -579,7 +604,7 @@ function CampusApplyCard() {
                           htmlFor="TechnicalSkills"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          List any technical skills or areas of expertise. <span className="text-[#4BA492]">*</span>
+                          List any technical skills or areas of expertise. <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -599,7 +624,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           Have you previously been part of any student organizations or clubs?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -619,7 +644,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           How many hours per week can you dedicate to the Campus Ambassador role?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -638,7 +663,7 @@ function CampusApplyCard() {
                           htmlFor="SixMonthCommitment"
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
-                          Are you available for a six-month commitment? <span className="text-[#4BA492]">*</span>
+                          Are you available for a six-month commitment? <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -658,7 +683,7 @@ function CampusApplyCard() {
                           className="block mb-2 text-xl font-medium text-gray-900 dark:text-white"
                         >
                           How did you hear about the SoarX Campus Ambassador Program?{" "}
-                          <span className="text-[#4BA492]">*</span>
+                          <span className="text-[#5bcae6]">*</span>
                         </label>
                         <input
                           type="text"
@@ -692,8 +717,12 @@ function CampusApplyCard() {
                       </div>
                     </div>
 
-                    <button type="submit" className="font-semibold h-[40px] signInbut text-white rounded-xl">
-                      Submit
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="font-semibold h-[40px] signInbut text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isPending ? "Submitting..." : "Submit"}
                     </button>
                   </form>
                 </div>
@@ -708,7 +737,7 @@ function CampusApplyCard() {
             >
               <div className="relative p-4 h-full w-full lg:w-3/4">
                 <div
-                  className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 text-[#4BA492] text-center p-10"
+                  className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 text-[#5bcae6] text-center p-10"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <p className="text-[20px] ">
