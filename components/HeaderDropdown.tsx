@@ -48,6 +48,12 @@ const dsa = [
     code: "/chapter-leaders",
     image: <PiBankDuotone size={24} />,
   },
+  {
+    name: "Campus Ambassador Program",
+    desc: "Be the face of SoarX in your college!",
+    code: "/campus", // 👈 Make sure this matches your actual route
+    image: <FaUser size={24} />,
+  },
 
   //   {
   //   name: " 45-Day Web Development Training + Internship",
