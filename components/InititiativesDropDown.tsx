@@ -8,7 +8,6 @@ import { PiBankDuotone } from "react-icons/pi";
 import { usePathname } from "next/navigation";
 
 const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
-
   const [isOpen, setIsOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const dropdownRef = useRef(null);
@@ -55,7 +54,7 @@ const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
       </button>
       {/* bg-[#570a95] */}
       {isOpen && (
-        <ul className="absolute bg-[#4BA492] border-none   rounded-lg shadow-lg mt-2">
+        <ul className="absolute bg-white dark:bg-gray-800 border-none rounded-lg shadow-lg mt-2">
           {/* <li>
             <Link
               href="/dsa-live-classes"
@@ -69,7 +68,7 @@ const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
                   height={23}
                   className="text-white w-[23px] py-0.5"
                 />
-                <span className="text-2xl">DSA Live Classes</span>
+                <span className="text-2xl text-gray-800 dark:text-white">DSA Live Classes</span>
               </p>
             </Link>
           </li>
@@ -86,7 +85,7 @@ const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
                   height={23}
                   className=""
                 />
-                <span className="text-2xl">Campus Ambassadar Program</span>
+                <span className="text-2xl text-gray-800 dark:text-white">Campus Ambassador Program</span>
               </p>
             </Link>
           </li> */}
@@ -104,7 +103,7 @@ const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
                   height={23}
                   className="h py-0.5 "
                 />
-                <span className="text-2xl">2-Week Java Bootcamp</span>
+                <span className="text-2xl text-gray-800 dark:text-white">2-Week Java Bootcamp</span>
               </p>
             </Link>
           </li> */}
@@ -116,8 +115,8 @@ const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
               onClick={() => setIsOpen(false)}
             >
               <p className="flex items-center gap-x-3 text-2xl">
-                <FaPython size={24} className="text-white" />
-                <span className="text-2xl text-white">5 Days Python Bootcamp</span>
+                <FaPython size={24} className="text-gray-800 dark:text-white" />
+                <span className="text-2xl text-gray-800 dark:text-white">5 Days Python Bootcamp</span>
               </p>
             </Link>
           </li>
@@ -129,12 +128,31 @@ const InitiativesDropdown = ({ closeMenu }: { closeMenu?: () => void }) => {
               onClick={() => setIsOpen(false)}
             >
               <p className="flex  items-center gap-x-3 text-2xl">
-                <PiBankDuotone size={24} className="text-white" />
-                <span className="text-2xl text-white">Chapter Leader Program</span>
+                <PiBankDuotone size={24} className="text-gray-800 dark:text-white" />
+                <span className="text-2xl text-gray-800 dark:text-white">Chapter Leader Program</span>
               </p>
             </Link>
           </li>
 
+          <hr />
+          <li>
+            <Link
+              href="/campus"
+              className="block px-4 py-2 md:hover:text-primaryPurple"
+              onClick={() => setIsOpen(false)}
+            >
+              <p className="flex items-center gap-x-3 text-2xl">
+                <Image
+                  src="/images/online-learning.png"
+                  alt="Campus Ambassador"
+                  width={23}
+                  height={23}
+                  className="w-[23px]"
+                />
+                <span className="text-2xl text-gray-800 dark:text-white">Campus Ambassador Program</span>
+              </p>
+            </Link>
+          </li>
         </ul>
       )}
     </div>
