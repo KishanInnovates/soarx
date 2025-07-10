@@ -1,6 +1,6 @@
 import { faqDlc1 } from "@/constants/dlc";
 import React from "react";
-import FaqItem from "../../campus-ambassador/_components/FaqItem";
+import FaqItem from "../../campus/_components/FaqItem";
 
 const FaqDlc = () => {
   return (
