@@ -11,19 +11,19 @@ interface SignInPageProps {
 
 const SignInPage = ({ searchParams }: SignInPageProps) => {
   return (
-    <section className="py-4 mt-[120px] px-5 md:px-20">
-      <div className="lg:flex lg:flex-row lg:w-full gap-y-7 lg:px-[12%]">
-        <div className="flex justify-center lg:w-1/2 lg:pb-36">
+    <section className="min-h-screen flex items-center justify-center px-5 md:px-20">
+      <div className="lg:flex lg:flex-row lg:w-full gap-y-7 lg:px-[12%] items-center justify-center">
+        <div className="flex justify-center lg:w-1/2">
           <Image
             src={Login_image}
             height={500}
             width={500}
             alt="girl-image"
-            className="object-contain"
+            className="object-contain max-h-[80vh]"
           />
         </div>
-        <div className="flex flex-col  items-center lg:w-1/2  p-5 md:p-10">
-          <div className="text-[40px] font-semibold">Sign In</div>
+        <div className="flex flex-col items-center lg:w-1/2 p-5 md:p-10">
+          <div className="text-[40px] font-semibold mb-4">Sign In</div>
           <SigninForm callbackUrl={searchParams.callbackUrl} />
         </div>
       </div>
