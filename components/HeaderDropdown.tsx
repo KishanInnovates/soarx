@@ -150,7 +150,7 @@ const HeaderDropdown = () => {
               className={cn(
                 "transition-all ease-in-out duration-200 text-sm cursor-pointer",
                 {
-                  "text-[#4BA492]": pathname.includes(d.code),
+                  "text-[#5bcae6]": pathname.includes(d.code),
                 }
               )}
 >
