@@ -22,7 +22,7 @@ const Events = ({
   return (
     <Link
       href={`${decodeURI(slug!)}`}
-      className="events-box aim-box dark:shadow-sm dark:shadow-purple-500"
+      className="events-box aim-box dark:shadow-sm dark:shadow-[#5bcae6]"
       key={id}
       prefetch={true}
     >
