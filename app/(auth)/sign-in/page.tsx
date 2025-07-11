@@ -11,7 +11,7 @@ interface SignInPageProps {
 
 const SignInPage = ({ searchParams }: SignInPageProps) => {
   return (
-    <section className="min-h-screen flex items-center justify-center px-5 md:px-20">
+    <section className="min-h-screen flex items-center justify-center px-5 md:px-20 pt-20 md:pt-24 lg:pt-32">
       <div className="lg:flex lg:flex-row lg:w-full gap-y-7 lg:px-[12%] items-center justify-center">
         <div className="flex justify-center lg:w-1/2">
           <Image
