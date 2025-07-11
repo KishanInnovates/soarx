@@ -22,7 +22,7 @@ const Events = ({
   return (
     <Link
       href={`${decodeURI(slug!)}`}
-      className="events-box aim-box dark:shadow-sm dark:shadow-purple-500"
+      className="events-box aim-box dark:shadow-sm dark:shadow-[#5bcae6]"
       key={id}
       prefetch={true}
     >
@@ -37,10 +37,10 @@ const Events = ({
         />
       </div>
       <div className="event-content break-words">
-        <h2 className="text-2xl font-medium">{eventShortTitle}</h2>
-        <p className="pt-2 max-w-[336px] ">{mydescription}</p>
+        <h2 className="text-2xl font-medium line-clamp-2">{eventShortTitle}</h2>
+        <p className="pt-2 max-w-[336px] line-clamp-3 ">{home_description}</p>
 
-        <p className="pt-2 flex items-center gap-2 font-medium">
+        <p className="pt-5 flex items-center gap-2 font-medium">
           <AiOutlineCalendar />
           {formatDate(date)}  
         </p>

@@ -1,4 +1,4 @@
-import HeadingSecondDsa from '@/app/(home)/campus-ambassador/_components/HeadingSecondDsa'
+import HeadingSecondDsa from '@/app/(home)/campus/_components/HeadingSecondDsa'
 import React from 'react'
 import { CiBatteryEmpty } from 'react-icons/ci'
 

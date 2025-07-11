@@ -48,6 +48,12 @@ const dsa = [
     code: "/chapter-leaders",
     image: <PiBankDuotone size={24} />,
   },
+  {
+    name: "Campus Ambassador Program",
+    desc: "Be the face of SoarX in your college!",
+    code: "/campus", // 👈 Make sure this matches your actual route
+    image: <FaUser size={24} />,
+  },
 
   //   {
   //   name: " 45-Day Web Development Training + Internship",
@@ -144,7 +150,7 @@ const HeaderDropdown = () => {
               className={cn(
                 "transition-all ease-in-out duration-200 text-sm cursor-pointer",
                 {
-                  "text-[#4BA492]": pathname.includes(d.code),
+                  "text-[#5bcae6]": pathname.includes(d.code),
                 }
               )}
 >

@@ -1,4 +1,4 @@
-
+import Link from "next/link";
 
 const ChapterInfoCard = () => {
   const chapterInfo = {
@@ -15,11 +15,11 @@ const ChapterInfoCard = () => {
 
       <div className="mt-4">
         <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 mt-10">
-        <a href="https://soarx.fillout.com/intern" target="_blank" rel="noopener noreferrer">
+        <Link href="/campus">
           <button className="signInbut">
                 Apply Now
           </button>
-        </a>
+        </Link>
         </div>
       </div>
       </div>
