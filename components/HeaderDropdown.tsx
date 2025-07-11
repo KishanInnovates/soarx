@@ -49,9 +49,9 @@ const dsa = [
     image: <PiBankDuotone size={24} />,
   },
   {
-    name: "Campus Ambassador Program",
+    name: "Apply to our Campus Programs",
     desc: "Be the face of SoarX in your college!",
-    code: "/campus", // 👈 Make sure this matches your actual route
+    code: "/campus", // 
     image: <FaUser size={24} />,
   },
 
