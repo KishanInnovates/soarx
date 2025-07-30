@@ -1,1 +1,1 @@
-export const baseURL = "https://www.soarx.tech";
+export const baseURL = "https://www.soarx.me";
