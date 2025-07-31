@@ -31,7 +31,7 @@ const Events = ({ events }: EventProps) => {
             <Link key={index} href={`${e.slug}`}>
               <div className="events-box aim-box dark:shadow-sm dark:shadow-[#5bcae6] h-full flex flex-col justify-between">
                 <div>
-                  <div className="relative mt-10 hover-event-card-img h-fit overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border w-full text-white">
+                  <div className="relative hover-event-card-img h-fit overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border w-full text-white">
                     <Image
                       src={e.imageUrl}
                       alt="Banner"
