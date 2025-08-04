@@ -6,7 +6,7 @@ import "./styles/Footer.css";
 import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { BsTelephone } from "react-icons/bs";
 import { AiOutlineMail } from "react-icons/ai";
@@ -64,36 +64,54 @@ const Footer = () => {
                 </a>
               </div>
               <div className="social-icons-footer pt-2 flex items-center gap-2">
-  <div>
-    <Link href="https://www.youtube.com/@soarxnetwork" target="_blank">
-      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300">
-        <FaYoutube className="text-xl fill-white" />
-      </div>
-    </Link>
-  </div>
-  <div>
-    <Link href="https://x.com/soarxnetwork" target="_blank">
-      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300">
-        <FaXTwitter className="text-xl fill-white" />
-      </div>
-    </Link>
-  </div>
-  <div>
-    <Link href="https://www.linkedin.com/company/soarxin/" target="_blank">
-      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300">
-        <FaLinkedinIn className="text-xl fill-white" />
-      </div>
-    </Link>
-  </div>
-  <div>
-    <Link href="https://www.instagram.com/soarxnetwork" target="_blank">
-      <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#E1306C] hover:border-[#E1306C] ease-in duration-300">
-        <FaInstagram className="text-xl fill-white" />
-      </div>
-    </Link>
-  </div>
-</div>
-
+                <div>
+                  <Link
+                    href="https://www.youtube.com/@soarxnetwork"
+                    target="_blank"
+                  >
+                    <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#FF0000] hover:border-[#FF0000] ease-in duration-300">
+                      <FaYoutube className="text-xl fill-white" />
+                    </div>
+                  </Link>
+                </div>
+                <div>
+                  <Link href="https://x.com/soarxnetwork" target="_blank">
+                    <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#1DA1F2] hover:border-[#1DA1F2] ease-in duration-300">
+                      <FaXTwitter className="text-xl fill-white" />
+                    </div>
+                  </Link>
+                </div>
+                <div>
+                  <Link
+                    href="https://www.linkedin.com/company/soarxin/"
+                    target="_blank"
+                  >
+                    <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300">
+                      <FaLinkedinIn className="text-xl fill-white" />
+                    </div>
+                  </Link>
+                </div>
+                <div>
+                  <Link
+                    href="https://www.instagram.com/soarxnetwork"
+                    target="_blank"
+                  >
+                    <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#E1306C] hover:border-[#E1306C] ease-in duration-300">
+                      <FaInstagram className="text-xl fill-white" />
+                    </div>
+                  </Link>
+                </div>
+                <div>
+                  <Link
+                    href="https://www.facebook.com/soarxnetwork/"
+                    target="_blank"
+                  >
+                    <div className="w-12 h-12 flex items-center justify-center border border-white rounded-full cursor-pointer hover:bg-[#0077b5] hover:border-[#0077b5] ease-in duration-300">
+                      <FaFacebook className="text-xl" />
+                    </div>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
           <div className="pb-6 w-full border-hr md:mt-16"></div>
