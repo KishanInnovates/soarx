@@ -7,9 +7,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const events = await getAllEvents();
-
     eventsEntries = (events?.map((event) => ({
-      url: `${baseURL}/event/${encodeURIComponent(event?.slug!)}`,
+      url: `${baseURL}/${encodeURIComponent(event?.slug!)}`,
       lastModified: event.updatedAt,
     })) ?? []) as MetadataRoute.Sitemap;
   } catch (error) {
@@ -21,17 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseURL}/events`,
     },
     {
-      url: `${baseURL}/about`,
-    },
-    {
       url: `${baseURL}/sign-in`,
     },
     {
       url: `${baseURL}/sign-up`,
-    },
-
-    {
-      url: `${baseURL}/dsa`,
     },
     {
       url: `${baseURL}/privacy`,
@@ -46,7 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseURL}/dsa-live-classes`,
     },
     {
-      url: `${baseURL}/campus-ambassador`,
+      url: `${baseURL}/campus`,
+    },
+    {
+      url: `${baseURL}/chapter-leaders`,
     },
 
     ...eventsEntries,
