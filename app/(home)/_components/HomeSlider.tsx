@@ -5,11 +5,13 @@ import "swiper/css";
 import "swiper/css/bundle";
 import Image from "next/image";
 import groovyWalkAnimation from "../../../public/images/star.json";
-import Lottie from "lottie-react";
 import { Autoplay } from "swiper/modules";
 import { BannerImages } from "@/constants/homepage";
 import Link from "next/link";
 import VerifyMyCertificateButton from "./VerifyMyCertificateButton";
+import dynamic from "next/dynamic";
+
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 const HomeSlider = () => {
   return (
