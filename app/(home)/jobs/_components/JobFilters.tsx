@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Check } from 'lucide-react';
 
 type FilterSection = {
   [key: string]: boolean;
@@ -39,8 +40,6 @@ const JobFilters: React.FC<JobFiltersProps> = ({ onJobsFiltered }) => {
       .map(([key]) => roleMapping[key] || key)
       .join(',');
 
-    console.log("Selected Roles:", selectedRoles);
-
     try {
       const response = await axios.get('/api/jobs', {
         params: {
@@ -54,34 +53,36 @@ const JobFilters: React.FC<JobFiltersProps> = ({ onJobsFiltered }) => {
   };
 
   return (
-    <div className="p-4 bg-white rounded-lg shadow-md w-56 ml-10">
-      <h2 className="text-xl font-semibold mb-4">Filters</h2>
+    <div className="w-full lg:w-[255px] border border-gray-200 rounded-xl bg-white p-4 shadow-sm">
+      <h2 className="text-sm font-semibold text-gray-900 mb-4">Filters</h2>
 
-      <div>
-        <h3 className="text-md font-medium mb-2">Working schedule</h3>
-        {Object.entries(workingSchedule).map(([key, value]) => (
-          <label
-            key={key}
-            className="flex items-center relative justify-between w-full mb-2 h-10 px-3"
-          >
-            <div className="w-4">
-              <input
-                type="checkbox"
-                checked={value}
-                className="w-7 h-7"
-                onChange={() => handleCheckboxChange(key)}
-              />
-            </div>
-            <span className="w-20">
-              {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
-            </span>
-          </label>
-        ))}
+      <div className="space-y-3">
+        <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+          Working Schedule
+        </h3>
+
+        <div className="flex flex-col gap-1">
+          {Object.entries(workingSchedule).map(([key, value]) => (
+            <button
+              key={key}
+              onClick={() => handleCheckboxChange(key)}
+              className={`group flex items-center justify-between text-sm px-3 py-2 rounded-md border ${value
+                  ? "bg-gray-100 border-gray-300 text-black"
+                  : "border-transparent text-gray-500 hover:bg-gray-50"
+                } transition-all`}
+            >
+              <span className="capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+              {value && (
+                <Check className="w-4 h-4 text-gray-700 group-hover:text-black" />
+              )}
+            </button>
+          ))}
+        </div>
       </div>
 
       <button
         onClick={handleApplyFilters}
-        className="mt-4 bg-blue-600 text-white px-4 py-2 rounded"
+        className="mt-6 w-full text-sm bg-black text-white py-2 rounded-md hover:bg-gray-900 transition"
       >
         Apply Filters
       </button>

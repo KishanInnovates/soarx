@@ -5,10 +5,11 @@ import { revalidatePath } from "next/cache";
 
 export const JobSubmission = async (data: JobSchema) => {
   try {
+    // Remove id and updatedAt from data as they're not needed for creation
+    const { id, updatedAt, ...jobData } = data;
+    
     await db.job.create({
-      data: {
-        ...data,
-      },
+      data: jobData as any,
     });
     revalidatePath("/admin/Job");
     revalidatePath("/admin/jobsAdmin");
@@ -22,34 +23,39 @@ export const JobSubmission = async (data: JobSchema) => {
 
 export const editJob = async (data: JobSchema) => {
   try {
+    if (!data.id) {
+      throw new Error("Job ID is required for editing");
+    }
+    
+    // Remove id and updatedAt from data as they're not needed for update
+    const { id, updatedAt, ...jobData } = data;
+    
     await db.job.update({
       where: {
-        id: data.id,
+        id: id,
       },
-      data: {
-        ...data,
-      },
+      data: jobData as any,
     });
-    revalidatePath("/admin/events");
-    revalidatePath("/admin/current-events");
-    revalidatePath("/admin/past-events");
-    revalidatePath("/events");
-    revalidatePath(`/event/${data.id}`);
+    revalidatePath("/admin/Job");
+    revalidatePath("/admin/jobsAdmin");
+    revalidatePath("/jobs");
+    revalidatePath(`/jobs/${id}`);
   } catch (err) {
     console.error(err);
     throw err;
   }
 };
 
-export const deleteEvent = async (id: string) => {
+export const deleteJob = async (id: string) => {
   try {
-    await db.event.delete({
+    await db.job.delete({
       where: {
         id,
       },
     });
-    revalidatePath("/admin/events");
-    revalidatePath("/events");
+    revalidatePath("/admin/Job");
+    revalidatePath("/admin/jobsAdmin");
+    revalidatePath("/jobs");
   } catch (err) {
     console.error(err);
     throw err;

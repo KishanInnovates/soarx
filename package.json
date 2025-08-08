@@ -43,6 +43,7 @@
     "check-password-strength": "^2.0.10",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "csv-parse": "^6.1.0",
     "framer-motion": "^11.18.2",
     "hamburger-react": "^2.5.0",
     "handlebars": "^4.7.8",

@@ -7,7 +7,7 @@ const ReviewOfAmbessadar = () => {
     <div className="w-full pt-10 pl-6 md:pl-10 xl:pl-0 pr-6 md:pr-10 2xl:pl-10 2xl:pr-36">
       <div className="flex flex-col items-center gap-y-7">
         <p className="text-3xl lg:text-4xl font-semibold">What our campus ambassador say</p>
-        <p className="text-textColorPrimary font-medium lg:text-xl xl:text-2xl cursor-pointer">
+        <p className="text-gray-600 dark:text-[#5bcae6] font-medium lg:text-xl xl:text-2xl cursor-pointer">
           {"Promote our organization and establish a strong campus presence by undertaking the following responsibilities:".split("").map((child, idx) => (
             <span className={"hoverText font-medium"} key={idx}>
               {child}

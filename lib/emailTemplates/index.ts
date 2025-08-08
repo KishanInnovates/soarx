@@ -731,6 +731,48 @@ export const campusApplicationTemplate = `
             </div>
             
             <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h2 style="color: #333; margin-bottom: 15px;">Student Information:</h2>
+                <div style="margin-bottom: 20px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Name:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.username}}</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Email:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.email}}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Phone:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.phone}}</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Profession:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.profession}}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Gender:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.gender}}</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Country:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.country}}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">College:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.college}}</td>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">City:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">{{user.city}}</td>
+                        </tr>
+                        {{#if user.summary}}
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Summary:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;" colspan="3">{{user.summary}}</td>
+                        </tr>
+                        {{/if}}
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold; background-color: #f2f2f2;">Member Since:</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;" colspan="3">{{user.createdAt}}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
                 <h2 style="color: #333; margin-bottom: 15px;">Application Details:</h2>
                 {{#each responses}}
                 <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #e9ecef;">
@@ -753,14 +795,27 @@ export const compileCampusApplicationTemplate = async (
   applicantEmail: string,
   applicationType: string,
   responses: Array<{ question: string; answer: string }>,
-  submissionDate: string
+  submissionDate: string,
+  user?: any
 ) => {
   const template = HandleBars.compile(campusApplicationTemplate);
+  
+  // Format user data for email
+  const formattedUser = user ? {
+    ...user,
+    createdAt: user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }) : 'Unknown'
+  } : {};
+  
   return template({
     applicantName,
     applicantEmail,
     applicationType,
     responses,
-    submissionDate
+    submissionDate,
+    user: formattedUser
   });
 };

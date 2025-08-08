@@ -13,6 +13,7 @@ import {
   type CampusLeaderSchemaProps,
   type CampusAmbassadorSchemaProps,
 } from "@/schema/campus"
+import { userSchema, type userSchemaProps } from "@/schema/user"
 import {
   createCampusLeader,
   createCampusAmbassador,
@@ -21,6 +22,7 @@ import {
   deleteCampusAmbassador,
   deleteCampusLeader,
 } from "@/actions/campus"
+import { updateUser } from "@/actions/user"
 
 function CampusApplyCard() {
   const { data: session } = useSession()
@@ -28,6 +30,8 @@ function CampusApplyCard() {
   const [isOpenLeader, setOpenLeader] = useState(false)
   const [isUserFormSubmitted, setIsUserFormSubmitted] = useState(false)
   const [isPending, startTransition] = useTransition()
+  const [showProfileCompletion, setShowProfileCompletion] = useState(false)
+  const [missingFields, setMissingFields] = useState<string[]>([])
   const router = useRouter()
 
   const {
@@ -73,6 +77,44 @@ function CampusApplyCard() {
     },
   })
 
+  const {
+    register: registerProfile,
+    handleSubmit: handleSubmitProfile,
+    formState: { errors: errorsProfile },
+  } = useForm({
+    resolver: zodResolver(userSchema),
+    defaultValues: {
+      id: session?.user?.id || "",
+      email: session?.user?.email || "",
+      username: session?.user?.username || "",
+      phone: session?.user?.phone || "",
+      city: session?.user?.city || "",
+      gender: session?.user?.gender || "",
+      country: session?.user?.country || "",
+      college: session?.user?.college || "",
+      profession: session?.user?.profession || "",
+    },
+  })
+
+  // Update form values when session changes
+  useEffect(() => {
+    if (session?.user) {
+      // Reset form with current session values
+      const formValues = {
+        id: session.user.id,
+        email: session.user.email || "",
+        username: session.user.username || "",
+        phone: session.user.phone || "",
+        city: session.user.city || "",
+        gender: session.user.gender || "",
+        country: session.user.country || "",
+        college: session.user.college || "",
+        profession: session.user.profession || "",
+      }
+      console.log("Setting form values:", formValues)
+    }
+  }, [session])
+
   useEffect(() => {
     if (session?.user?.id) {
       setValue("userId", session.user.id)
@@ -90,25 +132,50 @@ function CampusApplyCard() {
     }
   }, [errors, errors2])
 
-  const isUserAllowToRegister = () => {
+  const checkProfileCompletion = () => {
     if (!session || !session.user) {
       toast.error("You need to login first to register")
       return router.push("/sign-in")
     }
-    if (!session.user.email || !session.user.username) {
-      toast.error("Please complete your profile first to register")
-      return router.push("/profile")
+
+    const user = session.user
+    const requiredFields = [
+      { field: 'college', value: user.college, label: 'College Name' },
+      { field: 'phone', value: user.phone, label: 'Phone Number' },
+      { field: 'profession', value: user.profession, label: 'Profession' },
+      { field: 'city', value: user.city, label: 'City' },
+      { field: 'country', value: user.country, label: 'Country' },
+      { field: 'gender', value: user.gender, label: 'Gender' }
+    ]
+
+    const missing = requiredFields.filter(field => !field.value || field.value.trim() === '')
+    
+    if (missing.length > 0) {
+      setMissingFields(missing.map(f => f.label))
+      setShowProfileCompletion(true)
+      return false
+    }
+    
+    return true
+  }
+
+  const isUserAllowToRegister = () => {
+    if (!session || !session.user) {
+      toast.error("You need to login first to register")
+      return router.push("/sign-in")
     }
     return true
   }
 
   const toggleModalLeader = () => {
     if (!isUserAllowToRegister()) return
+    if (!checkProfileCompletion()) return
     setIsOpen(!isOpen)
   }
 
   const toggleModalAmbassador = () => {
     if (!isUserAllowToRegister()) return
+    if (!checkProfileCompletion()) return
     setOpenLeader(!isOpenLeader)
   }
 
@@ -187,6 +254,32 @@ function CampusApplyCard() {
     })
   }
 
+  const handleProfileCompletion = async (data: userSchemaProps) => {
+    if (!session?.user?.id) return
+
+    console.log("Profile completion data:", data)
+    console.log("Session user ID:", session.user.id)
+
+    startTransition(() => {
+      updateUser(session.user.id, data)
+        .then((result) => {
+          console.log("Update result:", result)
+          if (result.error) {
+            toast.error(result.error)
+            return
+          }
+          toast.success("Profile updated successfully!")
+          setShowProfileCompletion(false)
+          // Now open the chapter leader form
+          setIsOpen(true)
+        })
+        .catch((error) => {
+          console.error("Update error:", error)
+          toast.error("Failed to update profile")
+        })
+    })
+  }
+
   function WithdrawForm() {
     console.log("Withdraw Form")
     try {
@@ -215,7 +308,7 @@ function CampusApplyCard() {
     <div className="pb-10 lg:pt-6 2xl:pl-9 2xl:pr-28" id="campus-apply-card">
       <div className="flex flex-col gap-y-6 items-center">
         <div className="text-3xl xl:text-4xl font-semibold">Apply Now</div>
-        <div className="text-[#5bcae6] pl-4 md:pl-12 xl:pl-0 font-medium md:text-2xl cursor-pointer">
+        <div className="text-gray-600 dark:text-[#5bcae6] pl-4 md:pl-12 xl:pl-0 font-medium md:text-2xl cursor-pointer">
           {"Empower yourself with our Chapter Lead and Campus Ambassador programs.".split("").map((child, idx) => (
             <span className={"hoverText font-medium"} key={idx}>
               {child}
@@ -230,9 +323,9 @@ function CampusApplyCard() {
       >
         {/* Card 1 */}
         <div className="w-full md:w-[48%]">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#5bcae6] mb-4">
+              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-black dark:bg-[#5bcae6] mb-4">
                 Chapter Leader Program
               </h2>
               <hr />
@@ -259,10 +352,10 @@ function CampusApplyCard() {
         </div>
 
         {/* Card 2 */}
-        <div className="w-full md:w-[48%]">
+        <div className="w-full md:w-[48%] ">
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md shadow-gray-600 p-5 h-full flex flex-col justify-between">
             <div>
-              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-[#5bcae6] mb-4">
+              <h2 className="text-2xl font-semibold text-transparent bg-clip-text bg-black dark:bg-[#5bcae6] mb-4">
                 Campus Ambassador Program
               </h2>
               <hr />
@@ -300,7 +393,7 @@ function CampusApplyCard() {
               <div className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 flex justify-center items-center">
                 <div className="w-full">
                   <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
-                    <h3 className="bg-gradient-to-r text-2xl from-[#4BA492] to-[#3F8D7E] font-semibold text-transparent bg-clip-text">
+                    <h3 className="bg-gradient-to-r text-2xl from-[#5bcae6] to-[#41a7c0] font-semibold text-transparent bg-clip-text">
                       Chapter Leader
                     </h3>
                     <button onClick={toggleModalLeader} type="button" className="" data-modal-toggle="crud-modal">
@@ -550,7 +643,7 @@ function CampusApplyCard() {
               <div className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 flex justify-center items-center">
                 <div className="w-full">
                   <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
-                    <h3 className="bg-gradient-to-r text-2xl from-[#4BA492] to-[#3F8D7E] font-semibold text-transparent bg-clip-text">
+                    <h3 className="bg-gradient-to-r text-2xl from-[#5bcae6] to-[#41a7c0] font-semibold text-transparent bg-clip-text">
                       Campus Ambassadar
                     </h3>
                     <button onClick={toggleModalAmbassador} type="button" className="" data-modal-toggle="crud-modal">
@@ -751,6 +844,172 @@ function CampusApplyCard() {
             </div>
           </>
         ))}
+
+      {/* Profile Completion Modal */}
+      {showProfileCompletion && (
+        <div className="fixed inset-0 z-50 overflow-y-scroll overflow-x-hidden flex justify-center pt-2 bg-gray-800 bg-opacity-75 h-screen w-screen">
+          <div className="relative p-4 h-full w-full lg:max-w-2xl mx-auto">
+            <div className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 flex justify-center items-center">
+              <div className="w-full">
+                <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+                  <h3 className="bg-gradient-to-r text-2xl from-[#5bcae6] to-[#41a7c0] font-semibold text-transparent bg-clip-text">
+                    Complete Your Profile
+                  </h3>
+                  <button 
+                    onClick={() => setShowProfileCompletion(false)} 
+                    type="button" 
+                    className="" 
+                    data-modal-toggle="crud-modal"
+                  >
+                    <TiDeleteOutline className="text-4xl text-[#5bcae6]" />
+                  </button>
+                </div>
+                <div className="p-4 md:p-5">
+                  <div className="mb-4">
+                    <p className="text-gray-700 dark:text-gray-300 mb-4">
+                      Please complete the following required fields to apply for the Chapter Leader program:
+                    </p>
+                    <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3">
+                      <p className="text-yellow-800 dark:text-yellow-200 font-medium">Missing fields:</p>
+                      <ul className="list-disc list-inside text-yellow-700 dark:text-yellow-300 mt-2">
+                        {missingFields.map((field, index) => (
+                          <li key={index}>{field}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <form onSubmit={(e) => {
+                    console.log("Form submitted")
+                    handleSubmitProfile(handleProfileCompletion)(e)
+                  }}>
+                    <div className="grid gap-4 mb-4">
+                      {!session?.user?.college && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            College Name <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            {...registerProfile("college")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your college name"
+                          />
+                          {errorsProfile.college && (
+                            <p className="text-red-500 text-sm mt-1">{errorsProfile.college.message}</p>
+                          )}
+                        </div>
+                      )}
+
+                      {!session?.user?.phone && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Phone Number <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="tel"
+                            {...registerProfile("phone")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your phone number"
+                          />
+                          {errorsProfile.phone && (
+                            <p className="text-red-500 text-sm mt-1">{errorsProfile.phone.message}</p>
+                          )}
+                        </div>
+                      )}
+
+                      {!session?.user?.profession && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Profession <span className="text-red-500">*</span>
+                          </label>
+                          <select
+                            {...registerProfile("profession")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                          >
+                            <option value="">Select profession</option>
+                            <option value="Student">Student</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Freelancer">Freelancer</option>
+                            <option value="Business Owner">Business Owner</option>
+                            <option value="Job Seeker">Job Seeker</option>
+                            <option value="Other">Other</option>
+                          </select>
+                          {errorsProfile.profession && (
+                            <p className="text-red-500 text-sm mt-1">{errorsProfile.profession.message}</p>
+                          )}
+                        </div>
+                      )}
+
+                      {!session?.user?.city && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            City <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            {...registerProfile("city")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your city"
+                          />
+                          {errorsProfile.city && (
+                            <p className="text-red-500 text-sm mt-1">{errorsProfile.city.message}</p>
+                          )}
+                        </div>
+                      )}
+
+                      {!session?.user?.country && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Country <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            {...registerProfile("country")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your country"
+                          />
+                          {errorsProfile.country && (
+                            <p className="text-red-500 text-sm mt-1">{errorsProfile.country.message}</p>
+                          )}
+                        </div>
+                      )}
+
+                      {!session?.user?.gender && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Gender <span className="text-red-500">*</span>
+                          </label>
+                          <select
+                            {...registerProfile("gender")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                          >
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                          </select>
+                          {errorsProfile.gender && (
+                            <p className="text-red-500 text-sm mt-1">{errorsProfile.gender.message}</p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="font-semibold h-[40px] signInbut text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isPending ? "Updating..." : "Complete Profile & Continue"}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

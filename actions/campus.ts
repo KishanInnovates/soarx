@@ -17,10 +17,23 @@ export const createCampusAmbassador = async (data: CampusAmbassadorSchemaProps) 
 
     // Send email notification
     try {
-      // Fetch user data to get name and email
+      // Fetch complete user data to get all details
       const user = await prisma.user.findUnique({
         where: { id: data.userId },
-        select: { username: true, email: true }
+        select: { 
+          username: true, 
+          email: true, 
+          phone: true, 
+          profession: true, 
+          gender: true, 
+          country: true, 
+          college: true, 
+          city: true,
+          summary: true,
+          image: true,
+          bgImage: true,
+          createdAt: true
+        }
       });
 
       const responses = [
@@ -45,7 +58,8 @@ export const createCampusAmbassador = async (data: CampusAmbassadorSchemaProps) 
           day: 'numeric',
           hour: '2-digit',
           minute: '2-digit'
-        })
+        }),
+        user // Pass the complete user object
       );
 
       await sendMail({
@@ -74,10 +88,23 @@ export const createCampusLeader = async (data: CampusLeaderSchemaProps) => {
 
     // Send email notification
     try {
-      // Fetch user data to get name and email
+      // Fetch complete user data to get all details
       const user = await prisma.user.findUnique({
         where: { id: data.userId },
-        select: { username: true, email: true }
+        select: { 
+          username: true, 
+          email: true, 
+          phone: true, 
+          profession: true, 
+          gender: true, 
+          country: true, 
+          college: true, 
+          city: true,
+          summary: true,
+          image: true,
+          bgImage: true,
+          createdAt: true
+        }
       });
 
       const responses = [
@@ -104,7 +131,8 @@ export const createCampusLeader = async (data: CampusLeaderSchemaProps) => {
           day: 'numeric',
           hour: '2-digit',
           minute: '2-digit'
-        })
+        }),
+        user // Pass the complete user object
       );
 
       await sendMail({

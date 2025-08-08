@@ -154,14 +154,16 @@ export const updateUser = async (
   try {
     const userExist = await db.user.findUnique({
       where: {
-        email: user.email!,
+        id,
       },
     });
-    if (!userExist) return { error: "Email already exists" };
-    if (userExist.password !== null) {
+    if (!userExist) return { error: "User not found" };
+
+    // Only check password if password is being updated
+    if (password && userExist.password !== null) {
       const passwordMatch = await bcrypt.compare(
-        user.password!,
-        userExist?.password!
+        password,
+        userExist.password
       );
       if (!passwordMatch) return { error: "Password does not match" };
     }

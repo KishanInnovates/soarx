@@ -118,6 +118,3 @@ const filteredJobs = (jobs || []).filter((job: any) => JobfilterFunction(job));
 
   );
 };
-
-export default Jobs;
-// overflow-y-auto

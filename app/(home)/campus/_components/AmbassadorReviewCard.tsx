@@ -15,7 +15,7 @@ function AmbassadorReviewCard({ name, imageURL, position, review }: { name: stri
           />
         </div>
         <div className="text-center md:text-left">
-          <h2 className="text-2xl font-semibold text-textColorPrimary">{name}</h2>
+          <h2 className="text-2xl font-semibold text-gray-600 dark:text-[#5bcae6]">{name}</h2>
           <h6 className="text-gray-600 dark:text-gray-300 mt-1">{position}</h6>
         </div>
       </div>
