@@ -20,18 +20,17 @@ const Jobs = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [worktypeFilter, setWorkTypeFilter] = useState("");
   const bgColors = [
-    'bg-[#ef9a9a]',  // Light Red
-    'bg-[#90caf9]',  // Light Blue
-    'bg-[#a5d6a7]',  // Light Green
-    'bg-[#ffe082]',  // Light Yellow
-    'bg-[#ffccbc]',  // Light Orange
-    'bg-[#b39ddb]',  // Light Purple
-    'bg-[#ffab91]',  // Light Coral
-    'bg-[#80cbc4]',  // Light Teal
-    'bg-[#f48fb1]',  // Light Pink
-    'bg-[#e6ee9c]'   // Light Lime
+    "bg-[#ef9a9a]", // Light Red
+    "bg-[#90caf9]", // Light Blue
+    "bg-[#a5d6a7]", // Light Green
+    "bg-[#ffe082]", // Light Yellow
+    "bg-[#ffccbc]", // Light Orange
+    "bg-[#b39ddb]", // Light Purple
+    "bg-[#ffab91]", // Light Coral
+    "bg-[#80cbc4]", // Light Teal
+    "bg-[#f48fb1]", // Light Pink
+    "bg-[#e6ee9c]", // Light Lime
   ];
-
 
   useEffect(() => {
     const res = async () => {
@@ -52,8 +51,6 @@ const Jobs = () => {
     };
     res();
   }, []);
-
-
 
   function JobfilterFunction(job: any) {
     if (
@@ -78,7 +75,9 @@ const Jobs = () => {
     }
   }
 
-const filteredJobs = (jobs || []).filter((job: any) => JobfilterFunction(job));
+  const filteredJobs = (jobs || []).filter((job: any) =>
+    JobfilterFunction(job)
+  );
 
   const handleSearch = (query: any) => {
     setSearchQuery(query);
@@ -99,22 +98,25 @@ const filteredJobs = (jobs || []).filter((job: any) => JobfilterFunction(job));
 
   return (
     <>
-  <Toast ref={toast} />
-  <div className="mb-20 w-full flex flex-col md:justify-center  md:flex-row">
-    {/* Sidebar */}
-    <div className="md:w-1/4 mt-36  w-full  h-40 md:h-screen md:sticky top-36">
-    <JobFilters onJobsFiltered={setJobs} />
-    
-    </div>
+      <Toast ref={toast} />
+      <div className="mb-20 w-full flex flex-col md:justify-center  md:flex-row">
+        {/* Sidebar */}
+        <div className="md:w-1/4 mt-36  w-full  h-40 md:h-screen md:sticky top-36">
+          <JobFilters onJobsFiltered={setJobs} />
+        </div>
 
-    
-    <div className="md:w-3/4 pt-36 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
-      {filteredJobs.map((e: any) => (
-        <Card key={e.id} {...e} cardBg={bgColors[Math.floor(Math.random() * bgColors.length)]}/>
-      ))}
-    </div>
-  </div>
-</>
-
+        <div className="md:w-3/4 pt-36 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
+          {filteredJobs.map((e: any) => (
+            <Card
+              key={e.id}
+              {...e}
+              cardBg={bgColors[Math.floor(Math.random() * bgColors.length)]}
+            />
+          ))}
+        </div>
+      </div>
+    </>
   );
 };
+
+export default Jobs;

@@ -1,7 +1,5 @@
 // app/api/upload-jobs/route.ts
 import { NextRequest, NextResponse } from "next/server"
-import { parse } from "csv-parse/sync"
-import { db } from "@/lib/db"
 
 export async function POST(req: NextRequest) {
     try {
