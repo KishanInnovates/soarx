@@ -24,6 +24,12 @@ import {
 } from "@/services/registration";
 import { sendEmail } from "@/lib/utils";
 import { compileRegistrationTemplate } from "@/lib/emailTemplates";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { userSchema, type userSchemaProps } from "@/schema/user";
+import { updateUser } from "@/actions/user";
+import { useTransition } from "react";
+import { TiDeleteOutline } from "react-icons/ti";
 
 interface User {
   id: string;
@@ -35,11 +41,30 @@ interface User {
 }
 
 function EventPage({ event, users }: { event: any; users: User[] }) {
-  const { data: session } = useSession();
+  const { data: session, update } = useSession();
   const router = useRouter();
   const path = usePathname();
   const [isUserAlreadyRegistered, setIsUserAlreadyRegistered] =
     useState<boolean>(false);
+  const [showProfileCompletion, setShowProfileCompletion] = useState(false);
+  const [missingFields, setMissingFields] = useState<string[]>([]);
+  const [isPending, startTransition] = useTransition();
+
+  const { register: registerProfile, handleSubmit: handleSubmitProfile } =
+    useForm({
+      resolver: zodResolver(userSchema),
+      defaultValues: {
+        id: session?.user?.id || "",
+        email: session?.user?.email || "",
+        username: session?.user?.username || "",
+        phone: session?.user?.phone || "",
+        city: session?.user?.city || "",
+        gender: session?.user?.gender || "",
+        country: session?.user?.country || "",
+        college: session?.user?.college || "",
+        profession: session?.user?.profession || "",
+      },
+    });
 
   useEffect(() => storePathValues, [router]);
 
@@ -79,28 +104,84 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
     return () => clearTimeout(timer);
   }, [session, event]);
 
+  const checkProfileCompletion = () => {
+    if (!session || !session.user) {
+      toast.error("You need to login first to register for events");
+      router.push("/sign-in");
+      return false;
+    }
+
+    const user = session.user;
+    const requiredFields = [
+      { field: "college", value: user.college, label: "College Name" },
+      { field: "phone", value: user.phone, label: "Phone Number" },
+      { field: "profession", value: user.profession, label: "Profession" },
+      { field: "city", value: user.city, label: "City" },
+      { field: "country", value: user.country, label: "Country" },
+      { field: "gender", value: user.gender, label: "Gender" },
+    ];
+
+    const missing = requiredFields.filter(
+      (field) => !field.value || field.value.trim() === ""
+    );
+
+    if (missing.length > 0) {
+      setMissingFields(missing.map((f) => f.label));
+      setShowProfileCompletion(true);
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleProfileCompletion = async (data: userSchemaProps) => {
+    if (!session?.user?.id) return;
+
+    startTransition(() => {
+      updateUser(session.user.id, data)
+        .then(async (result) => {
+          if (result.error) {
+            toast.error(result.error);
+            return;
+          }
+
+          // Update the session with new profile data
+          await update({
+            ...session,
+            user: {
+              ...session.user,
+              ...data,
+            },
+          });
+
+          toast.success("Profile updated successfully!");
+          setShowProfileCompletion(false);
+
+          // Now try to register for the event
+          RegisterUser();
+        })
+        .catch((error) => {
+          toast.error("Failed to update profile");
+          console.error(error);
+        });
+    });
+  };
+
   // console.log(event)
 
   // console.log(session)
   async function RegisterUser() {
+    if (!checkProfileCompletion()) return;
+
     if (!session) {
       // Redirect to the login page with the event ID as a query parameter
       router.push(`/sign-in?redirectTo=${encodeURIComponent(path)}`);
       toast.success("Please login to register for any event!");
-    } else if (
-      !session.user.id ||
-      !session.user.email ||
-      !session.user.username ||
-      !session.user.college ||
-      !session.user.gender ||
-      !session.user.phone ||
-      !session.user.profession ||
-      !session.user.city ||
-      !session.user.country
-    ) {
-      toast.error("Please complete your profile to register for the event!");
-      router.push("/profile");
-    } else {
+      return;
+    }
+
+    // Profile is complete, proceed with registration
+    try {
       const res = await registEventById(event.id, session.user.id);
       if (res?.error) {
         console.error(res.message);
@@ -128,7 +209,7 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
         // Send the email
 
         sendEmail(
-          session.user.email,
+          session.user.email!,
           `Registration Confirmed for the Event "${event.title}"`,
           emailBody
         )
@@ -147,6 +228,9 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
         setIsUserAlreadyRegistered(true);
         toast.success("Registered Successfully!");
       }
+    } catch (error) {
+      console.error("Registration error:", error);
+      toast.error("Failed to register for the event");
     }
   }
 
@@ -526,6 +610,160 @@ function EventPage({ event, users }: { event: any; users: User[] }) {
           </div>
         </div>
       </div>
+
+      {/* Profile Completion Modal */}
+      {showProfileCompletion && (
+        <div className="fixed inset-0 z-50 overflow-y-scroll overflow-x-hidden flex justify-center pt-2 bg-gray-800 bg-opacity-75 h-screen w-screen">
+          <div className="relative p-4 h-full w-full lg:max-w-2xl mx-auto">
+            <div className="relative bg-white rounded-lg shadow outline-none dark:bg-gray-700 flex justify-center items-center">
+              <div className="w-full">
+                <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+                  <h3 className="bg-gradient-to-r text-2xl from-[#4BA492] to-[#3F8D7E] font-semibold text-transparent bg-clip-text">
+                    Complete Your Profile
+                  </h3>
+                  <button
+                    onClick={() => setShowProfileCompletion(false)}
+                    type="button"
+                    className=""
+                    data-modal-toggle="crud-modal"
+                  >
+                    <TiDeleteOutline className="text-4xl text-[#5bcae6]" />
+                  </button>
+                </div>
+                <div className="p-4 md:p-5">
+                  <div className="mb-4">
+                    <p className="text-gray-700 dark:text-gray-300 mb-4">
+                      Please complete the following required fields to register
+                      for this event:
+                    </p>
+                    <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3">
+                      <p className="text-yellow-800 dark:text-yellow-200 font-medium">
+                        Missing fields:
+                      </p>
+                      <ul className="list-disc list-inside text-yellow-700 dark:text-yellow-300 mt-2">
+                        {missingFields.map((field, index) => (
+                          <li key={index}>{field}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <form onSubmit={handleSubmitProfile(handleProfileCompletion)}>
+                    <div className="grid gap-4 mb-4">
+                      {!session?.user?.college && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            College Name <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            {...registerProfile("college")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your college name"
+                          />
+                        </div>
+                      )}
+
+                      {!session?.user?.phone && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Phone Number <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="tel"
+                            {...registerProfile("phone")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your phone number"
+                          />
+                        </div>
+                      )}
+
+                      {!session?.user?.profession && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Profession <span className="text-red-500">*</span>
+                          </label>
+                          <select
+                            {...registerProfile("profession")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                          >
+                            <option value="">Select profession</option>
+                            <option value="Student">Student</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Freelancer">Freelancer</option>
+                            <option value="Business Owner">
+                              Business Owner
+                            </option>
+                            <option value="Job Seeker">Job Seeker</option>
+                            <option value="Other">Other</option>
+                          </select>
+                        </div>
+                      )}
+
+                      {!session?.user?.city && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            City <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            {...registerProfile("city")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your city"
+                          />
+                        </div>
+                      )}
+
+                      {!session?.user?.country && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Country <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            {...registerProfile("country")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                            placeholder="Enter your country"
+                          />
+                        </div>
+                      )}
+
+                      {!session?.user?.gender && (
+                        <div>
+                          <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Gender <span className="text-red-500">*</span>
+                          </label>
+                          <select
+                            {...registerProfile("gender")}
+                            className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white"
+                          >
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">
+                              Prefer not to say
+                            </option>
+                          </select>
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="font-semibold h-[40px] signInbut text-white rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isPending
+                        ? "Updating..."
+                        : "Complete Profile & Register"}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
