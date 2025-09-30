@@ -1,12 +1,11 @@
 import Header from "@/components/Header";
-import { getServerSession } from "next-auth";
+import { auth } from "@/lib/next-auth";
 import Link from "next/link";
 import { TbError404 } from "react-icons/tb";
 import { VscError } from "react-icons/vsc";
-import { authOptions } from "@/lib/next-auth";
 
 export default async function NotFound() {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   return (
     <>

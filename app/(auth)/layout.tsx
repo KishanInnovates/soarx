@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/next-auth";
+import { auth } from "@/lib/next-auth";
 import { redirect } from "next/navigation";
 import Header from "@/components/Header";
-
 
 export const metadata: Metadata = {
   title: "SoarX",
@@ -15,11 +13,11 @@ export default async function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession(authOptions)
-  if (session?.user) return redirect('/')
+  const session = await auth();
+  if (session?.user) return redirect("/");
   return (
-    <div >
-      <Header {...session?.user!}/>
+    <div>
+      <Header {...session?.user!} />
       {children}
     </div>
   );

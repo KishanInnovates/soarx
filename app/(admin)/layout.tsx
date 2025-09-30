@@ -1,8 +1,7 @@
 import { AdminContainer } from "./_components/AdminContainer";
 import { Metadata } from "next";
-import { getServerSession } from "next-auth";
+import { auth } from "@/lib/next-auth";
 import { notFound } from "next/navigation";
-import { authOptions } from "@/lib/next-auth";
 
 interface LayoutAdminProps {
   children: React.ReactNode;
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const LayoutAdmin = async ({ children }: LayoutAdminProps) => {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   if (session?.user.admin === "User" || !session) return notFound();
 

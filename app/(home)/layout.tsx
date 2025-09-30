@@ -1,16 +1,15 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/next-auth";
+import { auth } from "@/lib/next-auth";
 import React from "react";
-import '@/app/globals.css';
+import "@/app/globals.css";
 
 interface HomeLayoutProps {
   children: React.ReactNode;
 }
 
 const HomeLayout = async ({ children }: HomeLayoutProps) => {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   return (
     <>
       <Header {...session?.user!} />

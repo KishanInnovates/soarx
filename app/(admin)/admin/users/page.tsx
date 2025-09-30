@@ -2,8 +2,7 @@ import { getAllUser } from "@/services/user";
 import React from "react";
 import AdminPermission from "./_components/AdminPermission";
 import { Metadata } from "next";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/next-auth";
+import { auth } from "@/lib/next-auth";
 
 export const metadata: Metadata = {
   title: "Users",
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 
 const AdminUsersPage = async () => {
   const users = await getAllUser();
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   return <AdminPermission users={users!} {...session?.user!} />;
 };
 

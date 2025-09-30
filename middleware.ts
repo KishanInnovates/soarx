@@ -1,6 +1,8 @@
-export { default } from "next-auth/middleware";
+import { auth } from "@/lib/next-auth";
 
-// TODO remove withAuth
+export default auth((req: any) => {
+  // Add any custom middleware logic here if needed
+});
 
 export const config = {
   matcher: ["/profile", "/admin/:path*"],
